@@ -23,7 +23,7 @@ Three things follow, and they shaped Haq's design:
 
 1. **Haq does not predict verdicts.** It computes what the policy says should have been paid, line by line, and
    cites the clause, the IRDAI list item or the NPPA price. The arithmetic is checkable; a verdict guess is not.
-2. **Precedents help a frontier model** (+5 points binary, 74% → 78%), so retrieval of similar awards with
+2. **Precedents help a frontier model** (+4 points binary, 74% → 78%), so retrieval of similar awards with
    `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B` on SIE is useful context for the family's complaint letter.
 3. **The 27B model on SIE is badly over-confident** here: 32 answers at confidence ≥ 0.8 were wrong, against 2 for
    the frontier model. A self-reported confidence from a small model is not a signal to act on. Requiring the

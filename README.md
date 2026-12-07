@@ -3,7 +3,7 @@
 - **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
 - **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
 - **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi, asks when a document or a voice note is unclear, and drafts the grievance to the insurer. It holds the Ombudsman step until the 30-day rule allows it. Nothing is sent until a person approves it. Every case also produces structured JSON.
-- **Proof:** 5 of 5 synthetic cases come out exact to the rupee. Four are scored against hand-worked answers; the fifth is a case where the insurer was right and Haq correctly finds nothing to claim. An LLM doing the audit on SIE (Qwen3.8-27B) gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the trivial baseline at predicting the verdict. That is why Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
+- **Proof:** All 5 synthetic cases come out exact to the rupee against hand-worked answers, including one where the insurer was right and Haq correctly finds nothing to claim. An LLM doing the audit on SIE (Qwen3.8-27B) gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the trivial baseline at predicting the verdict. That is why Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
 
 Superlinked has permission to republish this project as an example.
 
@@ -126,7 +126,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 
 ## Closest products
 
-- **Insurance Samadhan** (and its Polifyx app) is the closest. It is a grievance-redressal service that takes up complaints, including <cite index="35-1">3,744 complaints on short settlements or deductions in its health complaint export of 24 November 2026</cite>. It is human-led and service-priced. Haq does the line-by-line audit and the first letter in minutes, in the family's language, for an advisor or the family to send.
+- **Insurance Samadhan** (and its Polifyx app) is the closest. It is a grievance-redressal service that takes up complaints, including 3,744 short-settlement or deduction complaints in its health register as of 24 November 2026 ([Mediainfoline](https://www.mediainfoline.com/health/health-insurance-made-up-64-5-of-complaints-at-insurance-samadhan-court-route-takes-close-to-3-years)). It is human-led and service-priced. Haq does the line-by-line audit and the first letter in minutes, in the family's language, for an advisor or the family to send.
 - Policy-comparison and claim-assistance desks at brokers (for example Policybazaar's claim assistance) help with the insurer relationship, but they do not audit each deduction against the wording.
 
 ## Limitations (honest)
