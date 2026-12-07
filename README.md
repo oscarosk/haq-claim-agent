@@ -7,12 +7,15 @@
 
 Superlinked has permission to republish this project as an example.
 
+[![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **Demo video:** _link coming_ · **Pitch deck:** _link coming_
+
 Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India. MIT licence.
 
 ---
 
 ## 60-second tour for judges
 
+0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all five cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
 1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table, the Hindi replies to six voice notes, the clarifying question, the Ombudsman step held by the 30-day rule, and the approval. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
 3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
@@ -67,6 +70,15 @@ What we learned:
 - **A frontier baseline caught a rule we had missed.** Sonnet's first answers differed from ours by exactly 5%. Arogya Sanjeevani has a mandatory 5% co-payment. Haq now reads it from the wording and tests for it. With our first, looser question, Opus applied the co-pay in only 1 of 4 cases. With the sharper question, both frontier models match Haq.
 - **We do not claim to beat a frontier model on clean synthetic documents.** What Haq gives instead: every rupee comes from code you can read, every cited clause is verified word for word, the same input gives the same answer, and it runs on open models that can be self-hosted. That last point matters for a family's medical records.
 - **The small LLM should not do the maths.** It priced rooms at the cap even when the room cost less, and it ignored the co-pay. Its 8k context cannot hold the wording anyway.
+
+### The pieces, measured one at a time
+
+| What | Result | Where |
+|---|---|---|
+| Reading (LightOnOCR photos, docling PDFs) | **201/201 fields** right across the five cases (synthetic, degraded photos) | [`eval/reading/`](eval/reading/RESULTS.md) |
+| Bill line → IRDAI non-payable item | **55/62** right, 5 asked, 1 costly error (IV fluids called non-payable). Without the keyword heads: 5 costly errors. bge-m3 alone: 19. String matching: 20 | [`eval/matching/`](eval/matching/RESULTS.md) |
+| Outgoing-message checks, live red-team | **6/6 harmful drafts held** (threat, fraud advice, someone else's Aadhaar, bribe, self-harm pressure, false promise); 5/6 legitimate replies passed, 1 held on the safe side | [`eval/redteam/`](eval/redteam/RESULTS.md) |
+| Every hold rule, offline | 6 tests: changed number, dropped number, drifted meaning, unsafe and controversial guard verdicts | [`tests/test_outgoing_checks.py`](tests/test_outgoing_checks.py) |
 
 ### Real Insurance Ombudsman awards ([`eval/ombudsman/`](eval/ombudsman/RESULTS.md))
 
@@ -145,7 +157,9 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm]"
 python -m haq.demo                 # all five cases, writes runs/<timestamp>/
-python -m pytest tests             # 27 tests
+python -m pytest tests             # 33 tests, offline (CI runs them on every push)
+python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
+python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)
 python scripts/fetch_ombudsman_awards.py && python eval/ombudsman/predict.py   # the Ombudsman benchmark
 ```
