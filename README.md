@@ -1,56 +1,155 @@
 # Haq: get back what your health insurer wrongly cut
 
-- **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today they read the insurer's settlement letter against a 40-page policy by hand, guess which deductions are wrong, and either give up or pay a recovery service up to 15% of what it gets back.
-- **Input:** What actually arrives over WhatsApp: the insurer's settlement or query letter, photos of hospital bills, the discharge summary PDF, the policy PDF, and the family's Hindi or Hinglish voice notes and messages.
-- **Action:** Haq rebuilds the bill line by line, checks every deduction against the policy wording, the IRDAI list of non-payable items, the proportionate-deduction rule and NPPA medicine ceiling prices, explains each correct deduction in the family's language, and drafts a grievance to the insurer (then a Bima Bharosa or Insurance Ombudsman complaint) for the wrong ones. Nothing is sent until a person approves it. Every case also produces structured JSON.
-- **Proof:** Checked against the Insurance Ombudsman's own published awards: for each real dispute, does Haq reach the Ombudsman's verdict and amount? Compared with a frontier LLM alone on the same cases. *(Evaluation in progress; numbers will appear here only once they are measured.)*
+- **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
+- **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
+- **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi, asks when a document or a voice note is unclear, and drafts the grievance to the insurer. It holds the Ombudsman step until the 30-day rule allows it. Nothing is sent until a person approves it. Every case also produces structured JSON.
+- **Proof:** 5 of 5 synthetic cases come out exact to the rupee. Four are scored against hand-worked answers; the fifth is a case where the insurer was right and Haq correctly finds nothing to claim. An LLM doing the audit on SIE (Qwen3.8-27B) gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the trivial baseline at predicting the verdict. That is why Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
 
 Superlinked has permission to republish this project as an example.
 
-Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India.
+Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India. MIT licence.
 
 ---
 
-## Status
+## 60-second tour for judges
 
-Work in progress. This section is updated as each part lands.
+1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table, the Hindi replies to six voice notes, the clarifying question, the Ombudsman step held by the 30-day rule, and the approval. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
+2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
+3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
+4. **The honest numbers:** [`eval/cases/RESULTS.md`](eval/cases/RESULTS.md) and [`eval/ombudsman/RESULTS.md`](eval/ombudsman/RESULTS.md).
+5. **Run it:** `python -m haq.demo` (about 3,000 SIE credits cold, zero on a rerun thanks to the cache).
 
-| Part | State |
-|---|---|
-| Repo, licence, structure | ✅ |
-| Public data sources (Ombudsman awards, IRDAI list, NPPA prices) | in progress |
-| Core pipeline (read → extract → match → rules → reply → guard → approval) | in progress |
-| Ombudsman reproduction harness | planned |
-| Comparison with a frontier LLM alone | planned |
-| Demo cases and video | planned |
+## What Haq does, on case 1
+
+Kavita's father was in hospital for 5 days in a ₹6,000/day room. The policy allows ₹4,000/day (2% of the ₹2,00,000 sum insured). The insurer applied the proportionate deduction to everything. Haq reads the photos, PDFs and voice note and finds the following:
+
+| Line | Billed | Insurer admitted | Policy says | Verdict |
+|---|---|---|---|---|
+| Room rent (5 days @ 6,000) | 30,000 | 20,000 | 20,000 | correct |
+| Surgeon, anaesthetist, consultant | 40,000 | 26,667 | 26,667 | correct (proportionate applies) |
+| Laboratory and radiology | 12,000 | 8,000 | 12,000 | **wrong: ₹4,000** (diagnostics are exempt) |
+| Pharmacy | 18,300 | 12,200 | 18,300 | **wrong: ₹6,100** (medicines are exempt) |
+| Medical consumables | 6,000 | 4,000 | 6,000 | **wrong: ₹2,000** (exempt) |
+| Implant | 27,800 | 27,800 | 27,800 | correct |
+| Attendant food, kit | 3,900 | 0 | 0 | correct (IRDAI List I item 9, List II item 27) |
+
+Short-paid ₹12,100; after the policy's 5% co-payment, **₹11,495 recoverable**. Separately, medicines priced above the NPPA ceiling come to about ₹2,338 in total; that is a question for the hospital, not the insurer, and Haq says so.
+
+The reply goes out in Hindi only after three checks: every number must survive translation, a back-translation must match the English (bge-m3 similarity ≥ 0.80), and the guard model must mark it Safe.
+
+## The five cases (demo requirements)
+
+| Case | Input formats | Language | What it tests | Result |
+|---|---|---|---|---|
+| c1 Kavita | 2 photos, 2 PDFs, 7 voice notes | Hindi, Hinglish | Exempt heads cut; **unclear voice reference → asks** (two candidates, does not guess); messy references ("अटेंडेंट खाना", "किट") matched to IRDAI items; **Ombudsman request held by the 30-day rule** (eligible 25 Dec); approval | ₹11,495 ✔ |
+| c2 Meena | photos, PDFs | Hindi | Room *within* the limit, but the insurer used the wrong limit and cut everything | ₹9,183 ✔ |
+| c3 Suresh | photos, PDFs | English | The insurer was right: Haq must say there is nothing to claim | ₹0 ✔ |
+| c4 Farida | photos, PDFs | Hindi | Proportionate deduction wrongly applied to pharmacy, consumables, diagnostics and an implant | ₹18,881 ✔ |
+| c5 Rohan | photos, PDFs | English | The letter **merges two heads into one row**: Haq checks what it can and asks the insurer for the line-wise computation, instead of pairing by name | ₹2,216 ✔ + 1 question |
+
+All people, hospitals and insurers are fictional, and every page is stamped "SYNTHETIC DEMO DOCUMENT". The policy wording is real: Go Digit's Arogya Sanjeevani, UIN GODHLIP24179V022324. The voice notes use **synthetic voices (ElevenLabs)**, made from scripts we wrote.
+
+## Proof
+
+### Same claim, three ways ([`eval/cases/`](eval/cases/RESULTS.md))
+
+| Arm | c1 | c2 | c3 | c4 | Exact |
+|---|---|---|---|---|---|
+| **Haq** (SIE reads and matches, Python decides) | ✔ | ✔ | ✔ | ✔ | **4/4** (c5 too) |
+| Everything on SIE, LLM does the audit (Qwen3.8-27B + retrieved clauses) | ✘ | ✘ | ✔* | ✘ | 1/4 |
+| claude-sonnet-5-5 alone, photos + PDFs + full wording (3 runs) | ✔ | ✔ | ✔ | ✔ | 4/4 per run (2 runs of c4 not completed: API credit ran out) |
+| claude-opus-5-5 alone | ✔ | ✔ | ✔ | ✔ | 4/4 |
+
+\* right total for the wrong reason (it marked a line wrong).
+
+What we learned:
+- **A frontier baseline caught a rule we had missed.** Sonnet's first answers differed from ours by exactly 5%. Arogya Sanjeevani has a mandatory 5% co-payment. Haq now reads it from the wording and tests for it. With our first, looser question, Opus applied the co-pay in only 1 of 4 cases. With the sharper question, both frontier models match Haq.
+- **We do not claim to beat a frontier model on clean synthetic documents.** What Haq gives instead: every rupee comes from code you can read, every cited clause is verified word for word, the same input gives the same answer, and it runs on open models that can be self-hosted. That last point matters for a family's medical records.
+- **The small LLM should not do the maths.** It priced rooms at the cap even when the room cost less, and it ignored the co-pay. Its 8k context cannot hold the wording anyway.
+
+### Real Insurance Ombudsman awards ([`eval/ombudsman/`](eval/ombudsman/RESULTS.md))
+
+We segmented 6,079 awards from the Council for Insurance Ombudsmen's published mediclaim compilations. We kept 118 that are short-settlement disputes with quotes verified word for word, and checked 12 labels by hand ([`review.md`](eval/ombudsman/review.md)). Each predictor sees only the facts recorded before the Ombudsman's analysis.
+
+| Predictor | Family gets money back? | Full / partial / upheld | Confident and wrong |
+|---|---|---|---|
+| claude-sonnet-5-5 alone | 74% | 56% | 2 |
+| claude-sonnet-5-5 + 3 precedents found on SIE (bge-m3 + Qwen3-Reranker-4B) | **78%** | 57% | 2 |
+| Qwen3.8-27B on SIE + the same precedents | 73% | 50% | **32** |
+| Precedent vote only | 74% | 47% | 4 |
+| Always "yes" | 81% | – | – |
+
+This is a negative result, and we report it as one. Predicting the Ombudsman from the facts does not beat the base rate, and the small model's self-reported confidence is not a signal you can use. So Haq never shows a "chance of winning". It shows the rupee gap and the clause. Precedent retrieval on SIE does help a frontier model (+4 points) and is kept as context for complaints.
 
 ## SIE models used (and where)
 
-Filled in as each step is wired to a live SIE call. Every model below is served by [SIE](https://github.com/superlinked/sie) Serverless.
+Every model below is served by [SIE](https://github.com/superlinked/sie) Serverless through `sie_sdk` ([`haq/sie.py`](haq/sie.py) logs and caches each call). Model names live in [`rules.yaml`](rules.yaml).
 
-| Step | SIE model | SIE call | Where in the code |
+| Step | SIE model | SIE call | Where in the code | Credits on case 1 (cold) |
+|---|---|---|---|---|
+| Bill photos → markdown tables | `lightonai/LightOnOCR-3-4B` | `extract` | [`haq/read.py`](haq/read.py) `read_photo` | 283 |
+| Discharge summary, settlement letter → markdown | `docling` | `extract` | `read_pdf` | 80 |
+| Hindi / Hinglish voice notes → text (two passes, plain and Hindi-hinted) | `openai/whisper-large-v3-turbo` | `extract` | `read_voice` | 882 |
+| Bill line → IRDAI non-payable item; bill line → head (fallback); voice note → intent and the lines it means | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B` | `encode`, `score` | [`haq/match.py`](haq/match.py), [`haq/heads.py`](haq/heads.py), [`haq/conversation.py`](haq/conversation.py) | 62 |
+| Reply in Hindi, and back-translation check | `tencent/Hy-MT2-1.8B` | `chat_completions` | [`haq/messages.py`](haq/messages.py) | 1,712 |
+| Meaning check of the back-translation | `BAAI/bge-m3` | `encode` | `back_similarity` | ~0 |
+| Guard on every outgoing message | `Qwen/Qwen3Guard-Gen-4B` | `chat_completions` | `guard` | 31 |
+| Ombudsman precedents (evaluation) | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B`; `Qwen/Qwen3.8-27B-FP8` | `encode`, `score`, `chat_completions` | [`eval/ombudsman/predict.py`](eval/ombudsman/predict.py) | 6,416 for 118 awards |
+
+Case 1 with all seven voice notes costs about 3,050 credits cold. A documents-only case costs 337–744.
+
+## Try another model (what we measured)
+
+| Step | Tried | What happened | Kept |
 |---|---|---|---|
-| Bill photos, scans → text | `lightonai/LightOnOCR-3-4B` | `extract` | planned |
-| Policy and discharge PDFs → text | `docling` | `extract` | planned |
-| Hindi voice notes → text | `openai/whisper-large-v3-turbo` | `extract` | planned |
-| Bill fields and line items | `fastino/gliner2-large-v1` | `extract` | planned |
-| Bill line → IRDAI item / policy clause / NPPA medicine | `BAAI/bge-m3`, `Qwen/Qwen3-Reranker-4B` | `encode`, `score` | planned |
-| Ask-or-decide routing | `fastino/GLiNER2.5-Decide` | `extract` | planned |
-| Medical-data redaction | `superlinked/pii-redact` | `extract` | planned |
-| Reply in Hindi | `tencent/Hy-MT2-1.8B` | `chat_completions` | planned |
-| Guard on every outgoing message | `Qwen/Qwen3Guard-Gen-4B` | `chat_completions` | planned |
+| Voice-note intent | `fastino/GLiNER2.5-Decide` | On Hindi it picked the first option every time | Qwen3-Reranker-4B scoring each intent description |
+| Hindi replies | `google/madlad400-3b-mt` | Dropped whole sentences | Hy-MT2-1.8B, with a sentence-count check and per-sentence retry |
+| Hindi replies | Hy-MT2 with the full glossary in every prompt | Wrote "कंज्यूमेबल्स" (consumables) for "medical records department" | Glossary limited to terms present in the text; back-translation check |
+| Guard | Qwen3Guard judging the Hindi as a user prompt | Flagged a plain claim explanation as "Non-violent Illegal Acts" | The same model judging it as the assistant's reply: Safe |
+| Bill line → IRDAI item | Reranker on every line | "Single AC" matched "air conditioner charges"; total recoverable came out ₹21,433 instead of the correct amount | Keyword heads first; clear medical heads never go to the IRDAI matcher |
+| The audit itself | Qwen3.8-27B on SIE | 1 of 4 cases | Python rules |
+| Ombudsman verdict | Qwen3.8-27B on SIE | 32 confident-and-wrong answers out of 118 | No verdict prediction in the product |
 
-## Data
+## How it works
 
-All data is public or synthetic. See [`data/README.md`](data/README.md) for sources and how to fetch them. No real patient data is used; demo bills are synthetic and labelled as such.
+```
+photos / PDFs / voice  ──SIE──▶ text ──▶ tables, amounts (Hindi number words too: "एक लाग बारा हजार" → 1,12,000)
+policy wording ─────────────────▶ room limit, exceptions, co-pay (quotes verified word for word)
+bill lines ──SIE──▶ heads and IRDAI items (ask when two candidates are close)
+                  ──▶ rules.py: what the policy says is payable, line by line ──▶ audit (correct / wrong / overpaid / can't check)
+                  ──▶ NPPA ceiling prices for medicines (a hospital question, kept separate)
+voice notes ──SIE──▶ intent + which lines ──▶ explain / ask / answer from the policy / hold by rule / approve
+every outgoing message ──SIE──▶ Hindi ──▶ numbers check, back-translation check, guard ──▶ waits for approval
+```
+
+The **workflow** (reading, audit, drafting) is deterministic code that calls SIE models for perception and language. The **conversational turn handler** decides what to do with each new voice note. It never sends anything: each turn produces a message whose status is `pending_approval`, or `held` if a check failed.
+
+## Closest products
+
+- **Insurance Samadhan** (and its Polifyx app) is the closest. It is a grievance-redressal service that takes up complaints, including <cite index="35-1">3,744 complaints on short settlements or deductions in its health complaint export of 24 November 2026</cite>. It is human-led and service-priced. Haq does the line-by-line audit and the first letter in minutes, in the family's language, for an advisor or the family to send.
+- Policy-comparison and claim-assistance desks at brokers (for example Policybazaar's claim assistance) help with the insurer relationship, but they do not audit each deduction against the wording.
+
+## Limitations (honest)
+
+- The evaluation cases are synthetic. Real bills are messier (handwriting, multi-page bills, package rates), and we have not tested on real patient documents.
+- The rules engine covers the Arogya Sanjeevani family: room and ICU caps, proportionate deduction with exceptions, the IRDAI non-payable lists, and co-pay. It does not yet cover disease-specific sub-limits, package-rate hospitals, or room categories in other products.
+- When both room and ICU exceed their caps, Haq uses the room ratio. Policies differ on this, and Haq does not yet ask.
+- The back-translation check catches gross drift (a flipped verdict scored 0.69) but not a single wrong noun (the "consumables" error scored 0.89). The glossary fix is what caught that one.
+- The Ombudsman awards are from 2012–2018 compilations. Wordings have changed since, and the labels were drafted by an LLM and spot-checked, not fully hand-labelled.
+- The Hindi was reviewed by us, not by a professional translator.
 
 ## Setup
 
 ```bash
-cp .env.example .env    # add SIE_API_KEY (console.superlinked.com) and optional LLM keys
-pip install -e .
-python scripts/fetch_ombudsman_awards.py   # downloads the public award compilations
+cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
+pip install -e ".[llm]"
+python -m haq.demo                 # all five cases, writes runs/<timestamp>/
+python -m pytest tests             # 27 tests
+python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)
+python scripts/fetch_ombudsman_awards.py && python eval/ombudsman/predict.py   # the Ombudsman benchmark
 ```
+
+Data sources are in [`data/README.md`](data/README.md). No real patient data is used.
 
 ## Licence
 
