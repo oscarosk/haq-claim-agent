@@ -113,11 +113,14 @@ S["s06"] = page(f"""<div class='k'>Reply to the family · tencent/Hy-MT2-1.8B on
 <div class='card'><span class='pill pa'>pending_approval</span><p style='margin-top:14px;font-size:24px'>Nothing is sent until a person approves. Grievance letter drafted alongside.</p></div></div></div>""")
 
 t2 = thread[0]
+ta = thread[1]
 S["s07"] = page(f"""<div class='k'>Unclear voice note · ask, don't guess</div>
-<div class='card hi' style='font-size:32px;line-height:1.6;color:#e8edf3;margin-bottom:28px'>🎙 {t2['transcript']}</div>
+<div class='card hi' style='font-size:28px;line-height:1.6;color:#e8edf3;margin-bottom:28px'>🎙 {t2['transcript']}</div>
 <div class='row'><div class='card' style='flex:1'><p style='font-size:24px'>Qwen3-Reranker-4B: intent <b>asks_about_bill_items</b> · "8-9000" → range ₹8,000–9,000 · two combinations fit</p>
 <p class='amber' style='font-size:28px'>(a) Pharmacy + consumables: ₹8,100 &nbsp; (b) OT + consumables: ₹8,667</p></div>
-<div class='card hi' style='flex:1;font-size:27px;line-height:1.6'>{t2['reply']['text']}<br><span class='pill pa' style='margin-top:12px'>asked_clarifying_question</span></div></div>""")
+<div class='card hi' style='flex:1;font-size:27px;line-height:1.6'>{t2['reply']['text']}<br><span class='pill pa' style='margin-top:12px'>asked_clarifying_question</span></div></div>
+<div class='row' style='margin-top:26px'><div class='card hi' style='flex:1;font-size:28px'>💬 {ta['transcript']}</div>
+<div class='card hi' style='flex:2;font-size:26px;line-height:1.6'>{ta['reply']['text']} <span class='pill pg'>resolved_reference</span></div></div>""")
 
 t3 = [t for t in thread if t["action"] == "held_by_rule"][0]
 S["s08"] = page(f"""<div class='k'>Held by a rule · Insurance Ombudsman Rules, 2017</div>
@@ -129,6 +132,14 @@ S["s08"] = page(f"""<div class='k'>Held by a rule · Insurance Ombudsman Rules, 
 <div style='font-size:40px' class='amber'>→</div>
 <div class='card' style='flex:1;text-align:center;border-color:#f5a524'><div style='font-size:24px;color:#8fa3b8'>Ombudsman from</div><div style='font-size:46px' class='amber'>25 Dec</div></div></div>
 <div class='card hi' style='font-size:27px;line-height:1.6'>{t3['reply']['text']} <span class='pill pr'>held_by_rule</span></div>""")
+
+lim = [t for t in thread if t["action"] in ("redirected_to_doctor", "handed_to_person", "case_closed")]
+pills = {"redirected_to_doctor": "pa", "handed_to_person": "pa", "case_closed": "pg"}
+S["s08c"] = page("<div class='k'>Knows its limits</div><h1 style='font-size:54px'>Not every message is about the claim</h1>" + "".join(
+    f"<div class='row' style='margin-bottom:22px'><div class='card hi' style='flex:1;font-size:27px'>💬 {t['transcript']}</div>"
+    f"<div class='card' style='flex:1.4'><p class='hi' style='font-size:24px;color:#e8edf3;margin-bottom:10px'>{t['reply']['text']}</p>"
+    f"<span class='pill {pills[t['action']]}'>{t['action']}</span><span style='font-size:20px;color:#8fa3b8'> intent score {t['intent_score']}</span></div></div>"
+    for t in lim))
 
 S["s09"] = page("""<div class='k'>Five cases · 3 formats (photo, PDF, voice) · 2 languages</div>
 <table><tr><th>Case</th><th>What it tests</th><th class='n'>Recoverable</th><th></th></tr>
@@ -144,7 +155,8 @@ S["s10"] = page("""<div class='k'>Proof · eval/</div>
 <table style='margin-top:14px'><tr><td>Haq · SIE reads, Python decides</td><td class='n ok'>4/4</td></tr>
 <tr><td>Qwen3.8-27B on SIE does the audit</td><td class='n bad'>1/4</td></tr>
 <tr><td>Frontier LLM alone (Sonnet, Opus)</td><td class='n ok'>4/4</td></tr></table>
-<p style='margin-top:18px;font-size:24px'>The frontier baseline caught a 5% co-pay rule we had missed — Haq now reads it from the wording.</p></div>
+<p style='margin-top:18px;font-size:24px'>The frontier baseline caught a 5% co-pay rule we had missed — Haq now reads it from the wording.</p>
+<p style='margin-top:10px;font-size:24px'>Bake-off: GLM-OCR 159/159 fields at 25 credits a photo, vs 127 for LightOnOCR.</p></div>
 <div class='card' style='flex:1'><b style='font-size:30px'>118 real Ombudsman awards</b>
 <table style='margin-top:14px'><tr><td>Frontier alone</td><td class='n'>74%</td></tr><tr><td>Frontier + SIE precedents</td><td class='n'>78%</td></tr>
 <tr><td>27B on SIE + precedents</td><td class='n'>73% · <span class='bad'>32 confident-wrong</span></td></tr><tr><td>Always "family wins"</td><td class='n amber'>81%</td></tr></table>

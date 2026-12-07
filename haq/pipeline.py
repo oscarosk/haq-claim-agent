@@ -28,7 +28,7 @@ from haq import heads, match, nppa, sie
 from haq.hindi_numbers import parse_amounts
 from haq.messages import compose, inr
 from haq.policy_text import read_policy, verify_quote
-from haq.read import Reading, read_any
+from haq.read import OCR_FALLBACK, Reading, read_any, read_photo
 from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions
 from haq.tables import amount, find_header, tables
 
@@ -67,7 +67,32 @@ def parse_bill(md: str) -> list[dict]:
             days = re.search(r"(\d+)\s*days?", desc, re.I)
             rows.append({"description": desc, "amount": int(amt), "days": int(days.group(1)) if days else None})
         return rows
+    rows = _plain_rows(md, r"^\s*\d{1,2}\s+(?P<desc>.+?)\s+(?P<amt>\d[\d,]*(?:\.\d+)?)\s*$")
+    if rows:   # OCR models that return plain lines, not tables ("1 Room rent - ... 30,000")
+        return [{"description": d, "amount": int(amount(a)), "days": int(m.group(1)) if (m := re.search(r"(\d+)\s*days?", d, re.I)) else None}
+                for d, a in rows]
     raise ValueError("No bill table with Particulars / Amount columns")
+
+
+_NUM = r"\d[\d,]*(?:\.\d+)?"
+
+
+def _plain_rows(md: str, pattern: str) -> list[tuple]:
+    """Rows from plain text lines, stopping at the Total line."""
+    out = []
+    for line in md.splitlines():
+        if re.match(r"^\s*total\b", line, re.I):
+            break
+        m = re.match(pattern, line)
+        if m:
+            out.append(tuple(m.groupdict().values()))
+    return out
+
+
+def bill_total(md: str) -> int | None:
+    """The bill's own Total line, used to check that the rows read add up."""
+    m = re.search(rf"\bTotal\b[^\d\n]*?({_NUM})", md, re.I)   # "Total | | | **11,000**", "<td>Total</td><td>1,58,000"
+    return int(amount(m.group(1))) if m else None
 
 
 def parse_settlement(md: str) -> list[dict]:
@@ -100,7 +125,28 @@ def parse_pharmacy(md: str) -> list[dict]:
             out.append({"description": desc, "qty": amount(r[cols["qty"]]), "rate": amount(r[cols["rate"]]),
                         "amount": amount(r[cols["amount"]])})
         return out
-    return []
+    rows = _plain_rows(md, rf"^\s*(?P<desc>[A-Za-z].+?)\s+(?P<qty>{_NUM})\s+(?P<rate>{_NUM})\s+(?P<amt>{_NUM})\s*$")
+    return [{"description": d, "qty": amount(q), "rate": amount(r), "amount": amount(a)} for d, q, r, a in rows]
+
+
+def checked_photo(path: Path, reading: Reading, parse) -> tuple[Reading, dict]:
+    """Keep the first OCR reading only if its rows add up to the document's own Total; else re-read with the fallback."""
+    def adds_up(r: Reading) -> tuple[bool, int | None, int | None]:
+        try:
+            rows = parse(r.text)
+        except ValueError:
+            return False, None, None
+        got = round(sum((x.get("amount") or 0) for x in rows))
+        want = bill_total(r.text)
+        return bool(rows) and want is not None and abs(got - want) <= 1, got, want
+    ok, got, want = adds_up(reading)
+    route = {"first": reading.model, "rows_sum": got, "total": want, "ok": ok}
+    if ok:
+        return reading, route
+    second = read_photo(path, OCR_FALLBACK)
+    ok2, got2, want2 = adds_up(second)
+    route.update({"fallback": OCR_FALLBACK, "fallback_ok": ok2, "fallback_rows_sum": got2})
+    return (second if ok2 else reading), route
 
 
 def claim_details(md: str) -> dict:
@@ -185,7 +231,17 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     for v in voice_notes or []:
         readings[v.name] = read_any(v)
 
+    ocr_route = {}
+    for name, parse in (("hospital_bill_photo.jpg", parse_bill), ("pharmacy_bill_photo.jpg", parse_pharmacy)):
+        if name in readings:
+            readings[name], ocr_route[name] = checked_photo(inputs / name, readings[name], parse)
     bill_rows = parse_bill(readings["hospital_bill_photo.jpg"].text)
+    ph = ocr_route.get("pharmacy_bill_photo.jpg")
+    if ph and not ph["ok"] and ph["total"] is None:
+        # The pharmacy bill's own Total was not legible: check its rows against the pharmacy line of the hospital bill.
+        line = next((r["amount"] for r in bill_rows if re.search(r"pharmacy|medicines", r["description"], re.I)), None)
+        got = ph.get("fallback_rows_sum") if ph.get("fallback_ok") is False and ph.get("fallback_rows_sum") else ph["rows_sum"]
+        ph.update({"checked_against_bill_line": line, "ok": line is not None and got is not None and abs(got - line) <= 1})
     settle_rows = parse_settlement(readings["settlement_letter.pdf"].text)
     pharmacy_rows = parse_pharmacy(readings["pharmacy_bill_photo.jpg"].text) if "pharmacy_bill_photo.jpg" in readings else []
     si = sum_insured(readings["settlement_letter.pdf"].text)
@@ -255,6 +311,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         "case": case_dir.name,
         "today": today.isoformat(),
         "claim": claim,
+        "ocr_route": ocr_route,
         "policy": {"uin": facts.uin, "sum_insured": si, "room_limit_per_day": policy.room_limit_per_day,
                    "proportionate_excluded": [h.value for h in facts.proportionate_excluded],
                    "copay_pct": facts.copay_pct, "quotes_verified_in_wording": quotes_ok, "notes": facts.notes},

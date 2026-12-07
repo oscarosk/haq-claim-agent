@@ -1,0 +1,236 @@
+{
+ "seconds": 157.31566500663757,
+ "calls": [
+  {
+   "model": "docling",
+   "op": "extract",
+   "seconds": 1.2,
+   "credits": 40.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "zai-org/GLM-OCR",
+   "op": "extract",
+   "seconds": 1.09,
+   "credits": 25.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "zai-org/GLM-OCR",
+   "op": "extract",
+   "seconds": 0.81,
+   "credits": 25.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "docling",
+   "op": "extract",
+   "seconds": 2.0,
+   "credits": 40.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "openai/whisper-large-v3-turbo",
+   "op": "extract",
+   "seconds": 3.56,
+   "credits": 116.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "openai/whisper-large-v3-turbo",
+   "op": "extract",
+   "seconds": 3.51,
+   "credits": 116.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "BAAI/bge-m3",
+   "op": "encode",
+   "seconds": 0.81,
+   "credits": null,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "BAAI/bge-m3",
+   "op": "encode",
+   "seconds": 0.14,
+   "credits": null,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "Qwen/Qwen3-Reranker-4B",
+   "op": "score",
+   "seconds": 0.18,
+   "credits": 3.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "BAAI/bge-m3",
+   "op": "encode",
+   "seconds": 0.18,
+   "credits": null,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "Qwen/Qwen3-Reranker-4B",
+   "op": "score",
+   "seconds": 0.18,
+   "credits": 3.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "BAAI/bge-m3",
+   "op": "encode",
+   "seconds": 0.16,
+   "credits": null,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "Qwen/Qwen3-Reranker-4B",
+   "op": "score",
+   "seconds": 0.16,
+   "credits": 3.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "BAAI/bge-m3",
+   "op": "encode",
+   "seconds": 0.14,
+   "credits": null,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "Qwen/Qwen3-Reranker-4B",
+   "op": "score",
+   "seconds": 0.16,
+   "credits": 2.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "tencent/Hy-MT2-1.8B",
+   "op": "chat_completions",
+   "seconds": 136.26,
+   "credits": 219.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "tencent/Hy-MT2-1.8B",
+   "op": "chat_completions",
+   "seconds": 2.33,
+   "credits": 119.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "BAAI/bge-m3",
+   "op": "encode",
+   "seconds": 0.59,
+   "credits": null,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "Qwen/Qwen3Guard-Gen-4B",
+   "op": "chat_completions",
+   "seconds": 0.22,
+   "credits": 6.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "tencent/Hy-MT2-1.8B",
+   "op": "chat_completions",
+   "seconds": 1.95,
+   "credits": 73.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "tencent/Hy-MT2-1.8B",
+   "op": "chat_completions",
+   "seconds": 0.97,
+   "credits": 41.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "BAAI/bge-m3",
+   "op": "encode",
+   "seconds": 0.13,
+   "credits": null,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  },
+  {
+   "model": "Qwen/Qwen3Guard-Gen-4B",
+   "op": "chat_completions",
+   "seconds": 0.26,
+   "credits": 3.0,
+   "ok": true,
+   "note": "",
+   "cached": false,
+   "note_credits": 0.0
+  }
+ ],
+ "audit": 11495
+}

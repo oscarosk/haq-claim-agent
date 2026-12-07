@@ -10,6 +10,24 @@
   "admitted": "14/11/2026",
   "discharged": "17/11/2026"
  },
+ "ocr_route": {
+  "hospital_bill_photo.jpg": {
+   "first": "zai-org/GLM-OCR",
+   "rows_sum": 84400,
+   "total": 84400,
+   "ok": true
+  },
+  "pharmacy_bill_photo.jpg": {
+   "first": "zai-org/GLM-OCR",
+   "rows_sum": 9000,
+   "total": null,
+   "ok": true,
+   "fallback": "lightonai/LightOnOCR-3-4B",
+   "fallback_ok": false,
+   "fallback_rows_sum": 9000,
+   "checked_against_bill_line": 9000
+  }
+ },
  "policy": {
   "uin": "GODHLIP24179V022324",
   "sum_insured": 400000,
@@ -350,10 +368,10 @@
   ]
  },
  "sie": {
-  "total_calls": 157,
-  "cached_calls": 153,
-  "credits_if_uncached": 6130.0,
-  "total_credits": 151.0,
+  "total_calls": 158,
+  "cached_calls": 158,
+  "credits_if_uncached": 5216.0,
+  "total_credits": 0,
   "by_model": {
    "docling": {
     "calls": 10,
@@ -362,7 +380,7 @@
     "seconds": 0.0,
     "failed": 0
    },
-   "lightonai/LightOnOCR-3-4B": {
+   "zai-org/GLM-OCR": {
     "calls": 10,
     "cached": 10,
     "credits": 0.0,
@@ -378,9 +396,9 @@
    },
    "BAAI/bge-m3": {
     "calls": 34,
-    "cached": 33,
+    "cached": 34,
     "credits": 0.0,
-    "seconds": 0.17,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3-Reranker-4B": {
@@ -392,19 +410,26 @@
    },
    "tencent/Hy-MT2-1.8B": {
     "calls": 39,
-    "cached": 37,
-    "credits": 147.0,
-    "seconds": 151.36,
+    "cached": 39,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
     "calls": 20,
-    "cached": 19,
-    "credits": 4.0,
-    "seconds": 0.3,
+    "cached": 20,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "lightonai/LightOnOCR-3-4B": {
+    "calls": 1,
+    "cached": 1,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    }
   }
  },
- "seconds": 0.1
+ "seconds": 0.2
 }

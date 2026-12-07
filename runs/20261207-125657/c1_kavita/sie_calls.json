@@ -10,24 +10,24 @@
   "note_credits": 40.0
  },
  {
-  "model": "lightonai/LightOnOCR-3-4B",
+  "model": "zai-org/GLM-OCR",
   "op": "extract",
   "seconds": 0.0,
   "credits": 0.0,
   "ok": true,
   "note": "",
   "cached": true,
-  "note_credits": 147.0
+  "note_credits": 25.0
  },
  {
-  "model": "lightonai/LightOnOCR-3-4B",
+  "model": "zai-org/GLM-OCR",
   "op": "extract",
   "seconds": 0.0,
   "credits": 0.0,
   "ok": true,
   "note": "",
   "cached": true,
-  "note_credits": 136.0
+  "note_credits": 25.0
  },
  {
   "model": "docling",
@@ -322,42 +322,42 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 150.26,
-  "credits": 96.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 96.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.1,
-  "credits": 51.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 51.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.17,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.3,
-  "credits": 4.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 4.0
  },
  {
   "model": "openai/whisper-large-v3-turbo",

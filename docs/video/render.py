@@ -42,6 +42,7 @@ SC = [
     ("07", ["s06"], [sil(0.3), (A / "s06.wav", 0), sil(0.8)]),
     ("08", ["s07"], [sil(0.3), (A / "s07a.wav", 0), sil(0.4), (VOICE / "vn2_elevenlabs_ravi.mp3", 0), sil(0.4), (A / "s07b.wav", 0), sil(0.8)]),
     ("09", ["s08"], [sil(0.3), (VOICE / "vn3_elevenlabs_alok.mp3", 0), sil(0.4), (A / "s08.wav", 0), sil(0.8)]),
+    ("09b", ["s08c"], [sil(0.3), (A / "s08c.wav", 0), sil(0.8)]),
     ("10", ["s09"], [sil(0.3), (A / "s09.wav", 0), sil(0.8)]),
     ("11", ["s10"], [sil(0.3), (A / "s10.wav", 0), sil(1.0)]),
     ("12", ["s11"], [sil(0.3), (A / "s11.wav", 0), sil(2.5)]),

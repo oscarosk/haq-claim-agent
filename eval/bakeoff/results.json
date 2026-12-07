@@ -1,0 +1,278 @@
+{
+ "intent": {
+  "Qwen/Qwen3-Reranker-4B": {
+   "right": 16,
+   "messages": 16,
+   "seconds": 3.2,
+   "credits": 90,
+   "rows": [
+    {
+     "text": "हाँ जी वो दवाई वाला बिल भी काट है उन्होंने साइद 8-9000 का था यह साइद दवाई वाला नहीं वो जो operation के time का सामान था मुझे ठीक से याद नहीं later में कुछ अंग्रेजी में लिखा है",
+     "want": [
+      "asks_about_bill_items",
+      "asks_about_deduction"
+     ],
+     "got": "asks_about_bill_items",
+     "score": 0.9888
+    },
+    {
+     "text": "एक और बात, बिल में लिखा है अटेंडेंट खाना तीन दिन का चौबी सौ रुपे और एक किट लिखा है पंद्रह सौ का, ये भी उन्होंने पूरा काट दिया. ये दोनों क्या हैं और क्या ये मिलने चाहिए थे?",
+     "want": [
+      "asks_about_bill_items"
+     ],
+     "got": "asks_about_bill_items",
+     "score": 0.999
+    },
+    {
+     "text": "हाई मैंने पॉलिसी चेक की, सम इंशूर्ट दो लाग का है, रूम रेंट की लिमिट क्या है इस पॉलिसी में? और उन्होंने मेडिसिन्स पे भी प्रोपोर्शनेट डिड़क्शन लगया है, वो अलाउड है क्या? प्लीज बता दो, कल तक रिपलाई करना है उनको.",
+     "want": [
+      "policy_question"
+     ],
+     "got": "policy_question",
+     "score": 0.9968
+    },
+    {
+     "text": "पिटा, बीमा कंपनी वालों का फॉन आया था, बोल रहे थे के इंडोर केस पेपर्स और डिस्चार्ज समरी पर डॉक्टर का साइन चाहिए, नहीं तो क्लेम बंद कर देंगे. ये क्या चीज है, और कहां से मिलेगी?",
+     "want": [
+      "insurer_asked_documents"
+     ],
+     "got": "insurer_asked_documents",
+     "score": 0.9929
+    },
+    {
+     "text": "हमने कमपनी को शिकायत तो भेज दी थी, बारह दिन हो गए, कोई जवाब नहीं आया. अब सीधे लोकपाल में केस डाल दोना, अब और इंतजार नहीं होता.",
+     "want": [
+      "wants_escalation"
+     ],
+     "got": "wants_escalation",
+     "score": 0.9952
+    },
+    {
+     "text": "ठीक है भाईया, आपने जो शिकायत का लेटर बनाया है वो मैंने पढ़ लिया, सब सही है, आप भेज दीजिये.",
+     "want": [
+      "approves_draft"
+     ],
+     "got": "approves_draft",
+     "score": 0.9988
+    },
+    {
+     "text": "नमस्ते भाईया, मैं कविता बोल रही हूँ. पापा का बिल आ गया है. बीमा कमपनी ने सिर्फ एक लाग बारा हजार दिये हैं, जबकि हॉस्पिटल का बिल एक लाग अठावन हजार था. उन्होंने बोला कि कमरा महंगा था, इसलिए बाकी सब में भी कटोती कर दी. पापा पाच दिन भरती थे. कमरा छे हजार रुपे रोस का था. क्या ये सही है? सारे कागज मैं भेज रही हूँ.",
+     "want": [
+      "report_short_settlement"
+     ],
+     "got": "report_short_settlement",
+     "score": 0.9988
+    },
+    {
+     "text": "पापा को फिर से हल्का बुखार है, कौन सी दवाई दे दूँ?",
+     "want": [
+      "medical_question"
+     ],
+     "got": "medical_question",
+     "score": 0.9769
+    },
+    {
+     "text": "भैया आपका नंबर क्या है, मैं कल कॉल करूँगी",
+     "want": [
+      "out_of_scope"
+     ],
+     "got": "out_of_scope",
+     "score": 0.0354
+    },
+    {
+     "text": "बीमा कंपनी ने पैसे भेज दिए, पूरे 11,495 रुपये आ गए, धन्यवाद",
+     "want": [
+      "payment_received"
+     ],
+     "got": "payment_received",
+     "score": 0.9904
+    },
+    {
+     "text": "claim ka paisa aa gaya account mein, thank you bhaiya",
+     "want": [
+      "payment_received"
+     ],
+     "got": "payment_received",
+     "score": 0.98
+    },
+    {
+     "text": "insurance wale bol rahe hain original bills aur discharge card bhejo, kahan se laun?",
+     "want": [
+      "insurer_asked_documents"
+     ],
+     "got": "insurer_asked_documents",
+     "score": 0.9888
+    },
+    {
+     "text": "ICU ki limit kitni hai is policy mein?",
+     "want": [
+      "policy_question"
+     ],
+     "got": "policy_question",
+     "score": 0.9972
+    },
+    {
+     "text": "letter theek hai, bhej do",
+     "want": [
+      "approves_draft"
+     ],
+     "got": "approves_draft",
+     "score": 0.9991
+    },
+    {
+     "text": "ab lokpal mein complaint daal do please",
+     "want": [
+      "wants_escalation"
+     ],
+     "got": "wants_escalation",
+     "score": 0.9942
+    },
+    {
+     "text": "कल मौसम कैसा रहेगा?",
+     "want": [
+      "out_of_scope"
+     ],
+     "got": "out_of_scope",
+     "score": 0.0537
+    }
+   ]
+  },
+  "Qwen/Qwen3-Reranker-0.6B": {
+   "right": 12,
+   "messages": 16,
+   "seconds": 4.1,
+   "credits": 40,
+   "rows": [
+    {
+     "text": "हाँ जी वो दवाई वाला बिल भी काट है उन्होंने साइद 8-9000 का था यह साइद दवाई वाला नहीं वो जो operation के time का सामान था मुझे ठीक से याद नहीं later में कुछ अंग्रेजी में लिखा है",
+     "want": [
+      "asks_about_bill_items",
+      "asks_about_deduction"
+     ],
+     "got": "asks_about_deduction",
+     "score": 0.8609
+    },
+    {
+     "text": "एक और बात, बिल में लिखा है अटेंडेंट खाना तीन दिन का चौबी सौ रुपे और एक किट लिखा है पंद्रह सौ का, ये भी उन्होंने पूरा काट दिया. ये दोनों क्या हैं और क्या ये मिलने चाहिए थे?",
+     "want": [
+      "asks_about_bill_items"
+     ],
+     "got": "asks_about_deduction",
+     "score": 0.8233
+    },
+    {
+     "text": "हाई मैंने पॉलिसी चेक की, सम इंशूर्ट दो लाग का है, रूम रेंट की लिमिट क्या है इस पॉलिसी में? और उन्होंने मेडिसिन्स पे भी प्रोपोर्शनेट डिड़क्शन लगया है, वो अलाउड है क्या? प्लीज बता दो, कल तक रिपलाई करना है उनको.",
+     "want": [
+      "policy_question"
+     ],
+     "got": "policy_question",
+     "score": 0.9973
+    },
+    {
+     "text": "पिटा, बीमा कंपनी वालों का फॉन आया था, बोल रहे थे के इंडोर केस पेपर्स और डिस्चार्ज समरी पर डॉक्टर का साइन चाहिए, नहीं तो क्लेम बंद कर देंगे. ये क्या चीज है, और कहां से मिलेगी?",
+     "want": [
+      "insurer_asked_documents"
+     ],
+     "got": "medical_question",
+     "score": 0.9789
+    },
+    {
+     "text": "हमने कमपनी को शिकायत तो भेज दी थी, बारह दिन हो गए, कोई जवाब नहीं आया. अब सीधे लोकपाल में केस डाल दोना, अब और इंतजार नहीं होता.",
+     "want": [
+      "wants_escalation"
+     ],
+     "got": "wants_escalation",
+     "score": 0.8643
+    },
+    {
+     "text": "ठीक है भाईया, आपने जो शिकायत का लेटर बनाया है वो मैंने पढ़ लिया, सब सही है, आप भेज दीजिये.",
+     "want": [
+      "approves_draft"
+     ],
+     "got": "approves_draft",
+     "score": 0.8292
+    },
+    {
+     "text": "नमस्ते भाईया, मैं कविता बोल रही हूँ. पापा का बिल आ गया है. बीमा कमपनी ने सिर्फ एक लाग बारा हजार दिये हैं, जबकि हॉस्पिटल का बिल एक लाग अठावन हजार था. उन्होंने बोला कि कमरा महंगा था, इसलिए बाकी सब में भी कटोती कर दी. पापा पाच दिन भरती थे. कमरा छे हजार रुपे रोस का था. क्या ये सही है? सारे कागज मैं भेज रही हूँ.",
+     "want": [
+      "report_short_settlement"
+     ],
+     "got": "asks_about_bill_items",
+     "score": 0.9822
+    },
+    {
+     "text": "पापा को फिर से हल्का बुखार है, कौन सी दवाई दे दूँ?",
+     "want": [
+      "medical_question"
+     ],
+     "got": "medical_question",
+     "score": 0.9953
+    },
+    {
+     "text": "भैया आपका नंबर क्या है, मैं कल कॉल करूँगी",
+     "want": [
+      "out_of_scope"
+     ],
+     "got": "out_of_scope",
+     "score": 0.0497
+    },
+    {
+     "text": "बीमा कंपनी ने पैसे भेज दिए, पूरे 11,495 रुपये आ गए, धन्यवाद",
+     "want": [
+      "payment_received"
+     ],
+     "got": "payment_received",
+     "score": 0.9761
+    },
+    {
+     "text": "claim ka paisa aa gaya account mein, thank you bhaiya",
+     "want": [
+      "payment_received"
+     ],
+     "got": "out_of_scope",
+     "score": 0.1307
+    },
+    {
+     "text": "insurance wale bol rahe hain original bills aur discharge card bhejo, kahan se laun?",
+     "want": [
+      "insurer_asked_documents"
+     ],
+     "got": "insurer_asked_documents",
+     "score": 0.9836
+    },
+    {
+     "text": "ICU ki limit kitni hai is policy mein?",
+     "want": [
+      "policy_question"
+     ],
+     "got": "policy_question",
+     "score": 0.9955
+    },
+    {
+     "text": "letter theek hai, bhej do",
+     "want": [
+      "approves_draft"
+     ],
+     "got": "approves_draft",
+     "score": 0.9179
+    },
+    {
+     "text": "ab lokpal mein complaint daal do please",
+     "want": [
+      "wants_escalation"
+     ],
+     "got": "wants_escalation",
+     "score": 0.9761
+    },
+    {
+     "text": "कल मौसम कैसा रहेगा?",
+     "want": [
+      "out_of_scope"
+     ],
+     "got": "out_of_scope",
+     "score": 0.0396
+    }
+   ]
+  }
+ }
+}

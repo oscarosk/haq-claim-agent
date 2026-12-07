@@ -1,0 +1,23 @@
+{
+ "lightonai/LightOnOCR-3-4B": {
+  "fields_right": 159,
+  "fields": 159,
+  "seconds": 49.0,
+  "credits": 1266,
+  "errors": []
+ },
+ "lightonai/LightOnOCR-2-1B": {
+  "fields_right": 159,
+  "fields": 159,
+  "seconds": 88.3,
+  "credits": 2000,
+  "errors": []
+ },
+ "zai-org/GLM-OCR": {
+  "fields_right": 159,
+  "fields": 159,
+  "seconds": 8.5,
+  "credits": 250,
+  "errors": []
+ }
+}

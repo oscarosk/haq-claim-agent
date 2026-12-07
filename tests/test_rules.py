@@ -1,3 +1,4 @@
+import pytest
 """Rule engine tests. The worked numbers are written out so a reviewer can check them by hand."""
 
 from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions, expected_settlement
@@ -90,3 +91,17 @@ def test_copay_clause_is_read_from_the_wording():
         pytest.skip("policy wording not downloaded")
     f = read_policy(w.read_text())
     assert f.copay_pct == 5.0 and verify_quote(f.copay_quote, w.read_text())
+
+
+def test_pipe_tables_without_outer_pipes():
+    from haq.tables import pipe_tables
+    md = "Item | Qty | Rate | Amount\n------- | ----- | ----- | -----\nInj X 1 g | 10 | 185 | 1,850\nTotal | | | 1,850\n"
+    t = pipe_tables(md)[0]
+    assert t[0] == ["Item", "Qty", "Rate", "Amount"] and t[1][3] == "1,850"
+
+
+@pytest.mark.parametrize("md,want", [("| **Total** | | | **11,000** |", 11000), ("Total | | | 18,300", 18300),
+                                      ("<tr><td></td><td>Total</td><td>1,58,000</td></tr>", 158000), ("Total 1,58,000", 158000)])
+def test_bill_total(md, want):
+    from haq.pipeline import bill_total
+    assert bill_total(md) == want

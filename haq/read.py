@@ -19,6 +19,7 @@ from haq import sie
 from haq.config import rules as _rules
 
 OCR = _rules()["models"]["ocr"]
+OCR_FALLBACK = _rules()["models"]["ocr_fallback"]
 PDF = _rules()["models"]["pdf"]
 SPEECH = _rules()["models"]["speech"]
 MAX_EDGE = 2048  # LightOnOCR's recommended longest edge
@@ -41,12 +42,13 @@ def _png(path: Path) -> bytes:
     return buf.getvalue()
 
 
-def read_photo(path: Path) -> Reading:
-    r = sie.call("extract", OCR, Item(id=f"ocr/{path.stem}", images=[_png(path)]))
+def read_photo(path: Path, model: str | None = None) -> Reading:
+    model = model or OCR
+    r = sie.call("extract", model, Item(id=f"ocr/{path.stem}", images=[_png(path)]))
     text = next((e.get("text", "") for e in r.get("entities") or [] if e.get("label") == "markdown"), None)
     if text is None:
-        raise RuntimeError(f"{OCR} replied without a markdown entity for {path.name}")
-    return Reading(path.name, "photo", OCR, text)
+        raise RuntimeError(f"{model} replied without a markdown entity for {path.name}")
+    return Reading(path.name, "photo", model, text)
 
 
 def read_pdf(path: Path) -> Reading:

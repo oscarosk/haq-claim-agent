@@ -31,8 +31,9 @@ def pipe_tables(md: str) -> list[list[list[str]]]:
     out, cur = [], []
     for line in md.splitlines() + [""]:
         s = line.strip()
-        if s.startswith("|") and s.endswith("|"):
-            cells = [c.strip() for c in s.strip("|").split("|")]
+        # "| a | b |" and also "a | b" (GLM-OCR writes tables without the outer pipes)
+        if (s.startswith("|") and s.endswith("|")) or (s.count("|") >= 2 and (cur or "|" in s)):
+            cells = [c.strip() for c in (s[1:] if s.startswith("|") else s).rstrip("|").split("|")]
             if all(re.fullmatch(r":?-{2,}:?", c) for c in cells if c):
                 continue
             cur.append([_clean(c) for c in cells])

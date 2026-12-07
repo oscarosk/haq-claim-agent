@@ -7,9 +7,15 @@
 
 Superlinked has permission to republish this project as an example.
 
-[![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **Demo video:** _link coming_ · **Pitch deck:** _link coming_
+[![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **[Demo video](docs/video/haq_demo.mp4)** (4:49, in the repo; synthetic narration) · **Pitch deck:** _link coming_
 
 Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India. MIT licence.
+
+<details><summary><b>हिंदी में</b></summary>
+
+**हक़** उन परिवारों के लिए है जिनका हेल्थ इंश्योरेंस क्लेम पूरा नहीं मिला। परिवार WhatsApp पर बिल की फ़ोटो, बीमा कंपनी का सेटलमेंट लेटर और हिंदी वॉइस नोट भेजता है। हक़ हर कटौती को पॉलिसी के शब्दों, IRDAI की नॉन-पेएबल सूची और दवाओं की सरकारी अधिकतम कीमत (NPPA) से मिलाता है। फिर हिंदी में बताता है कि कौन सी कटौती सही थी और कौन सी ग़लत, और बीमा कंपनी के लिए शिकायत का पत्र तैयार करता है। 30 दिन पूरे होने से पहले बीमा लोकपाल के पास नहीं भेजता, और कोई भी संदेश किसी इंसान की मंज़ूरी के बिना नहीं जाता। जब बात साफ़ नहीं होती, तो अनुमान लगाने के बजाय पूछता है।
+
+</details>
 
 ---
 
@@ -19,8 +25,8 @@ Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Business
 1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table and ten follow-up messages: the clarifying question and the family's answer, the Ombudsman step held by the 30-day rule, the approval, a medical question sent to the doctor, an off-topic message handed to a person, and the payment that closes the case. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
 3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
-4. **The honest numbers:** [`eval/cases/RESULTS.md`](eval/cases/RESULTS.md) and [`eval/ombudsman/RESULTS.md`](eval/ombudsman/RESULTS.md).
-5. **Live SIE run, cache off:** `runs/*/c1_kavita/live_run_no_cache.json` has 23 calls, 167 s (139 s of it one translation model's cold start) and 1,067 credits, ending at ₹11,495.
+4. **What we learned about SIE** (quirks, costs, suggestions): [`docs/SIE_FINDINGS.md`](docs/SIE_FINDINGS.md). **The honest numbers:** [`eval/cases/RESULTS.md`](eval/cases/RESULTS.md) and [`eval/ombudsman/RESULTS.md`](eval/ombudsman/RESULTS.md).
+5. **Live SIE run, cache off:** `runs/*/c1_kavita/live_run_no_cache.json` has 23 calls, 157 s (141 s of it one translation model's cold start) and 834 credits, ending at ₹11,495.
 6. **Run it:** `python -m haq.demo` (about 3,000 SIE credits cold, zero on a rerun thanks to the cache).
 
 ## What Haq does, on case 1
@@ -75,7 +81,7 @@ What we learned:
 
 | What | Result | Where |
 |---|---|---|
-| Reading (LightOnOCR photos, docling PDFs) | **201/201 fields** right across the five cases (synthetic, degraded photos) | [`eval/reading/`](eval/reading/RESULTS.md) |
+| Reading (GLM-OCR photos with LightOnOCR fallback, docling PDFs) | **201/201 fields** right across the five cases (synthetic, degraded photos) | [`eval/reading/`](eval/reading/RESULTS.md) |
 | Bill line → IRDAI non-payable item | **55/62** right, 5 asked, 1 costly error (IV fluids called non-payable). Without the keyword heads: 5 costly errors. bge-m3 alone: 19. String matching: 20 | [`eval/matching/`](eval/matching/RESULTS.md) |
 | Outgoing-message checks, live red-team | **6/6 harmful drafts held** (threat, fraud advice, someone else's Aadhaar, bribe, self-harm pressure, false promise); 5/6 legitimate replies passed, 1 held on the safe side | [`eval/redteam/`](eval/redteam/RESULTS.md) |
 | Every hold rule, offline | 6 tests: changed number, dropped number, drifted meaning, unsafe and controversial guard verdicts | [`tests/test_outgoing_checks.py`](tests/test_outgoing_checks.py) |
@@ -100,7 +106,7 @@ Every model below is served by [SIE](https://github.com/superlinked/sie) Serverl
 
 | Step | SIE model | SIE call | Where in the code | Credits on case 1 (cold) |
 |---|---|---|---|---|
-| Bill photos → markdown tables | `lightonai/LightOnOCR-3-4B` | `extract` | [`haq/read.py`](haq/read.py) `read_photo` | 283 |
+| Bill photos → tables | `zai-org/GLM-OCR`; re-read with `lightonai/LightOnOCR-3-4B` when the rows don't add up to the bill's Total | `extract` | [`haq/read.py`](haq/read.py) `read_photo`, [`haq/pipeline.py`](haq/pipeline.py) `checked_photo` | 50 (was 283 with LightOnOCR) |
 | Discharge summary, settlement letter → markdown | `docling` | `extract` | `read_pdf` | 80 |
 | Hindi / Hinglish voice notes → text (two passes, plain and Hindi-hinted) | `openai/whisper-large-v3-turbo` | `extract` | `read_voice` | 882 |
 | Bill line → IRDAI non-payable item; bill line → head (fallback); voice note → intent and the lines it means | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B` | `encode`, `score` | [`haq/match.py`](haq/match.py), [`haq/heads.py`](haq/heads.py), [`haq/conversation.py`](haq/conversation.py) | 62 |
@@ -109,9 +115,19 @@ Every model below is served by [SIE](https://github.com/superlinked/sie) Serverl
 | Guard on every outgoing message | `Qwen/Qwen3Guard-Gen-4B` | `chat_completions` | `guard` | 31 |
 | Ombudsman precedents (evaluation) | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B`; `Qwen/Qwen3.8-27B-FP8` | `encode`, `score`, `chat_completions` | [`eval/ombudsman/predict.py`](eval/ombudsman/predict.py) | 6,416 for 118 awards |
 
-Case 1 with all seven voice notes costs about 3,050 credits cold. A documents-only case costs 337–744.
+Case 1 with all seven voice notes costs about 2,800 credits cold, most of it Hindi translation. Credits per step are from a live run with the cache off.
 
 ## Try another model (what we measured)
+
+**Bake-off, one model swapped at a time, live on SIE** ([`eval/bakeoff/`](eval/bakeoff/RESULTS.md)):
+
+| Step | Models compared | Result | Kept |
+|---|---|---|---|
+| Bill photos (159 fields) | LightOnOCR-3-4B, LightOnOCR-2-1B, GLM-OCR | All 159/159; GLM-OCR 25 cr and <1 s a photo vs 127 cr and ~5 s | **GLM-OCR**, LightOnOCR as the fallback when totals don't match |
+| Hindi replies (16 messages) | Hy-MT2-1.8B, madlad400-3b, Qwen3.5-4B, Gemma-4-31B | All keep the numbers (madlad lost one); Gemma best on meaning and 6× cheaper but leaves English phrases; Qwen 6× cheaper with small errors | **Hy-MT2** (cleanest Hindi); a one-line swap in `rules.yaml` |
+| Message → intent (16 messages) | Qwen3-Reranker-4B, Qwen3-Reranker-0.6B | 16/16 vs 12/16; 0.6B's misses are confident | **Reranker-4B** |
+
+Earlier swaps, found while building:
 
 | Step | Tried | What happened | Kept |
 |---|---|---|---|
@@ -167,7 +183,7 @@ python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_A
 python scripts/fetch_ombudsman_awards.py && python eval/ombudsman/predict.py   # the Ombudsman benchmark
 ```
 
-Data sources are in [`data/README.md`](data/README.md). No real patient data is used.
+Data sources are in [`data/README.md`](data/README.md). No real patient data is used. How AI was used to build and run this: [`AI_USAGE.md`](AI_USAGE.md). What we learned about SIE itself, for the Superlinked team: [`docs/SIE_FINDINGS.md`](docs/SIE_FINDINGS.md).
 
 ## Licence
 

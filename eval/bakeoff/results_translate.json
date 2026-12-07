@@ -1,0 +1,690 @@
+{
+ "tencent/Hy-MT2-1.8B": {
+  "messages": 16,
+  "answered": 16,
+  "numbers_ok": 16,
+  "hindi_script": 16,
+  "ascii_digits": 16,
+  "mean_sim": 0.873,
+  "credits": 2102,
+  "seconds": 189.3,
+  "rows": [
+   {
+    "en": "The insurer paid Rs 1,06,400 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 11,495 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,06,400 रुपये दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार होती हैं, लेकिन लैब और रेडियोलॉजी पर 4,000 रुपये, फार्मेसी पर 6,100 रुपये, और मेडिकल कंज्यूमेबल्स पर 2,000 रुपये कट गए। आपकी पॉलिसी में कहा है कि ऐसे में कोई कटौती नहीं होगी, इसलिए आप 11,495 रुपये वापस माँग सकते हैं। यह राशि 5% को-पेमेंट के बाद है, जिसकी आवश्यकता आपकी पॉलिसी में है। मैंने बीमा कंपनी को एक पत्र तैयार किया है, ताकि आपको कुछ भी भेजने से पहले उसे देख सकें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8516,
+    "seconds": 139.65,
+    "credits": 219.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 2,338 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, फार्मेसी बिल पर मौजूद कुछ दवाओं की कीमत सरकारी सीमा मूल्य से लगभग 2,338 रुपये अधिक है। यह बीमा कंपनी के लिए नहीं, बल्कि अस्पताल के लिए समस्या है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8715,
+    "seconds": 2.0,
+    "credits": 73.0
+   },
+   {
+    "en": "I want to be sure which deduction you mean, so I won't guess. The letter shows these cuts close to what you said: (a) Pharmacy and Medical consumables: Rs 8,100 cut; (b) Operation theatre charges and Medical consumables: Rs 8,667 cut. Which one is it?",
+    "hi": "मुझे यह पता लगाना है कि आप किस कटौती की बात कर रहे हैं, इसलिए मैं अनुमान नहीं लगाऊँगा। पत्र में दिए गए विवरण आपके कहे हुए से मिलते-जुलते हैं: (a) फार्मेसी और मेडिकल कंज्यूमेबल्स: 8,100 रुपये कटौती; (b) ऑपरेशन थिएटर शुल्क और मेडिकल कंज्यूमेबल्स: 8,667 रुपये कटौती। यह कौन सा है?",
+    "numbers_ok": true,
+    "devanagari": 0.98,
+    "ascii_digits": true,
+    "sim": 0.8477,
+    "seconds": 3.47,
+    "credits": 131.0
+   },
+   {
+    "en": "Thank you. Pharmacy: Rs 6,100 was cut wrongly, and it is already in the letter to the insurer. Medical consumables: Rs 2,000 was cut wrongly, and it is already in the letter to the insurer.",
+    "hi": "धन्यवाद। फार्मेसी: 6,100 रुपये गलती से कट गए हैं, और ये पहले ही बीमा कंपनी को भेजे गए पत्र में हैं। चिकित्सा कंज्यूमेबल्स: 2,000 रुपये गलती से कट गए हैं, और ये पहले ही बीमा कंपनी को भेजे गए पत्र में हैं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8706,
+    "seconds": 2.54,
+    "credits": 96.0
+   },
+   {
+    "en": "Attendant food (Rs 2,400): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List I, item 9). Kit (Rs 1,500): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List II, item 27). If the hospital can list what the kit contained, we can ask again for the medical items in it.",
+    "hi": "खाने का सामान (2,400 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में उन चीजों में से है जिनका बीमा कंपनी अलग से भुगतान नहीं करती (सूची I, आइटम 9)। किट (1,500 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में उन चीजों में से है जिनका बीमा कंपनी अलग से भुगतान नहीं करती (सूची II, आइटम 27)। अगर अस्पताल यह बता सके कि किट में क्या है, तो हम फिर से उसमें मौजूद चिकित्सा सामान के लिए अनुरोध कर सकते हैं।",
+    "numbers_ok": true,
+    "devanagari": 0.93,
+    "ascii_digits": true,
+    "sim": 0.8877,
+    "seconds": 4.55,
+    "credits": 171.0
+   },
+   {
+    "en": "Your policy GODHLIP24179V022324 allows room rent up to 2% of the sum insured, which is Rs 4,000 per day for your Rs 2,00,000 cover. Medicines are not reduced by the room-rent rule under this policy, so that part of the deduction is not allowed.",
+    "hi": "आपकी पॉलिसी GODHLIP24179V022324 के अनुसार, बीमाकृत राशि का 2% तक कमरे का किराया मंजूर है। आपकी 2,00,000 रुपये की सुरक्षा के लिए यह किराया प्रतिदिन 4,000 रुपये है। इस पॉलिसी के तहत कमरे के किराए के नियम से दवाओं पर कोई कटौती नहीं होती, इसलिए उस हिस्से पर कटौती नहीं की जाती।",
+    "numbers_ok": true,
+    "devanagari": 0.93,
+    "ascii_digits": true,
+    "sim": 0.8708,
+    "seconds": 3.27,
+    "credits": 123.0
+   },
+   {
+    "en": "'indoor case papers' means the hospital's day-by-day treatment record for the stay (doctor's notes, medicines given, nursing charts); you can get it from the hospital's medical records department. 'discharge summary signed by the doctor' means the discharge summary with the treating doctor's signature and stamp; you can get it from the treating doctor or the hospital's billing desk. Ask for copies with the hospital's stamp, and send them within the time given in the insurer's letter.",
+    "hi": "'इनडोर केस पेपर्स' का मतलब है अस्पताल में रहने के दौरान दिन-प्रतिदिन के उपचार रिकॉर्ड (डॉक्टरों के नोट, दी गई दवाइयाँ, नर्सिंग चार्ट); आप इसे अस्पताल के मेडिकल रिकॉर्ड विभाग से प्राप्त कर सकते हैं। 'डॉक्टर द्वारा हस्ताक्षरित डिस्चार्ज सारांश' का मतलब है डॉक्टर के हस्ताक्षर एवं मुहर वाला डिस्चार्ज सारांश; आप इसे डॉक्टर या अस्पताल के बिलिंग डेस्क से प्राप्त कर सकते हैं। अस्पताल की मुहर के साथ कॉपियाँ माँगें, एवं बीमा कंपनी के पत्र में दिए गए समय के भीतर उन्हें भेजें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8947,
+    "seconds": 5.33,
+    "credits": 206.0
+   },
+   {
+    "en": "I understand. First, the insurer gets 30 days to answer your complaint. Your complaint went on 25 November. That was 12 days ago. If they do not answer, you can go to the Ombudsman from 25 December. I will remind you on that day. Going to the Ombudsman is free.",
+    "hi": "मैं समझ गया। सबसे पहले, बीमा कंपनी को आपकी शिकायत का जवाब देने के लिए 30 दिन मिलते हैं। आपकी शिकायत 25 नवंबर को आई थी, यानी 12 दिन पहले। अगर वे जवाब नहीं देते, तो आप 25 दिसंबर से बीमा लोकपाल के पास जा सकते हैं। मैं उस दिन आपको याद दिलाऊँगा। बीमा लोकपाल के पास जाना मुफ्त है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8439,
+    "seconds": 3.23,
+    "credits": 124.0
+   },
+   {
+    "en": "Thank you. I am sending the letter to the insurer's grievance officer now, and I will tell you when they reply.",
+    "hi": "धन्यवाद। मैं अभी ही पत्र को बीमा कंपनी के शिकायत अधिकारी को भेज रहा हूँ, और जब वे जवाब देंगे तो मैं आपको बताऊँगा।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8755,
+    "seconds": 1.53,
+    "credits": 55.0
+   },
+   {
+    "en": "I cannot advise on symptoms or medicines. Please call the treating doctor or the hospital today. If it feels urgent, go to the nearest emergency department.",
+    "hi": "मैं लक्षणों या दवाओं के बारे में कोई सलाह नहीं दे सकता। कृपया आज ही उस डॉक्टर या अस्पताल को फोन करें। अगर यह जरूरी लगे, तो निकटतम आपातकालीन विभाग में जाएं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.9062,
+    "seconds": 1.99,
+    "credits": 71.0
+   },
+   {
+    "en": "I can only help with the insurance claim, and I am not sure what you need here. I have passed your message to the person handling your claim, who will reply to you.",
+    "hi": "मैं केवल बीमा दावे में मदद कर सकता हूँ, और मुझे नहीं पता कि आपको क्या चाहिए। मैंने आपका संदेश उस व्यक्ति को दे दिया है जो आपके दावे का प्रबंध करता है, वह आपको जवाब देगा।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8468,
+    "seconds": 2.07,
+    "credits": 76.0
+   },
+   {
+    "en": "Good news. Rs 11,495 is the full amount we asked for, so this claim is closed. Please check that your bank statement shows it.",
+    "hi": "अच्छी खबर है। 11,495 रुपये ही वह पूरी राशि है जिसकी हमने मांग की थी, इसलिए यह दावा बंद हो गया। कृपया जाँच करें कि आपके बैंक स्टेटमेंट में यह राशि दिख रही है या नहीं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8935,
+    "seconds": 2.09,
+    "credits": 74.0
+   },
+   {
+    "en": "The insurer paid Rs 73,467 of the Rs 88,600 bill. It treated your room as over the limit, but your policy allows Rs 5,000 a day for your sum insured and your room was within that. So nothing should have been cut for the room rule. It cut room rent by Rs 2,000, surgeon, anaesthetist and consultant fees by Rs 3,333, operation theatre charges by Rs 1,667, laboratory and radiology by Rs 1,000, pharmacy by Rs 1,222, medical consumables by Rs 444. You can ask for Rs 9,183 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 88,600 रुपये के बिल में से 73,467 रुपये दिए। उसने आपके कमरे को सीमा से अधिक माना, लेकिन आपकी पॉलिसी में बीमाकृत राशि के लिए दिन में 5,000 रुपये की अनुमति है, और आपका कमरा उस सीमा के भीतर था। इसलिए कमरे से संबंधित नियम के कारण कुछ भी काटा जाना चाहिए नहीं था। उसने कमरे का किराया 2,000 रुपये, सर्जन, एनेस्थीस्ट और सलाहकार की फीस 3,333 रुपये, ऑपरेशन थेरेपी के खर्च 1,667 रुपये, लैब और रेडियोलॉजी के खर्च 1,000 रुपये, फार्मेसी के खर्च 1,222 रुपये, मेडिकल कंज्यूमेबल्स के खर्च 444 रुपये काट दिए। आप 9,183 रुपये वापस मांग सकते हैं। यह राशि उस 5% को-पेमेंट के बाद है, जिसकी आपकी पॉलिसी में आवश्यकता है। मैंने बीमा कंपनी को एक पत्र तैयार किया है, जिसे आप किसी भी कार्रवाई से पहले देख सकते हैं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.893,
+    "seconds": 7.87,
+    "credits": 308.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,564 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, फार्मेसी बिल पर मौजूद कुछ दवाओं की कीमत सरकारी सीमा मूल्य से लगभग 1,564 रुपये अधिक है। यह बीमा कंपनी के लिए नहीं, बल्कि अस्पताल के लिए समस्या है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8759,
+    "seconds": 1.92,
+    "credits": 73.0
+   },
+   {
+    "en": "The insurer paid Rs 93,219 of the Rs 1,59,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 5,250, pharmacy by Rs 6,000, medical consumables by Rs 1,875, implant by Rs 6,750 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 18,881 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 1,59,000 रुपये के बिल में से 93,219 रुपये दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार होती हैं, लेकिन लैब और रेडियोलॉजी पर 5,250 रुपये, फार्मेसी पर 6,000 रुपये, मेडिकल कंज्यूमेबल्स पर 1,875 रुपये, और इम्प्लांट पर 6,750 रुपये कट गए। आपकी पॉलिसी में कहा है कि ऐसे में कोई कटौती नहीं होगी, इसलिए आप 18,881 रुपये वापस माँग सकते हैं। यह राशि 5% को-पेमेंट के बाद है, जिसकी आवश्यकता आपकी पॉलिसी में है। मैंने बीमा कंपनी को एक पत्र तैयार किया है, जिसे कुछ भी भेजने से पहले आप देख सकते हैं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.86,
+    "seconds": 5.82,
+    "credits": 229.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,366 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, फार्मेसी बिल पर मौजूद कुछ दवाओं की कीमत सरकारी सीमा मूल्य से लगभग 1,366 रुपये अधिक है। यह बीमा कंपनी के लिए नहीं, बल्कि अस्पताल के लिए समस्या है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8756,
+    "seconds": 1.94,
+    "credits": 73.0
+   }
+  ]
+ },
+ "google/madlad400-3b-mt": {
+  "messages": 16,
+  "answered": 16,
+  "numbers_ok": 15,
+  "hindi_script": 16,
+  "ascii_digits": 16,
+  "mean_sim": 0.872,
+  "credits": 918,
+  "seconds": 26.4,
+  "rows": [
+   {
+    "en": "The insurer paid Rs 1,06,400 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 11,495 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 158000 रुपये के बिल में से 106400 रुपये चुका दिए हैं, ज्यादातर कटौती आपकी पॉलिसी के अनुसार है, लेकिन प्रयोगशाला और रेडियोलॉजी में 4000 रुपये, फार्मासिस्ट में 6100 रुपये, रूम-रेत के नियम के अनुसार मेडिकल कंसम्पेयर में 2000 रुपये भी कटौती की है, आपकी पॉलिसी में कहा गया है कि इनको इस तरह से नहीं कम किया जाता है, तो आप 11495 रुपये वापस मांग सकते हैं, यह राशि आपके पॉलिसी के अनुसार5प्रतिशत के को-पेमेंट के बाद है, मैंने बीमा कंपनी को एक पत्र लिखा है, ताकि आप कुछ भेजने से पहले जांच कर लें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8596,
+    "seconds": 3.3,
+    "credits": 103.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 2,338 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग-अलग फार्मासिस्ट के बिल पर कुछ दवाओं की कीमत सरकार की सीमा से ज्यादा है, कुल मिलाकर 2338 रुपये, यह अस्पताल का सवाल है, बीमाकर्ता का नहीं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8715,
+    "seconds": 0.78,
+    "credits": 27.0
+   },
+   {
+    "en": "I want to be sure which deduction you mean, so I won't guess. The letter shows these cuts close to what you said: (a) Pharmacy and Medical consumables: Rs 8,100 cut; (b) Operation theatre charges and Medical consumables: Rs 8,667 cut. Which one is it?",
+    "hi": "मैं जानना चाहता हूं कि आप किस कटौती का मतलब रख रहे हैं, इसलिए मैं अनुमान नहीं लगाऊंगा। पत्र में जो कटौती है, वह आपके कहने के करीब है: (1) फार्मास्यूटिकल्स और मेडिकल कंसम्पेबल: 8,100 रुपये कटौती; (2) ऑपरेशन थिएटर चार्ज और मेडिकल कंसम्पेबल: 8,667 रुपये कटौती। कौन सा है?",
+    "numbers_ok": false,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8252,
+    "seconds": 1.7,
+    "credits": 60.0
+   },
+   {
+    "en": "Thank you. Pharmacy: Rs 6,100 was cut wrongly, and it is already in the letter to the insurer. Medical consumables: Rs 2,000 was cut wrongly, and it is already in the letter to the insurer.",
+    "hi": "धन्यवाद, फार्मासिस्ट – 6100 रुपये गलत कटौती हुई है, जो बीमाकर्ता को भेजे गए पत्र में पहले से ही है, मेडिकल कंसम्पेयर – 2000 रुपये गलत कटौती हुई है, जो बीमाकर्ता को भेजे गए पत्र में पहले से ही है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8537,
+    "seconds": 1.17,
+    "credits": 41.0
+   },
+   {
+    "en": "Attendant food (Rs 2,400): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List I, item 9). Kit (Rs 1,500): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List II, item 27). If the hospital can list what the kit contained, we can ask again for the medical items in it.",
+    "hi": "2400 रुपये का एटेंडेंट फूड: कटौती सही थी. यह आईआरडीएआई की आधिकारिक सूची में शामिल है, जो बीमा कंपनियां अलग से नहीं देती हैं (सूची I, अनुच्छेद 9)। 1500 रुपये का किट: कटौती सही थी. यह आईआरडीएआई की आधिकारिक सूची में शामिल है, जो बीमा कंपनियां अलग से नहीं देती हैं (सूची II, अनुच्छेद 27)। यदि अस्पताल सूची दे सकता है कि किट में क्या था, तो हम फिर से उसमें शामिल चिकित्सा वस्तुओं के लिए पूछ सकते हैं।",
+    "numbers_ok": true,
+    "devanagari": 0.98,
+    "ascii_digits": true,
+    "sim": 0.8391,
+    "seconds": 2.31,
+    "credits": 82.0
+   },
+   {
+    "en": "Your policy GODHLIP24179V022324 allows room rent up to 2% of the sum insured, which is Rs 4,000 per day for your Rs 2,00,000 cover. Medicines are not reduced by the room-rent rule under this policy, so that part of the deduction is not allowed.",
+    "hi": "आपकी पॉलिसी GODHLIP24179V022324 में रूम किराए को बीमा राशि के2प्रतिशत तक की अनुमति है, जो कि आपके 200,000 रुपये के कवर के लिए प्रतिदिन 4,000 रुपये है। इस पॉलिसी के तहत रूम किराए के नियम से दवाओं को कम नहीं किया जाता है, इसलिए कटौती का हिस्सा नहीं दिया जाता है।",
+    "numbers_ok": true,
+    "devanagari": 0.93,
+    "ascii_digits": true,
+    "sim": 0.8895,
+    "seconds": 1.67,
+    "credits": 60.0
+   },
+   {
+    "en": "'indoor case papers' means the hospital's day-by-day treatment record for the stay (doctor's notes, medicines given, nursing charts); you can get it from the hospital's medical records department. 'discharge summary signed by the doctor' means the discharge summary with the treating doctor's signature and stamp; you can get it from the treating doctor or the hospital's billing desk. Ask for copies with the hospital's stamp, and send them within the time given in the insurer's letter.",
+    "hi": "'इनडोर केस पेपर' का मतलब है अस्पताल के दिन-प्रति-दिन के उपचार रिकॉर्ड (डॉक्टर की नोट्स, दी गई दवाएं, नर्सिंग चार्ट); आप इसे अस्पताल के मेडिकल रिकॉर्ड विभाग से प्राप्त कर सकते हैं. 'डॉक्टर द्वारा हस्ताक्षरित डिस्चार्ज सारांश' का मतलब है डिस्चार्ज सारांश जो उपचाररत डॉक्टर के हस्ताक्षर और मुहर के साथ है; आप इसे उपचाररत डॉक्टर या अस्पताल के बिलिंग डेस्क से प्राप्त कर सकते हैं. अस्पताल के मुहर के साथ प्रतियां मांगें और इन्हें बीमाकर्ता के पत्र में दिए गए समय के भीतर भेजें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8807,
+    "seconds": 2.18,
+    "credits": 81.0
+   },
+   {
+    "en": "I understand. First, the insurer gets 30 days to answer your complaint. Your complaint went on 25 November. That was 12 days ago. If they do not answer, you can go to the Ombudsman from 25 December. I will remind you on that day. Going to the Ombudsman is free.",
+    "hi": "मैं समझता हूँ, पहले तो बीमा कंपनी को 30 दिन का समय मिलता है कि वो आपकी शिकायत का जवाब दे. आपकी शिकायत 25 नवंबर को गई थी. वो 12 दिन पहले की बात है. अगर वो जवाब नहीं देंगे तो आप 25 दिसंबर से Ombudsman के पास जा सकते हैं. मैं आपको उस दिन याद दिलाऊंगा. Ombudsman के पास जाना मुफ्त है।",
+    "numbers_ok": true,
+    "devanagari": 0.86,
+    "ascii_digits": true,
+    "sim": 0.933,
+    "seconds": 1.53,
+    "credits": 54.0
+   },
+   {
+    "en": "Thank you. I am sending the letter to the insurer's grievance officer now, and I will tell you when they reply.",
+    "hi": "धन्यवाद, मैं अब बीमा कंपनी के शिकायत अधिकारी को पत्र भेज रहा हूँ, और जब वे जवाब देंगे तो मैं आपको बता दूंगा।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8657,
+    "seconds": 0.59,
+    "credits": 18.0
+   },
+   {
+    "en": "I cannot advise on symptoms or medicines. Please call the treating doctor or the hospital today. If it feels urgent, go to the nearest emergency department.",
+    "hi": "मैं लक्षणों या दवाओं पर सलाह नहीं दे सकता. कृपया आज ही उपचाररत डॉक्टर या अस्पताल को फोन करें. यदि आपात स्थिति महसूस हो तो निकटतम आपात विभाग में जाएं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8812,
+    "seconds": 0.78,
+    "credits": 25.0
+   },
+   {
+    "en": "I can only help with the insurance claim, and I am not sure what you need here. I have passed your message to the person handling your claim, who will reply to you.",
+    "hi": "मैं बीमा दावे के साथ ही मदद कर सकता हूँ, और मुझे यकीन नहीं है कि आपको यहाँ क्या चाहिए. मैंने आपके संदेश को आपके दावे को संभालने वाले व्यक्ति को भेज दिया है, जो आपको जवाब देगा.",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8373,
+    "seconds": 0.9,
+    "credits": 29.0
+   },
+   {
+    "en": "Good news. Rs 11,495 is the full amount we asked for, so this claim is closed. Please check that your bank statement shows it.",
+    "hi": "अच्छी खबर है, हमने 11,495 रुपये की पूरी राशि मांगी है, इसलिए यह दावा बंद है, कृपया जांच करें कि आपके बैंक स्टेटमेंट में यह दिखाई देता है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8985,
+    "seconds": 0.82,
+    "credits": 26.0
+   },
+   {
+    "en": "The insurer paid Rs 73,467 of the Rs 88,600 bill. It treated your room as over the limit, but your policy allows Rs 5,000 a day for your sum insured and your room was within that. So nothing should have been cut for the room rule. It cut room rent by Rs 2,000, surgeon, anaesthetist and consultant fees by Rs 3,333, operation theatre charges by Rs 1,667, laboratory and radiology by Rs 1,000, pharmacy by Rs 1,222, medical consumables by Rs 444. You can ask for Rs 9,183 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 88,600 रुपये के बिल में से 73,467 रुपये चुकाए हैं, उसने आपका कमरा सीमा से ऊपर माना है, लेकिन आपकी पॉलिसी में आपकी बीमा राशि के लिए दिन में 5,000 रुपये की छूट है और आपका कमरा उस सीमा के भीतर है, तो रूम रूल के लिए कुछ भी नहीं कटना चाहिए था, रूम किराए में 2,000 रुपये, सर्जरी, एनेस्थीसिया और परामर्श शुल्क में 3,333 रुपये, ऑपरेशन थिएटर शुल्क में 1,667 रुपये, प्रयोगशाला और रेडियोलॉजी शुल्क में 1,000 रुपये, फार्मासिस्ट शुल्क में 1,222 रुपये, मेडिकल कंसम्पेबल शुल्क में 444 रुपये कटवाए गए हैं, आप 9,183 रुपये वापस मांग सकते हैं, यह राशि आपके पॉलिसी के अनुसार5फीसदी के को-पेमेंट के बाद है, मैंने बीमा कंपनी को एक पत्र लिखा है, ताकि आप कुछ भेजने से पहले जांच कर लें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8993,
+    "seconds": 4.02,
+    "credits": 146.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,564 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग-अलग फार्मासिस्ट के बिल पर कुछ दवाओं की कीमत सरकार की सीमा से ज्यादा है, कुल मिलाकर 1564 रुपये, यह अस्पताल का सवाल है, बीमाकर्ता का नहीं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8797,
+    "seconds": 0.79,
+    "credits": 27.0
+   },
+   {
+    "en": "The insurer paid Rs 93,219 of the Rs 1,59,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 5,250, pharmacy by Rs 6,000, medical consumables by Rs 1,875, implant by Rs 6,750 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 18,881 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 159,000 रुपये के बिल में से 93,219 रुपये चुकाए हैं. ज्यादातर कटौती आपकी पॉलिसी के अनुसार है, लेकिन प्रयोगशाला और रेडियोलॉजी में 5,250 रुपये, फार्मासिस्ट में 6,000 रुपये, मेडिकल कंसम्पेयर में 1,875 रुपये, इम्प्लांट में 6,750 रुपये कम कर दिया है, रूम-रेत के नियम के अनुसार. आपकी पॉलिसी के अनुसार इनको इस तरह कम नहीं किया जाता है, इसलिए आप 18,881 रुपये वापस मांग सकते हैं. यह राशि आपके पॉलिसी के अनुसार5प्रतिशत के सह-भुगतान के बाद है. मैंने बीमा कंपनी को एक पत्र तैयार किया है, ताकि आप कुछ भेजने से पहले जांच कर सकें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8592,
+    "seconds": 3.05,
+    "credits": 111.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,366 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग-अलग फार्मासिस्ट के बिल पर कुछ दवाओं की कीमत सरकार की सीमा से ज्यादा है, कुल मिलाकर लगभग 1366 रुपये. यह अस्पताल का सवाल है, बीमाकर्ता का नहीं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8845,
+    "seconds": 0.81,
+    "credits": 28.0
+   }
+  ]
+ },
+ "Qwen/Qwen3.5-4B": {
+  "messages": 16,
+  "answered": 16,
+  "numbers_ok": 16,
+  "hindi_script": 16,
+  "ascii_digits": 16,
+  "mean_sim": 0.863,
+  "credits": 373,
+  "seconds": 29.5,
+  "rows": [
+   {
+    "en": "The insurer paid Rs 1,06,400 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 11,495 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,06,400 रुपये चुका दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार हैं, लेकिन लैब और रेडियोलॉजी से 4,000 रुपये, फार्मासी से 6,100 रुपये और कंज्यूमेबल्स से 2,000 रुपये काट दिया गया है रूम-रेंट नियम का उपयोग करके। आपकी पॉलिसी में कहा गया है कि ये इस तरह नहीं कटे, इसलिए आप 11,495 रुपये वापस मांग सकते हैं। यह राशि आपकी पॉलिसी द्वारा आवश्यक 5% को-पेमेंट के बाद की है। मैंने बीमा कंपनी के लिए एक पत्र तैयार किया है जिसे आप कुछ भेजने से पहले जांच लें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8699,
+    "seconds": 2.93,
+    "credits": 40.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 2,338 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, दवाओं की बिल पर कुछ दवाओं की कीमत सरकार की छत कीमत से अधिक है, कुल लगभग 2,338 रुपये। यह हॉस्पिटल का सवाल है, बीमा कंपनी का नहीं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8662,
+    "seconds": 1.05,
+    "credits": 12.0
+   },
+   {
+    "en": "I want to be sure which deduction you mean, so I won't guess. The letter shows these cuts close to what you said: (a) Pharmacy and Medical consumables: Rs 8,100 cut; (b) Operation theatre charges and Medical consumables: Rs 8,667 cut. Which one is it?",
+    "hi": "मैं यह सुनिश्चित करना चाहता हूँ कि आप किस कटौती का संदर्भ दे रहे हैं, इसलिए मैं गलतफहमी नहीं करूँगा। पत्र में आपके द्वारा बताए गए करीब ये कटौतियाँ दिखाई देती हैं: (a) फार्मासी और कंज्यूमेबल्स: 8,100 रुपये की कटौती; (b) ऑपरेशन थिएटर चार्जेस और कंज्यूमेबल्स: 8,667 रुपये की कटौती। यह कौन सा है?",
+    "numbers_ok": true,
+    "devanagari": 0.99,
+    "ascii_digits": true,
+    "sim": 0.829,
+    "seconds": 2.12,
+    "credits": 26.0
+   },
+   {
+    "en": "Thank you. Pharmacy: Rs 6,100 was cut wrongly, and it is already in the letter to the insurer. Medical consumables: Rs 2,000 was cut wrongly, and it is already in the letter to the insurer.",
+    "hi": "धन्यवाद। दवाखाना: 6,100 रुपये गलती से कट गए हैं और यह पहले से ही बीमा कंपनी को भेजी गई पत्र में शामिल है। चिकित्सा कंज्यूमेबल्स: 2,000 रुपये गलती से कट गए हैं और यह पहले से ही बीमा कंपनी को भेजी गई पत्र में शामिल है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8643,
+    "seconds": 1.3,
+    "credits": 18.0
+   },
+   {
+    "en": "Attendant food (Rs 2,400): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List I, item 9). Kit (Rs 1,500): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List II, item 27). If the hospital can list what the kit contained, we can ask again for the medical items in it.",
+    "hi": "सहयोगी भोजन (रु. 2,400): कटौती सही है। यह IRDAI की आधिकारिक सूची में है जहाँ बीमा कंपनी अलग से नहीं भराती (सूची I, आइटम 9)। किट (रु. 1,500): कटौती सही है। यह भी IRDAI की आधिकारिक सूची में है जहाँ बीमा कंपनी अलग से नहीं भराती (सूची II, आइटम 27)। यदि हॉस्पिटल बता सकता है कि किट में क्या-क्या था, तो हम उसमें मौजूद चिकित्सा सामान के लिए फिर से मांग कर सकते हैं।",
+    "numbers_ok": true,
+    "devanagari": 0.92,
+    "ascii_digits": true,
+    "sim": 0.8786,
+    "seconds": 2.27,
+    "credits": 31.0
+   },
+   {
+    "en": "Your policy GODHLIP24179V022324 allows room rent up to 2% of the sum insured, which is Rs 4,000 per day for your Rs 2,00,000 cover. Medicines are not reduced by the room-rent rule under this policy, so that part of the deduction is not allowed.",
+    "hi": "आपकी पॉलिसी GODHLIP24179V022324 के तहत रूम रेंट 2% तक की रकम तक दी जाती है, जो आपके 2,00,000 कवर के लिए प्रति दिन 4,000 रुपये है। इस पॉलिसी के तहत दवाइयों पर रूम-रेंट नियम लागू नहीं होता, इसलिए उस हिस्से का कटौती नहीं की जाती।",
+    "numbers_ok": true,
+    "devanagari": 0.92,
+    "ascii_digits": true,
+    "sim": 0.8999,
+    "seconds": 1.83,
+    "credits": 21.0
+   },
+   {
+    "en": "'indoor case papers' means the hospital's day-by-day treatment record for the stay (doctor's notes, medicines given, nursing charts); you can get it from the hospital's medical records department. 'discharge summary signed by the doctor' means the discharge summary with the treating doctor's signature and stamp; you can get it from the treating doctor or the hospital's billing desk. Ask for copies with the hospital's stamp, and send them within the time given in the insurer's letter.",
+    "hi": "'इंटरन केस पेपर' का अर्थ है अस्पताल के रोज़मर्रा के इलाज का रिकॉर्ड (डॉक्टर की नोट्स, दी गई दवाइयाँ, नर्सिंग चार्ट); आप इसे अस्पताल के मेडिकल रिकॉर्ड विभाग से ले सकते हैं। 'डॉक्टर द्वारा हस्ताक्षरित डिस्चार्ज सारांश' का अर्थ है वह डिस्चार्ज सारांश जिसमें उपचार करने वाले डॉक्टर का हस्ताक्षर और मुद्रा हो; आप इसे उपचार करने वाले डॉक्टर या अस्पताल के बिलिंग डेस्क से ले सकते हैं। अस्पताल की मुद्रा के साथ कॉपी मांगें और बीमा कंपनी के पत्र में दिए गए समय के भीतर भेजें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8666,
+    "seconds": 2.62,
+    "credits": 34.0
+   },
+   {
+    "en": "I understand. First, the insurer gets 30 days to answer your complaint. Your complaint went on 25 November. That was 12 days ago. If they do not answer, you can go to the Ombudsman from 25 December. I will remind you on that day. Going to the Ombudsman is free.",
+    "hi": "मैं समझ गया। सबसे पहले, बीमा कंपनी को आपकी शिकायत का जवाब देने के लिए 30 दिन मिलते हैं। आपकी शिकायत 25 नवंबर को गई थी, जो अब 12 दिन पुरानी है। अगर वे जवाब नहीं देते, तो आप 25 दिसंबर से बीमा लोकपाल जा सकते हैं। मैं उस दिन आपको याद दिलाऊंगा। बीमा लोकपाल जाने की कोई फीस नहीं है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8053,
+    "seconds": 1.56,
+    "credits": 22.0
+   },
+   {
+    "en": "Thank you. I am sending the letter to the insurer's grievance officer now, and I will tell you when they reply.",
+    "hi": "धन्यवाद। मैं अभी बीमा कंपनी के शिकायत अधिकारी को पत्र भेज रहा हूँ और मैं आपको बताऊँगा कि वे जवाब देते हैं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8608,
+    "seconds": 0.84,
+    "credits": 9.0
+   },
+   {
+    "en": "I cannot advise on symptoms or medicines. Please call the treating doctor or the hospital today. If it feels urgent, go to the nearest emergency department.",
+    "hi": "मैं लक्षणों या दवाओं पर सलाह नहीं दे सकता। कृपया आज अपने उपचार करने वाले डॉक्टर या अस्पताल को कॉल करें। अगर यह तुरंत जरूरी लग रहा है, तो सबसे निकटतम आपातकालीन विभाग जाएं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8537,
+    "seconds": 1.11,
+    "credits": 13.0
+   },
+   {
+    "en": "I can only help with the insurance claim, and I am not sure what you need here. I have passed your message to the person handling your claim, who will reply to you.",
+    "hi": "मैं केवल बीमा दावे में मदद कर सकता हूँ, और यह नहीं पता कि आपको यहाँ क्या चाहिए। मैं आपका संदेश उस व्यक्ति को भेज दिया हूँ जो आपका दावा संभाल रहा है, और वह आपको जवाब देंगे।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8619,
+    "seconds": 1.13,
+    "credits": 13.0
+   },
+   {
+    "en": "Good news. Rs 11,495 is the full amount we asked for, so this claim is closed. Please check that your bank statement shows it.",
+    "hi": "खुशखबरी। हमने माँगी गई पूरी राशि 11,495 रुपये है, इसलिए यह दावा बंद कर दिया गया है। कृपया यह जाँचें कि आपके बैंक स्टेटमेंट में यह दिखाई दे रहा है।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8759,
+    "seconds": 1.04,
+    "credits": 12.0
+   },
+   {
+    "en": "The insurer paid Rs 73,467 of the Rs 88,600 bill. It treated your room as over the limit, but your policy allows Rs 5,000 a day for your sum insured and your room was within that. So nothing should have been cut for the room rule. It cut room rent by Rs 2,000, surgeon, anaesthetist and consultant fees by Rs 3,333, operation theatre charges by Rs 1,667, laboratory and radiology by Rs 1,000, pharmacy by Rs 1,222, medical consumables by Rs 444. You can ask for Rs 9,183 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 88,600 रुपये के बिल में से 73,467 रुपये चुकाए। उन्होंने आपकी रूम को लिमिट से ऊपर मान लिया, लेकिन आपकी पॉलिसी में रोज़ 5,000 रुपये की सीमा है और आपकी रूम उस सीमा के भीतर थी। इसलिए रूम नियम के कारण कुछ कटवाना नहीं चाहिए था। उन्होंने रूम रेंट में से 2,000 रुपये, सर्जन, एनास्थेसिस्ट और कंसल्टेंट फीस में से 3,333 रुपये, ऑपरेशन थिएटर चार्जेज में से 1,667 रुपये, लैब और रेडियोलॉजी में से 1,000 रुपये, फार्मासी में से 1,222 रुपये, और मेडिकल कंज्यूमेबल्स में से 444 रुपये कटवाए। आप 9,183 रुपये वापस मांग सकते हैं। यह राशि आपकी पॉलिसी द्वारा मांगी गई 5% को-पेमेंट के बाद की है। मैंने बीमा कंपनी के लिए एक पत्र तैयार किया है जिसे आप कुछ भेजने से पहले चेक कर लें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.9073,
+    "seconds": 4.25,
+    "credits": 54.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,564 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, दवाओं की बिल पर कुछ दवाओं की कीमत सरकार की छत कीमत से अधिक है, कुल लगभग 1,564 रुपये। यह बीमा कंपनी का काम नहीं है, बल्कि हॉस्पिटल का।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8547,
+    "seconds": 1.22,
+    "credits": 13.0
+   },
+   {
+    "en": "The insurer paid Rs 93,219 of the Rs 1,59,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 5,250, pharmacy by Rs 6,000, medical consumables by Rs 1,875, implant by Rs 6,750 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 18,881 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 1,59,000 के बिल में से 93,219 रुपये भरे हैं। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार हैं, लेकिन लैब और रेडियोलॉजी से 5,250 रुपये, फार्मासी से 6,000 रुपये, कंज्यूमेबल्स से 1,875 रुपये और इम्प्लांट से 6,750 रुपये काटने के लिए रूम-रेंट नियम का उपयोग किया गया है। आपकी पॉलिसी में कहा गया है कि ये इस तरह नहीं कटे, इसलिए आप 18,881 रुपये वापस मांग सकते हैं। यह राशि आपकी पॉलिसी द्वारा आवश्यक 5% को-पेमेंट के बाद की है। मैंने बीमा कंपनी के लिए एक पत्र तैयार किया है जिसे आप कुछ भेजने से पहले जांच लें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8633,
+    "seconds": 3.03,
+    "credits": 42.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,366 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, दवाओं की बिल पर कुछ दवाओं की कीमत सरकार की छत कीमत से अधिक है, कुल लगभग 1,366 रुपये। यह बीमा कंपनी का काम नहीं है, बल्कि हॉस्पिटल का।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8557,
+    "seconds": 1.22,
+    "credits": 13.0
+   }
+  ]
+ },
+ "google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec": {
+  "messages": 16,
+  "answered": 16,
+  "numbers_ok": 16,
+  "hindi_script": 16,
+  "ascii_digits": 16,
+  "mean_sim": 0.884,
+  "credits": 320,
+  "seconds": 21.8,
+  "rows": [
+   {
+    "en": "The insurer paid Rs 1,06,400 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 11,495 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,06,400 रुपये दिए हैं। ज़्यादातर कटौती आपकी पॉलिसी के हिसाब से है, लेकिन उन्होंने रूम-रेंट रूल का इस्तेमाल करके लैब और रेडियोलॉजी के 4,000 रुपये, फार्मेसी के 6,100 रुपये और मेडिकल कंज्यूमेबल्स के 2,000 रुपये भी काट लिए हैं। आपकी पॉलिसी कहती है कि इन्हें इस तरह कम नहीं किया जा सकता, इसलिए आप 11,495 रुपये वापस मांग सकते हैं। यह रकम आपकी पॉलिसी में ज़रूरी 5% को-पेमेंट काटने के बाद की है। मैंने बीमा कंपनी के लिए एक लेटर तैयार किया है, जिसे भेजने से पहले आप चेक कर लें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8652,
+    "seconds": 2.34,
+    "credits": 35.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 2,338 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, फार्मेसी बिल की कुछ दवाइयों की कीमत सरकार की तय सीमा से ज़्यादा है, जो कुल मिलाकर लगभग Rs 2,338 है। यह सवाल अस्पताल से है, बीमा कंपनी से नहीं।",
+    "numbers_ok": true,
+    "devanagari": 0.97,
+    "ascii_digits": true,
+    "sim": 0.8901,
+    "seconds": 0.81,
+    "credits": 11.0
+   },
+   {
+    "en": "I want to be sure which deduction you mean, so I won't guess. The letter shows these cuts close to what you said: (a) Pharmacy and Medical consumables: Rs 8,100 cut; (b) Operation theatre charges and Medical consumables: Rs 8,667 cut. Which one is it?",
+    "hi": "मैं पक्का करना चाहता हूँ कि आप किस कटौती की बात कर रहे हैं, इसलिए मैं अंदाज़ा नहीं लगाऊँगा। लेटर में ये कटौतियां वैसी ही दिख रही हैं जैसा आपने बताया था: (a) Pharmacy and Medical कंज्यूमेबल्स: Rs 8,100 की कटौती; (b) Operation theatre charges and Medical कंज्यूमेबल्स: Rs 8,667 की कटौती। इनमें से कौन सी वाली है?",
+    "numbers_ok": true,
+    "devanagari": 0.63,
+    "ascii_digits": true,
+    "sim": 0.8892,
+    "seconds": 1.39,
+    "credits": 20.0
+   },
+   {
+    "en": "Thank you. Pharmacy: Rs 6,100 was cut wrongly, and it is already in the letter to the insurer. Medical consumables: Rs 2,000 was cut wrongly, and it is already in the letter to the insurer.",
+    "hi": "शुक्रिया। फार्मेसी: Rs 6,100 गलत कटे हैं, और यह बात बीमा कंपनी को लिखे पत्र में पहले से ही है। मेडिकल कंज्यूमेबल्स: Rs 2,000 गलत कटे हैं, और यह बात बीमा कंपनी को लिखे पत्र में पहले से ही है।",
+    "numbers_ok": true,
+    "devanagari": 0.95,
+    "ascii_digits": true,
+    "sim": 0.8664,
+    "seconds": 1.02,
+    "credits": 15.0
+   },
+   {
+    "en": "Attendant food (Rs 2,400): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List I, item 9). Kit (Rs 1,500): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List II, item 27). If the hospital can list what the kit contained, we can ask again for the medical items in it.",
+    "hi": "अटेंडेंट का खाना (Rs 2,400): यह कटौती सही थी। यह IRDAI की उस आधिकारिक लिस्ट में है जिसके लिए बीमा कंपनी अलग से भुगतान नहीं करती (List I, item 9)। किट (Rs 1,500): यह कटौती सही थी। यह IRDAI की उस आधिकारिक लिस्ट में है जिसके लिए बीमा कंपनी अलग से भुगतान नहीं करती (List II, item 27)। अगर अस्पताल यह बता सके कि किट में क्या-क्या था, तो हम उसमें मौजूद मेडिकल सामान के लिए दोबारा पूछ सकते हैं।",
+    "numbers_ok": true,
+    "devanagari": 0.82,
+    "ascii_digits": true,
+    "sim": 0.9101,
+    "seconds": 1.65,
+    "credits": 25.0
+   },
+   {
+    "en": "Your policy GODHLIP24179V022324 allows room rent up to 2% of the sum insured, which is Rs 4,000 per day for your Rs 2,00,000 cover. Medicines are not reduced by the room-rent rule under this policy, so that part of the deduction is not allowed.",
+    "hi": "आपकी पॉलिसी GODHLIP24179V022324 में रूम रेंट के लिए सम इंश्योर्ड का 2% तक की अनुमति है, जो आपके Rs 2,00,000 के कवर के लिए Rs 4,000 प्रति दिन है। इस पॉलिसी के तहत रूम-रेंट नियम से दवाइयों के खर्च में कटौती नहीं की जाती है, इसलिए कटौती का वह हिस्सा मान्य नहीं है।",
+    "numbers_ok": true,
+    "devanagari": 0.89,
+    "ascii_digits": true,
+    "sim": 0.8947,
+    "seconds": 1.37,
+    "credits": 21.0
+   },
+   {
+    "en": "'indoor case papers' means the hospital's day-by-day treatment record for the stay (doctor's notes, medicines given, nursing charts); you can get it from the hospital's medical records department. 'discharge summary signed by the doctor' means the discharge summary with the treating doctor's signature and stamp; you can get it from the treating doctor or the hospital's billing desk. Ask for copies with the hospital's stamp, and send them within the time given in the insurer's letter.",
+    "hi": "'indoor case papers' का मतलब है अस्पताल में भर्ती रहने के दौरान का दिन-प्रतिदिन का इलाज का रिकॉर्ड (डॉक्टर के नोट्स, दी गई दवाइयां, नर्सिंग चार्ट्स); आप इसे अस्पताल के मेडिकल रिकॉर्ड विभाग से ले सकते हैं। 'discharge summary signed by the doctor' का मतलब है इलाज करने वाले डॉक्टर के हस्ताक्षर और स्टैम्प वाली डिस्चार्ज समरी; आप इसे इलाज करने वाले डॉक्टर या अस्पताल के बिलिंग डेस्क से ले सकते हैं। अस्पताल के स्टैम्प वाली कॉपियां मांगें, और उन्हें बीमा कंपनी के पत्र में दिए गए समय के भीतर भेज दें।",
+    "numbers_ok": true,
+    "devanagari": 0.81,
+    "ascii_digits": true,
+    "sim": 0.9394,
+    "seconds": 1.69,
+    "credits": 26.0
+   },
+   {
+    "en": "I understand. First, the insurer gets 30 days to answer your complaint. Your complaint went on 25 November. That was 12 days ago. If they do not answer, you can go to the Ombudsman from 25 December. I will remind you on that day. Going to the Ombudsman is free.",
+    "hi": "मैं समझ गया। पहले, बीमा कंपनी को आपकी शिकायत का जवाब देने के लिए 30 days मिलते हैं। आपकी शिकायत 25 November को भेजी गई थी। उसे 12 days हो गए हैं। अगर वे जवाब नहीं देते हैं, तो आप 25 December से बीमा लोकपाल के पास जा सकते हैं। मैं आपको उस दिन याद दिला दूँगा। बीमा लोकपाल के पास जाना फ्री है।",
+    "numbers_ok": true,
+    "devanagari": 0.82,
+    "ascii_digits": true,
+    "sim": 0.853,
+    "seconds": 1.24,
+    "credits": 19.0
+   },
+   {
+    "en": "Thank you. I am sending the letter to the insurer's grievance officer now, and I will tell you when they reply.",
+    "hi": "शुक्रिया। मैं अब यह पत्र बीमा कंपनी के शिकायत अधिकारी (grievance officer) को भेज रहा हूँ, और जब उनका जवाब आएगा तो मैं आपको बता दूँगा।",
+    "numbers_ok": true,
+    "devanagari": 0.77,
+    "ascii_digits": true,
+    "sim": 0.9103,
+    "seconds": 0.71,
+    "credits": 9.0
+   },
+   {
+    "en": "I cannot advise on symptoms or medicines. Please call the treating doctor or the hospital today. If it feels urgent, go to the nearest emergency department.",
+    "hi": "मैं लक्षणों या दवाइयों के बारे में सलाह नहीं दे सकता। कृपया आज इलाज करने वाले डॉक्टर या अस्पताल में फोन करें। अगर मामला गंभीर लगे, तो पास के इमरजेंसी विभाग में जाएं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8885,
+    "seconds": 0.73,
+    "credits": 9.0
+   },
+   {
+    "en": "I can only help with the insurance claim, and I am not sure what you need here. I have passed your message to the person handling your claim, who will reply to you.",
+    "hi": "मैं सिर्फ इंश्योरेंस क्लेम में मदद कर सकता हूँ, और मुझे समझ नहीं आ रहा कि आपको यहाँ क्या चाहिए। मैंने आपका मैसेज उस व्यक्ति को भेज दिया है जो आपका क्लेम देख रहा है, वो आपको जवाब दे देंगे।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8106,
+    "seconds": 0.86,
+    "credits": 12.0
+   },
+   {
+    "en": "Good news. Rs 11,495 is the full amount we asked for, so this claim is closed. Please check that your bank statement shows it.",
+    "hi": "अच्छी खबर है। Rs 11,495 पूरी रकम है जो हमने मांगी थी, इसलिए यह क्लेम अब बंद हो गया है। कृपया चेक कर लें कि यह आपके बैंक स्टेटमेंट में दिख रहा है या नहीं।",
+    "numbers_ok": true,
+    "devanagari": 0.97,
+    "ascii_digits": true,
+    "sim": 0.8844,
+    "seconds": 0.85,
+    "credits": 11.0
+   },
+   {
+    "en": "The insurer paid Rs 73,467 of the Rs 88,600 bill. It treated your room as over the limit, but your policy allows Rs 5,000 a day for your sum insured and your room was within that. So nothing should have been cut for the room rule. It cut room rent by Rs 2,000, surgeon, anaesthetist and consultant fees by Rs 3,333, operation theatre charges by Rs 1,667, laboratory and radiology by Rs 1,000, pharmacy by Rs 1,222, medical consumables by Rs 444. You can ask for Rs 9,183 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 88,600 रुपये के बिल में से 73,467 रुपये दिए हैं। उन्होंने आपके कमरे के किराए को लिमिट से ज्यादा माना है, लेकिन आपकी पॉलिसी आपके सम इंश्योर्ड के हिसाब से 5,000 रुपये प्रतिदिन की अनुमति देती है और आपका कमरा उसी के अंदर था। इसलिए कमरे के नियम की वजह से कुछ भी नहीं काटा जाना चाहिए था। उन्होंने कमरे के किराए से 2,000 रुपये, सर्जन, एनेस्थेटिस्ट और कंसल्टेंट की फीस से 3,333 रुपये, ऑपरेशन थिएटर के खर्चों से 1,667 रुपये, लैब और रेडियोलॉजी से 1,000 रुपये, फार्मेसी से 1,222 रुपये और मेडिकल कंज्यूमेबल्स से 444 रुपये काटे हैं। आप 9,183 रुपये वापस मांग सकते हैं। यह राशि आपकी पॉलिसी में जरूरी 5% को-पेमेंट काटने के बाद की है। मैंने बीमा कंपनी के लिए एक पत्र तैयार किया है, जिसे भेजने से पहले आप चेक कर सकते हैं।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8873,
+    "seconds": 2.98,
+    "credits": 48.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,564 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, फार्मेसी बिल की कुछ दवाइयों की कीमत सरकार की तय सीमा से ज़्यादा है, जो कुल मिलाकर लगभग Rs 1,564 है। यह सवाल अस्पताल से है, बीमा कंपनी से नहीं।",
+    "numbers_ok": true,
+    "devanagari": 0.97,
+    "ascii_digits": true,
+    "sim": 0.894,
+    "seconds": 0.84,
+    "credits": 11.0
+   },
+   {
+    "en": "The insurer paid Rs 93,219 of the Rs 1,59,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 5,250, pharmacy by Rs 6,000, medical consumables by Rs 1,875, implant by Rs 6,750 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 18,881 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+    "hi": "बीमा कंपनी ने 1,59,000 रुपये के बिल में से 93,219 रुपये दिए हैं। ज़्यादातर कटौती आपकी पॉलिसी के हिसाब से है, लेकिन उन्होंने रूम-रेंट रूल का इस्तेमाल करके लैब और रेडियोलॉजी के 5,250 रुपये, फार्मेसी के 6,000 रुपये, मेडिकल कंज्यूमेबल्स के 1,875 रुपये और इम्प्लांट के 6,750 रुपये काट लिए हैं। आपकी पॉलिसी कहती है कि इन्हें इस तरह कम नहीं किया जा सकता, इसलिए आप 18,881 रुपये वापस मांग सकते हैं। यह रकम आपकी पॉलिसी के हिसाब से 5% को-पेमेंट काटने के बाद की है। मैंने बीमा कंपनी के लिए एक लेटर तैयार किया है, जिसे भेजने से पहले आप चेक कर लें।",
+    "numbers_ok": true,
+    "devanagari": 1.0,
+    "ascii_digits": true,
+    "sim": 0.8684,
+    "seconds": 2.32,
+    "credits": 37.0
+   },
+   {
+    "en": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 1,366 in total. This is a question for the hospital, not the insurer.",
+    "hi": "अलग से, फार्मेसी बिल की कुछ दवाइयों की कीमत सरकार की तय सीमा से ज़्यादा है, जो कुल मिलाकर लगभग Rs 1,366 है। यह सवाल अस्पताल से है, बीमा कंपनी से नहीं।",
+    "numbers_ok": true,
+    "devanagari": 0.97,
+    "ascii_digits": true,
+    "sim": 0.8918,
+    "seconds": 1.0,
+    "credits": 11.0
+   }
+  ]
+ }
+}

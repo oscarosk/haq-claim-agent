@@ -5,7 +5,8 @@
 # word for word against that wording. These are the settings that do not come from a policy.
 
 models:                      # the SIE model for each step; swap one here to try another
-  ocr: lightonai/LightOnOCR-3-4B
+  ocr: zai-org/GLM-OCR                 # 5x cheaper and faster than LightOnOCR on our bills (eval/bakeoff/)
+  ocr_fallback: lightonai/LightOnOCR-3-4B   # re-read with this when the rows do not add up to the bill's Total
   pdf: docling
   speech: openai/whisper-large-v3-turbo
   embed: BAAI/bge-m3
