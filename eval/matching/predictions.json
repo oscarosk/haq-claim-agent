@@ -1,0 +1,640 @@
+{
+ "rows": [
+  {
+   "line": "Attendant food charges (4 days)",
+   "ok": [
+    "I-9"
+   ]
+  },
+  {
+   "line": "Patient attendant meals",
+   "ok": [
+    "I-9"
+   ]
+  },
+  {
+   "line": "Diet for relative",
+   "ok": [
+    "I-9"
+   ]
+  },
+  {
+   "line": "Admission kit",
+   "ok": [
+    "II-27"
+   ]
+  },
+  {
+   "line": "Kit",
+   "ok": [
+    "I-58",
+    "II-27"
+   ]
+  },
+  {
+   "line": "Ortho kit",
+   "ok": [
+    "I-58"
+   ]
+  },
+  {
+   "line": "Laundry",
+   "ok": [
+    "I-11"
+   ]
+  },
+  {
+   "line": "Mineral water bottles",
+   "ok": [
+    "I-12"
+   ]
+  },
+  {
+   "line": "Telephone/STD charges",
+   "ok": [
+    "I-14"
+   ]
+  },
+  {
+   "line": "TV charges",
+   "ok": [
+    "I-22"
+   ]
+  },
+  {
+   "line": "Gloves (sterile) x 20",
+   "ok": [
+    "I-56"
+   ]
+  },
+  {
+   "line": "Surgical gloves",
+   "ok": [
+    "I-56"
+   ]
+  },
+  {
+   "line": "Face mask N95",
+   "ok": [
+    "I-60",
+    "II-15"
+   ]
+  },
+  {
+   "line": "Cap and shoe cover",
+   "ok": [
+    "II-3",
+    "II-4"
+   ]
+  },
+  {
+   "line": "Diapers adult",
+   "ok": [
+    "I-17"
+   ]
+  },
+  {
+   "line": "Sanitary pads",
+   "ok": [
+    "I-13"
+   ]
+  },
+  {
+   "line": "Crepe bandage 10 cm",
+   "ok": [
+    "I-16"
+   ]
+  },
+  {
+   "line": "Cervical collar",
+   "ok": [
+    "I-42"
+   ]
+  },
+  {
+   "line": "Knee brace hinged",
+   "ok": [
+    "I-45"
+   ]
+  },
+  {
+   "line": "Walker charges",
+   "ok": [
+    "I-34"
+   ]
+  },
+  {
+   "line": "Thermometer digital",
+   "ok": [
+    "I-41"
+   ]
+  },
+  {
+   "line": "Nebulizer kit",
+   "ok": [
+    "I-38",
+    "I-57"
+   ]
+  },
+  {
+   "line": "ECG electrodes",
+   "ok": [
+    "I-55"
+   ]
+  },
+  {
+   "line": "Toothpaste and toothbrush",
+   "ok": [
+    "II-12",
+    "II-13"
+   ]
+  },
+  {
+   "line": "Tissue paper",
+   "ok": [
+    "II-11"
+   ]
+  },
+  {
+   "line": "Slippers",
+   "ok": [
+    "II-10"
+   ]
+  },
+  {
+   "line": "Registration fee",
+   "ok": [
+    "IV-1"
+   ]
+  },
+  {
+   "line": "File opening charges",
+   "ok": [
+    "II-34"
+   ]
+  },
+  {
+   "line": "Documentation charges",
+   "ok": [
+    "II-29"
+   ]
+  },
+  {
+   "line": "Misc. charges",
+   "ok": [
+    "II-35"
+   ]
+  },
+  {
+   "line": "Visitor pass",
+   "ok": [
+    "II-32"
+   ]
+  },
+  {
+   "line": "Medical certificate fee",
+   "ok": [
+    "I-30",
+    "I-27"
+   ]
+  },
+  {
+   "line": "Courier charges for reports",
+   "ok": [
+    "I-28"
+   ]
+  },
+  {
+   "line": "Photocopy charges",
+   "ok": [
+    "I-32"
+   ]
+  },
+  {
+   "line": "Ambulance (to home)",
+   "ok": [
+    "I-67"
+   ]
+  },
+  {
+   "line": "Sugar free tablets",
+   "ok": [
+    "I-53"
+   ]
+  },
+  {
+   "line": "Glucometer strips",
+   "ok": [
+    "IV-17"
+   ]
+  },
+  {
+   "line": "Urine bag",
+   "ok": [
+    "IV-18"
+   ]
+  },
+  {
+   "line": "Alcohol swabs",
+   "ok": [
+    "IV-15"
+   ]
+  },
+  {
+   "line": "Dietician charges",
+   "ok": [
+    "IV-9"
+   ]
+  },
+  {
+   "line": "Room rent - Deluxe AC (3 days)",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "ICU charges (2 days)",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Nursing charges",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Surgeon fee",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Anaesthetist charges",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "OT charges",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "CBC, LFT, KFT",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "X-ray chest PA view",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "MRI brain plain",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Inj Ceftriaxone 1 g",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Tab Paracetamol 650 mg",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "IV fluids NS 500 ml",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "IV cannula 20G",
+   "ok": [
+    "I-68"
+   ]
+  },
+  {
+   "line": "Suture material (vicryl 2-0)",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Oxygen charges (in ward, 2 days)",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Blood transfusion - 2 units PRBC",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Physiotherapy sessions",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Dialysis session",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Implant - titanium plate and screws",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Intraocular lens (IOL)",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Pharmacy (see itemised bill)",
+   "ok": [
+    "PAYABLE"
+   ]
+  },
+  {
+   "line": "Medical consumables",
+   "ok": [
+    "PAYABLE"
+   ]
+  }
+ ],
+ "predictions": {
+  "haq": [
+   "I-9",
+   "I-9",
+   "I-9",
+   "II-27",
+   "II-27",
+   "I-58",
+   "I-11",
+   "I-12",
+   "I-14",
+   "I-22",
+   "I-56",
+   "I-56",
+   "I-60",
+   "II-3",
+   "I-17",
+   "I-13",
+   "I-16",
+   "I-42",
+   "I-45",
+   "I-34",
+   "I-41",
+   "I-38",
+   "I-55",
+   "II-12",
+   "II-11",
+   "II-10",
+   "IV-1",
+   "II-34",
+   "II-29",
+   "II-35",
+   "II-32",
+   "I-30",
+   "I-28",
+   "I-32",
+   "I-67",
+   "I-53",
+   "IV-17",
+   "IV-18",
+   "IV-15",
+   "IV-9",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "ASK",
+   "PAYABLE",
+   "II-24",
+   "II-24",
+   "ASK",
+   "ASK",
+   "ASK",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "ASK"
+  ],
+  "no_keywords": [
+   "I-9",
+   "I-9",
+   "I-9",
+   "II-27",
+   "II-27",
+   "I-58",
+   "I-11",
+   "I-12",
+   "I-14",
+   "I-22",
+   "I-56",
+   "I-56",
+   "I-60",
+   "II-3",
+   "I-17",
+   "I-13",
+   "I-16",
+   "I-42",
+   "I-45",
+   "I-34",
+   "I-41",
+   "I-38",
+   "I-55",
+   "II-12",
+   "II-11",
+   "II-10",
+   "IV-1",
+   "II-34",
+   "II-29",
+   "II-35",
+   "II-32",
+   "I-30",
+   "I-28",
+   "I-32",
+   "I-67",
+   "I-53",
+   "IV-17",
+   "IV-18",
+   "IV-15",
+   "IV-9",
+   "II-23",
+   "II-31",
+   "I-52",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "III-16",
+   "PAYABLE",
+   "ASK",
+   "PAYABLE",
+   "II-24",
+   "II-24",
+   "ASK",
+   "ASK",
+   "ASK",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "ASK",
+   "PAYABLE",
+   "ASK"
+  ],
+  "embed_only": [
+   "I-24",
+   "I-25",
+   "PAYABLE",
+   "II-27",
+   "PAYABLE",
+   "I-58",
+   "I-11",
+   "I-12",
+   "I-14",
+   "I-22",
+   "I-56",
+   "I-56",
+   "PAYABLE",
+   "II-3",
+   "I-17",
+   "I-13",
+   "PAYABLE",
+   "I-42",
+   "I-45",
+   "PAYABLE",
+   "I-41",
+   "I-38",
+   "I-55",
+   "II-13",
+   "II-11",
+   "II-10",
+   "IV-1",
+   "II-34",
+   "II-29",
+   "III-11",
+   "II-32",
+   "I-30",
+   "I-28",
+   "I-32",
+   "I-67",
+   "I-53",
+   "IV-17",
+   "IV-18",
+   "IV-15",
+   "IV-9",
+   "II-31",
+   "II-31",
+   "I-21",
+   "III-20",
+   "III-15",
+   "I-24",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "II-31",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "I-18",
+   "III-14",
+   "I-31"
+  ],
+  "string": [
+   "I-24",
+   "I-24",
+   "PAYABLE",
+   "II-27",
+   "III-14",
+   "IV-10",
+   "I-11",
+   "I-12",
+   "I-14",
+   "III-6",
+   "I-15",
+   "III-20",
+   "II-15",
+   "II-3",
+   "I-17",
+   "I-13",
+   "I-16",
+   "I-42",
+   "I-45",
+   "II-5",
+   "I-41",
+   "I-38",
+   "I-55",
+   "II-13",
+   "II-11",
+   "II-10",
+   "I-63",
+   "II-34",
+   "IV-14",
+   "I-23",
+   "I-13",
+   "I-30",
+   "I-28",
+   "I-32",
+   "I-67",
+   "I-53",
+   "IV-17",
+   "IV-18",
+   "IV-15",
+   "II-28",
+   "PAYABLE",
+   "I-23",
+   "I-28",
+   "PAYABLE",
+   "IV-14",
+   "I-33",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "PAYABLE",
+   "I-31"
+  ]
+ }
+}

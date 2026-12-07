@@ -144,6 +144,23 @@ def merged_rows(bill: list[dict], settlement: list[dict], pairs: dict[int, dict]
     return notes
 
 
+CLEAR_MEDICAL = {Head.ROOM, Head.ICU, Head.NURSING, Head.PROFESSIONAL, Head.OT, Head.DIAGNOSTICS, Head.IMPLANTS}
+
+
+def classify_line(description: str) -> tuple[Head, str, "match.Match"]:
+    """Bill line -> head, how it was decided, and the IRDAI match. Evaluated in eval/matching/."""
+    kw = next((h for h, pat in heads.KEYWORDS if pat.search(description)), None)
+    if kw in CLEAR_MEDICAL:
+        # A clear medical head is never an IRDAI item ("Single AC" room rent is not "air conditioner charges").
+        return kw, "keyword", match.Match(description, None, None, [], "skipped", f"Clear {kw.value} line; not an IRDAI item")
+    # Pharmacy, consumables and unlabelled lines: an IRDAI match must be strong.
+    m = match.match_line(description, accept=rules()["matching"]["accept_if_keyword_head"] if kw else rules()["matching"]["accept"])
+    if m.decision == "match":
+        return Head.NON_MEDICAL, f"IRDAI {m.best.key}: {m.best.item}", m
+    hc = heads.classify(description)
+    return hc.head, f"{hc.how}" + (f" ({hc.score})" if hc.score is not None else ""), m
+
+
 # --- run -----------------------------------------------------------------------------------
 
 def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str = "hi",
@@ -164,21 +181,8 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     # classify lines
     lines: list[BillLine] = []
     classification = []
-    clear_medical = {Head.ROOM, Head.ICU, Head.NURSING, Head.PROFESSIONAL, Head.OT, Head.DIAGNOSTICS, Head.IMPLANTS}
     for k, row in enumerate(bill_rows):
-        kw = next((h for h, pat in heads.KEYWORDS if pat.search(row["description"])), None)
-        if kw in clear_medical:
-            # A clear medical head is never an IRDAI item ("Single AC" room rent is not "air conditioner charges").
-            m = match.Match(row["description"], None, None, [], "skipped", f"Clear {kw.value} line; not an IRDAI item")
-            head, how = kw, "keyword"
-        else:
-            # Pharmacy, consumables and unlabelled lines: an IRDAI match must be strong.
-            m = match.match_line(row["description"], accept=rules()["matching"]["accept_if_keyword_head"] if kw else rules()["matching"]["accept"])
-            if m.decision == "match":
-                head, how = Head.NON_MEDICAL, f"IRDAI {m.best.key}: {m.best.item}"
-            else:
-                hc = heads.classify(row["description"])
-                head, how = hc.head, f"{hc.how}" + (f" ({hc.score})" if hc.score is not None else "")
+        head, how, m = classify_line(row["description"])
         lines.append(BillLine(f"L{k + 1}", row["description"], head, row["amount"], days=row["days"] if head in (Head.ROOM, Head.ICU) else None,
                               irdai_item=m.best.item if m.decision == "match" else None,
                               match_confidence=m.best.score if m.best else None))
