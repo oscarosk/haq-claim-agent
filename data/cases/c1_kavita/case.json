@@ -1,0 +1,45 @@
+{
+  "id": "c1_kavita",
+  "synthetic": true,
+  "note": "Synthetic demo case. People, hospital and insurer are fictional; policy terms follow the Arogya Sanjeevani standard wording.",
+  "family": {"contact": "Kavita Sharma (daughter)", "language": "hi"},
+  "patient": {"name": "Ramesh Sharma", "age": 64, "sex": "M"},
+  "hospital": {"name": "City Care Multispeciality Hospital, Pune (fictional)", "differential_billing": true},
+  "insurer": {"name": "Bharat Suraksha General Insurance Co. Ltd. (fictional)"},
+  "policy": {"product": "Arogya Sanjeevani", "sum_insured": 200000, "policy_no": "AS/2026/104857"},
+  "admission": {"admitted": "2026-11-10", "discharged": "2026-11-15", "days": 5,
+                 "diagnosis": "Intertrochanteric fracture, left femur", "procedure": "Closed reduction and internal fixation with PFN"},
+  "bill": [
+    {"id": "r", "description": "Room rent - Single AC (5 days @ 6,000)", "head": "room", "amount": 30000, "days": 5},
+    {"id": "p", "description": "Surgeon, anaesthetist and consultant fees", "head": "professional", "amount": 40000},
+    {"id": "o", "description": "Operation theatre charges", "head": "ot", "amount": 20000},
+    {"id": "d", "description": "Laboratory and radiology", "head": "diagnostics", "amount": 12000},
+    {"id": "m", "description": "Pharmacy (see itemised pharmacy bill)", "head": "pharmacy", "amount": 18300},
+    {"id": "c", "description": "Medical consumables", "head": "consumables", "amount": 6000},
+    {"id": "i", "description": "Implant - PFN nail system", "head": "implants", "amount": 27800},
+    {"id": "f", "description": "Attendant food (3 days)", "head": "non_medical", "amount": 2400},
+    {"id": "k", "description": "Kit", "head": "non_medical", "amount": 1500}
+  ],
+  "pharmacy_items": [
+    {"description": "Inj Ceftriaxone 1 g", "qty": 10, "rate": 185.0, "amount": 1850},
+    {"description": "Inj Pantoprazole 40 mg", "qty": 10, "rate": 95.0, "amount": 950},
+    {"description": "Inj Ondansetron 2 mg/ml (2 ml)", "qty": 8, "rate": 28.0, "amount": 224},
+    {"description": "Inj Meropenem 1 g", "qty": 6, "rate": 1650.0, "amount": 9900},
+    {"description": "Inj Enoxaparin 40 mg", "qty": 5, "rate": 450.0, "amount": 2250},
+    {"description": "Tab Paracetamol 650 mg", "qty": 30, "rate": 2.0, "amount": 60},
+    {"description": "Sodium chloride 0.9% 100 ml", "qty": 20, "rate": 45.0, "amount": 900},
+    {"description": "Other medicines (as per itemised list)", "qty": 1, "rate": 2166.0, "amount": 2166}
+  ],
+  "insurer_settlement": {
+    "letter_date": "2026-11-20",
+    "paid": {"r": 20000, "p": 26667, "o": 13333, "d": 8000, "m": 12200, "c": 4000, "i": 27800, "f": 0, "k": 0},
+    "reason_given": "Room rent exceeds eligible limit of Rs 4,000 per day (2% of sum insured). Proportionate deduction applied on associated expenses. Non-payable items deducted."
+  },
+  "grievance": {"sent_to_insurer": "2026-11-25", "reply_received": false},
+  "expected": {
+    "policy_payable": 124100,
+    "recoverable": 12100,
+    "wrong_lines": {"d": 4000, "m": 6100, "c": 2000},
+    "correct_lines": ["r", "p", "o", "i", "f", "k"]
+  }
+}
