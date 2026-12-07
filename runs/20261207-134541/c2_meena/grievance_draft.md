@@ -1,5 +1,5 @@
 To: The Grievance Redressal Officer, Narmada General Insurance Co. Ltd. (fictional)
-Subject: Short settlement of claim CLM/26/HL/774120, policy AS/2026/220931: request to pay Rs 9,183
+Subject: Short settlement of claim CLM/26/HL/790214, policy AS/2026/220931: request to pay Rs 9,183
 
 Insured / patient: Venkatesh Iyer · Hospitalisation: 28/10/2026 to 01/11/2026 · Your settlement letter dated 06/11/2026
 Policy wording: GODHLIP24179V022324

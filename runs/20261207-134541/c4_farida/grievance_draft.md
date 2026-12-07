@@ -1,5 +1,5 @@
 To: The Grievance Redressal Officer, Ganga Shield General Insurance Co. Ltd. (fictional)
-Subject: Short settlement of claim CLM/26/HL/774120, policy AS/2026/410276: request to pay Rs 18,881
+Subject: Short settlement of claim CLM/26/HL/801146, policy AS/2026/410276: request to pay Rs 18,881
 
 Insured / patient: Salim Khan · Hospitalisation: 08/11/2026 to 12/11/2026 · Your settlement letter dated 18/11/2026
 Policy wording: GODHLIP24179V022324

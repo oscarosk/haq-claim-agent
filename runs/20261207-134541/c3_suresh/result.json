@@ -3,7 +3,7 @@
  "today": "2026-12-07",
  "claim": {
   "policy_no": "AS/2026/318845",
-  "claim_no": "CLM/26/HL/774120",
+  "claim_no": "CLM/26/HL/795530",
   "insured": "Suresh Nair",
   "letter_date": "12/11/2026",
   "insurer": "Konkan Health Insurance Co. Ltd. (fictional)",
@@ -393,22 +393,22 @@
  },
  "sie": {
   "total_calls": 127,
-  "cached_calls": 127,
+  "cached_calls": 119,
   "credits_if_uncached": 4355.0,
-  "total_credits": 0,
+  "total_credits": 260.0,
   "by_model": {
    "docling": {
     "calls": 6,
-    "cached": 6,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "cached": 2,
+    "credits": 160.0,
+    "seconds": 4.15,
     "failed": 0
    },
    "zai-org/GLM-OCR": {
     "calls": 6,
-    "cached": 6,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "cached": 2,
+    "credits": 100.0,
+    "seconds": 4.12,
     "failed": 0
    },
    "openai/whisper-large-v3-turbo": {
@@ -448,5 +448,5 @@
    }
   }
  },
- "seconds": 0.1
+ "seconds": 4.0
 }

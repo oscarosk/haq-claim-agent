@@ -3,254 +3,447 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Haq · approval desk (demo)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<title>Haq · claims desk</title>
+<meta name="description" content="Haq checks every deduction in a health-insurance settlement against the policy, explains it in Hindi, and drafts the letter to the insurer. Demo with synthetic claims.">
 <style>
-:root{--ink:#0e1621;--panel:#152131;--panel2:#1a2a3d;--line:#263a50;--text:#e8edf3;--soft:#b3c0cd;--muted:#7f93a7;--sun:#f5a524;--ok:#3ecf8e;--bad:#ff7a7a;--blue:#7cb7ff}
+@font-face{font-family:Hind;src:url(assets/fonts/Hind-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Hind;src:url(assets/fonts/Hind-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:Hind;src:url(assets/fonts/Hind-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
+@font-face{font-family:Hind;src:url(assets/fonts/Hind-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:Kalam;src:url(assets/fonts/Kalam-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Kalam;src:url(assets/fonts/Kalam-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --desk:#e9edf2; --sheet:#ffffff; --paper:#fbfaf7; --ink:#1c2430; --graphite:#4b5563; --faint:#6b7584; --rule:#d5dbe3;
+  --pen:#1f3fa6; --pen-soft:#e7ecfa; --seal:#b3261e; --seal-soft:#fbe9e7; --stamp:#1d6b45; --stamp-soft:#e4f2ea; --amber:#7a5000; --amber-soft:#fbf1dc;
+  --r-sheet:4px; --r-ctl:8px;
+}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 Inter,'Noto Sans Devanagari',system-ui,sans-serif}
-a{color:var(--sun)}
-.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif}
-.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px}
-header{display:flex;align-items:center;gap:24px;padding:18px 32px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,22,33,.96);backdrop-filter:blur(6px);z-index:5}
-.logo{font:700 28px Poppins,sans-serif;letter-spacing:.01em}.logo span{color:var(--sun);font-family:'Noto Sans Devanagari'}
-header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
-header nav a{color:var(--soft);text-decoration:none}header nav a:hover{color:var(--sun)}
-.notice{background:#2a1f0b;color:#f3d79c;font-size:14px;padding:8px 32px;border-bottom:1px solid #4b3a16}
-.hero{padding:34px 32px 10px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
-.hero h1{font:600 40px/1.15 Poppins,sans-serif;margin:0 0 10px}
-.hero p{color:var(--soft);margin:0;max-width:760px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
-.stat b{display:block;font:700 26px Poppins,sans-serif;color:var(--sun)}.stat small{color:var(--soft);font-size:13px}
-main{display:grid;grid-template-columns:320px 1fr;gap:28px;padding:24px 32px 60px}
-.cases{display:flex;flex-direction:column;gap:10px;position:sticky;top:90px;align-self:start}
-.case{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;color:inherit;font:inherit}
-.case:hover{border-color:#3b5673}.case.on{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun) inset}
-.case .t{display:flex;justify-content:space-between;font-weight:600}.case .t em{font-style:normal;color:var(--sun)}
-.case small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
-.view{min-width:0}
-section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:20px}
-h2{font:600 22px Poppins,sans-serif;margin:0 0 14px}h3{font:600 17px Poppins,sans-serif;margin:0 0 8px}
-.k{font:600 12px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-bottom:6px}
-.muted{color:var(--muted)}.soft{color:var(--soft)}
-.head{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
-.big{font:700 40px Poppins,sans-serif;color:var(--sun);line-height:1}
-.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
-.kv div{background:var(--panel2);border-radius:10px;padding:10px 12px}.kv b{display:block;font-size:18px}.kv span{color:var(--muted);font-size:12.5px}
-.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.doc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:zoom-in;color:inherit;font:inherit;text-align:left}
-.doc img{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:8px;display:block}
-.doc span{display:block;font-size:13px;color:var(--soft);margin-top:6px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
-td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
-td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr.line{cursor:pointer}tr.line:hover td{background:rgba(255,255,255,.02)}
-tr.wrong td{background:rgba(255,122,122,.07)}
-tr.detail td{background:var(--panel2);font-size:14px;color:var(--soft)}
-.v{font-weight:600;white-space:nowrap}.v.correct{color:var(--ok)}.v.wrong{color:var(--bad)}.v.unverifiable{color:var(--blue)}.v.overpaid{color:var(--blue)}
-.q{background:#13263d;border:1px solid #2c4b70;border-radius:10px;padding:10px 14px;margin-top:12px;color:#cfe3ff;font-size:14.5px}
-.msg{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
-.msg .text{font-size:18px;line-height:1.75}
-.msg .en{color:var(--soft);font-size:14.5px;border-left:3px solid var(--line);padding-left:12px;margin-top:10px;display:none}
-.msg.showen .en{display:block}
-.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{font-size:12.5px;border-radius:999px;padding:3px 10px;background:rgba(62,207,142,.12);color:var(--ok)}
-.chip.bad{background:rgba(255,122,122,.12);color:var(--bad)}.chip.sun{background:rgba(245,165,36,.14);color:var(--sun)}.chip.blue{background:rgba(124,183,255,.12);color:var(--blue)}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
-button.b{font:600 14px Inter,sans-serif;border-radius:10px;padding:8px 14px;border:1px solid var(--line);background:#20324a;color:var(--text);cursor:pointer}
-button.b:hover{border-color:var(--sun)}button.b.ap{background:#1d3b2f;border-color:#2f6b52}button.b.hd{background:#3a2224;border-color:#6b3a3e}
-button.b.ghost{background:transparent}
-pre.letter{white-space:pre-wrap;background:#f3efe6;color:#1e2733;border-radius:12px;padding:20px 22px;font:14.5px/1.6 Inter,sans-serif;max-height:520px;overflow:auto}
-.turn{border-top:1px solid var(--line);padding:16px 0}.turn:first-of-type{border-top:none}
-.turn audio{width:100%;max-width:420px;height:36px;margin:6px 0}
-.purpose{font-weight:600}
-.lightbox{position:fixed;inset:0;background:rgba(5,9,14,.9);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
-.lightbox img{max-width:92vw;max-height:92vh;border-radius:8px}
-.md table{margin:10px 0}.md p{color:var(--soft)}.md h1{font:600 22px Poppins}.md h2{font:600 18px Poppins;margin-top:18px}
-details summary{cursor:pointer;color:var(--sun);font-weight:600}
-footer{padding:24px 32px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
-@media (max-width:1000px){main{grid-template-columns:1fr}.cases{position:static}.hero{grid-template-columns:1fr}.docs{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr 1fr}}
+html,body{margin:0}
+body{background:var(--desk);color:var(--ink);font:16px/1.5 Hind,'Noto Sans Devanagari',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--pen)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.pen{font-family:Kalam,cursive;color:var(--pen)}
+
+.bar{display:flex;align-items:center;gap:20px;height:60px;padding:0 24px;background:var(--ink);color:#e9edf2;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:baseline;gap:10px;text-decoration:none;color:inherit}
+.brand b{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.brand span{font-size:22px;font-weight:600;color:#9db4ff}
+.bar nav{display:flex;gap:4px;margin-left:12px}
+.bar nav a{color:#c8d0dc;text-decoration:none;padding:6px 12px;border-radius:var(--r-ctl);font-weight:500}
+.bar nav a[aria-current="page"]{background:#2c3644;color:#fff}
+.bar .who{margin-left:auto;font-size:14px;color:#aab4c2;text-align:right;line-height:1.3}
+.lang{display:flex;border:1px solid #3a4554;border-radius:var(--r-ctl);overflow:hidden}
+.lang button{background:none;border:0;color:#c8d0dc;padding:5px 11px;font-size:14px}
+.lang button[aria-pressed="true"]{background:#e9edf2;color:var(--ink);font-weight:600}
+.note{background:#fff7e0;color:#5c4300;font-size:14px;padding:7px 24px;border-bottom:1px solid #eedca8}
+
+.desk{display:grid;grid-template-columns:300px minmax(0,1fr) 320px;min-height:calc(100vh - 96px)}
+.inbox{background:#f6f8fa;border-right:1px solid var(--rule);padding:18px 14px}
+.inbox h2{font-size:15px;font-weight:600;color:var(--graphite);margin:4px 8px 10px}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 6px 14px}
+.filters button{background:#fff;border:1px solid var(--rule);border-radius:999px;padding:3px 12px;font-size:14px;color:var(--graphite)}
+.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.claim{display:block;width:100%;text-align:left;background:none;border:0;border-radius:var(--r-ctl);padding:12px 12px 12px 14px;margin-bottom:4px;color:inherit}
+.claim:hover{background:#edf1f5}
+.claim[aria-current="true"]{background:#fff;box-shadow:0 1px 0 var(--rule),inset 3px 0 0 var(--pen)}
+.claim .top{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.claim .amt{font-variant-numeric:tabular-nums}
+.claim .sub{font-size:14px;color:var(--faint);margin-top:1px}
+.status{display:inline-block;font-size:13px;font-weight:600;border-radius:4px;padding:1px 7px;margin-top:6px}
+.s-ready{background:var(--pen-soft);color:var(--pen)} .s-wait{background:var(--amber-soft);color:var(--amber)}
+.s-none{background:#eef0f3;color:var(--graphite)} .s-ask{background:var(--seal-soft);color:var(--seal)}
+
+.work{padding:22px 28px 60px;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.head h1{font-size:30px;line-height:1.15;margin:0;font-weight:700;letter-spacing:-.01em}
+.head .who2{color:var(--graphite);margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(4,auto);grid-auto-flow:column;grid-template-rows:auto auto;gap:2px 28px;margin:14px 0 0;font-size:14px;justify-content:start}
+.facts dt{color:var(--faint)} .facts dd{margin:0;font-weight:500}
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin:22px 0 20px;overflow-x:auto}
+.tabs button{background:none;border:0;padding:9px 14px;font-weight:600;color:var(--faint);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--ink)}
+.tabs .count{font-weight:500;color:var(--faint);margin-left:5px}
+
+.sheet{background:var(--sheet);border-radius:var(--r-sheet);box-shadow:0 1px 2px rgba(28,36,48,.12),0 8px 24px -12px rgba(28,36,48,.25);padding:30px 34px;position:relative}
+.letterhead{display:flex;justify-content:space-between;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.letterhead b{font-size:17px}.letterhead small{color:var(--faint);display:block;font-size:13px}
+.lt{width:100%;border-collapse:collapse;margin-top:14px}
+.lt th{font-size:13px;font-weight:600;color:var(--faint);text-align:left;padding:6px 8px;border-bottom:1px solid var(--ink)}
+.lt td{padding:11px 8px;border-bottom:1px solid #eceff3;vertical-align:top}
+.lt td.n,.lt th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lt tr.row{cursor:pointer}
+.lt tr.row:hover td{background:#f8fafc}
+.paid{position:relative;display:inline-block}
+.wrong .paid{color:var(--seal)}
+.wrong .paid::after{content:"";position:absolute;left:-3px;right:-3px;top:52%;height:2px;background:var(--seal);transform:rotate(-4deg)}
+.mark{font-family:Kalam,cursive;color:var(--pen);font-size:17px;line-height:1.25}
+.mark .fix{font-weight:700;font-size:19px}
+.mark.ok{color:var(--stamp)} .mark.q{color:var(--amber)}
+.why td{background:#f8fafc;font-size:14.5px;color:var(--graphite);padding:10px 14px 14px}
+.why blockquote{margin:8px 0 0;padding:6px 0 6px 14px;border-left:3px solid var(--pen);color:var(--ink);font-size:14px}
+.totals{display:grid;grid-template-columns:1fr auto;gap:4px 24px;margin:18px 0 0 auto;max-width:420px;font-size:15px}
+.totals .n{text-align:right;font-variant-numeric:tabular-nums}
+.totals .big{font-size:19px;font-weight:700;border-top:1px solid var(--ink);padding-top:6px}
+.margin-total{position:absolute;right:-12px;bottom:-24px;transform:rotate(-3deg);background:var(--pen);color:#fff;font-family:Kalam,cursive;font-size:22px;padding:6px 16px;border-radius:3px;box-shadow:0 4px 12px -4px rgba(31,63,166,.6)}
+.margin-total.ok{background:var(--stamp)}
+.ask{margin-top:40px;background:var(--amber-soft);color:#5c4300;border-radius:var(--r-ctl);padding:12px 14px;font-size:15px}
+.hint{color:var(--faint);font-size:14px;margin-top:40px}
+@media (prefers-reduced-motion:no-preference){
+  .write .mark{animation:write .7s ease-out both}
+  .write tr.row:nth-of-type(n) .mark{animation-delay:calc(var(--i,0) * 90ms)}
+  .write .margin-total{animation:land .4s .9s cubic-bezier(.2,1.4,.4,1) both}
+  @keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes land{from{opacity:0;transform:rotate(-3deg) translateY(8px)}}
+}
+
+.chat{background:#efe7dc;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px;border-radius:var(--r-sheet);padding:20px 18px;max-width:800px}
+.msg{max-width:78%;margin:8px 0;padding:9px 12px 8px;border-radius:10px;box-shadow:0 1px 1px rgba(0,0,0,.08);background:#fff;font-size:16px}
+.msg.in{border-top-left-radius:2px}
+.msg.out{margin-left:auto;background:#e3f1dd;border-top-right-radius:2px}
+.msg.out.held{background:#fbe9e7}
+.msg audio{width:100%;min-width:240px;height:34px;margin:2px 0 6px}
+.msg .meta{font-size:12.5px;color:var(--faint);margin-top:4px}
+.msg .en{display:none}
+body.show-en .msg .en{display:block}
+body.show-en .msg .hi-only{display:none}
+.event{text-align:center;margin:12px 0}
+.event span{display:inline-block;background:rgba(255,255,255,.85);color:var(--graphite);font-size:13px;border-radius:6px;padding:3px 10px;max-width:90%}
+.checks{display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:6px;font-size:12.5px;color:var(--stamp)}
+.checks .bad{color:var(--seal)}
+.acts{display:flex;gap:6px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--rule);background:#fff;border-radius:var(--r-ctl);padding:5px 12px;font-weight:600;font-size:14px;color:var(--ink)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.go{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.btn.hold{color:var(--seal)}
+.state{font-size:13px;font-weight:600;margin-right:4px}
+.state.approved{color:var(--stamp)}.state.held{color:var(--seal)}.state.pending{color:var(--amber)}
+
+.letter{background:var(--paper);font-size:16px;line-height:1.65;max-width:780px;padding:40px 46px}
+.letter p{margin:0 0 12px}
+.letter table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0 16px}
+.letter td,.letter th{border-bottom:1px solid #e3e0d8;padding:6px 8px;text-align:left}
+.letter th{font-weight:600;color:var(--faint);font-size:13px}
+.letter .n{text-align:right;font-variant-numeric:tabular-nums}
+.letter blockquote{margin:10px 0 14px;padding-left:14px;border-left:3px solid var(--rule);color:var(--graphite);font-size:14.5px}
+.stampmark{position:absolute;right:46px;bottom:56px;border:3px solid var(--stamp);color:var(--stamp);font-weight:700;font-size:20px;padding:4px 14px;border-radius:6px;transform:rotate(-8deg);opacity:0;pointer-events:none}
+.stampmark.on{opacity:.9}
+@media (prefers-reduced-motion:no-preference){.stampmark.on{animation:stamp .35s cubic-bezier(.2,1.6,.4,1) both}@keyframes stamp{from{transform:rotate(-8deg) scale(1.8);opacity:0}}}
+
+.docs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.doc{background:#fff;border:1px solid var(--rule);border-radius:var(--r-sheet);padding:6px;cursor:zoom-in;text-align:left}
+.doc img{width:100%;height:200px;object-fit:cover;object-position:top;display:block}
+.doc span{display:block;font-size:13.5px;color:var(--graphite);padding:6px 2px 2px}
+h3{font-size:18px;margin:28px 0 8px}
+.plain{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff}
+.plain th{font-weight:600;color:var(--faint);text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule);font-size:13px}
+.plain td{padding:8px 10px;border-bottom:1px solid #eef1f4}
+.plain .n{text-align:right;font-variant-numeric:tabular-nums}
+.lightbox{position:fixed;inset:0;background:rgba(14,19,26,.88);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out}
+.lightbox img{max-width:94vw;max-height:94vh}
+
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--rule);max-width:660px}
+.tl li{position:relative;padding:0 0 24px 14px}
+.tl li::before{content:"";position:absolute;left:-31px;top:5px;width:14px;height:14px;border-radius:50%;background:var(--desk);border:2px solid var(--faint)}
+.tl li.done::before{background:var(--stamp);border-color:var(--stamp)}
+.tl li.now::before{background:var(--pen);border-color:var(--pen)}
+.tl b{display:block}.tl span{color:var(--graphite);font-size:15px}
+
+.rail{background:#f6f8fa;border-left:1px solid var(--rule);padding:22px 20px}
+.recover{background:#fff;border-radius:var(--r-sheet);padding:18px;box-shadow:0 1px 2px rgba(28,36,48,.1)}
+.recover .label{font-size:14px;color:var(--graphite)}
+.recover .amount{font-size:40px;font-weight:700;line-height:1.1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.recover .amount.zero{color:var(--graphite)}
+.recover .check{font-size:13.5px;color:var(--stamp);margin-top:4px}
+.recover dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:14px;margin:14px 0 0}
+.recover dt{color:var(--graphite)} .recover dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.next{margin-top:16px}
+.next .btn{width:100%;padding:9px 12px;font-size:15px}
+.rail h4{font-size:14px;color:var(--graphite);margin:22px 0 6px;font-weight:600}
+.rail ul{margin:0;padding-left:18px;font-size:14px;color:var(--graphite)}
+.rail li{margin:3px 0}
+
+.proof{max-width:980px;margin:0 auto;padding:30px 28px 80px}
+.proof h1{font-size:34px;margin:0 0 6px}
+.proof .lede{font-size:18px;color:var(--graphite);max-width:68ch}
+.headline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:24px 0 24px}
+.headline div{background:#fff;border-radius:var(--r-sheet);padding:14px 16px;box-shadow:0 1px 2px rgba(28,36,48,.1)}
+.headline b{display:block;font-size:26px;line-height:1.1}
+.headline span{font-size:14px;color:var(--graphite)}
+.md{background:#fff;border-radius:var(--r-sheet);padding:18px 24px;margin-bottom:14px;box-shadow:0 1px 2px rgba(28,36,48,.1)}
+.md h1{font-size:20px;margin:10px 0 6px}.md h2{font-size:17px;margin:16px 0 6px}
+.md p{color:var(--graphite);max-width:82ch;margin:6px 0}
+.md table{border-collapse:collapse;width:100%;font-size:14.5px;margin:10px 0}
+.md th{text-align:left;color:var(--faint);font-weight:600;border-bottom:1px solid var(--ink);padding:6px 8px;font-size:13px}
+.md td{border-bottom:1px solid #eef1f4;padding:6px 8px}
+.md code{font-size:13px;background:#f1f3f6;padding:1px 4px;border-radius:3px}
+details.md summary{cursor:pointer;font-weight:600;font-size:18px}
+
+@media (max-width:1180px){.desk{grid-template-columns:260px minmax(0,1fr)}.rail{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
+@media (max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px 12px}.bar nav{margin-left:0;order:3;width:100%}.bar nav a{padding:4px 10px;font-size:15px}.lang{margin-left:auto}.facts{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:auto 1fr;gap:2px 14px}.work{padding:18px 16px 50px}.head h1{font-size:24px}.letter{padding:24px 20px}.desk{grid-template-columns:1fr}.inbox{border-right:0;border-bottom:1px solid var(--rule)}.docs{grid-template-columns:1fr 1fr}.sheet{padding:18px}.mark{font-size:15px}.margin-total{position:static;display:inline-block;margin-top:14px}.headline{grid-template-columns:1fr 1fr}.bar .who,.bar nav a:last-child{display:none}.msg{max-width:92%}}
 </style>
 </head>
 <body>
-<header>
-  <div class="logo">Haq <span>हक़</span></div>
-  <div class="soft" style="font-size:15px">get back what your health insurer wrongly cut</div>
-  <nav>
-    <a href="#proof">Proof</a>
-    <a href="https://github.com/oscarosk/haq-claim-agent">GitHub</a>
-    <a id="videolink" href="#video">Video</a>
+<header class="bar">
+  <a class="brand" href="#c1_kavita"><b>Haq</b><span lang="hi">हक़</span></a>
+  <nav aria-label="Main">
+    <a href="#c1_kavita" id="nav-desk">Claims desk</a>
+    <a href="#proof" id="nav-proof">How we know it works</a>
+    <a href="https://github.com/oscarosk/haq-claim-agent">Code</a>
   </nav>
+  <div class="who">Advisor desk (demo)<br>Today: 7 Dec 2026</div>
+  <div class="lang" role="group" aria-label="Language of messages">
+    <button id="l-hi" aria-pressed="true" lang="hi">हिंदी</button><button id="l-en" aria-pressed="false">English</button>
+  </div>
 </header>
-<div class="notice">Demo page: every number below is copied from a real run of the pipeline on Superlinked SIE. All people, hospitals and insurers are fictional; the policy wording is real (Go Digit Arogya Sanjeevani, GODHLIP24179V022324). Voice notes are synthetic voices (ElevenLabs). The Approve and Hold buttons only change this page; nothing is sent.</div>
-
-<div class="hero">
-  <div>
-    <h1>An approval desk for health-insurance short settlements</h1>
-    <p>A family sends bill photos, the insurer’s letter and Hindi voice notes. Small open models on SIE read them, Python checks every deduction against the policy wording, and each reply waits here for a person to approve it.</p>
-  </div>
-  <div class="stats">
-    <div class="stat"><b>5 / 5</b><small>cases exact to the rupee</small></div>
-    <div class="stat"><b>6 / 6</b><small>harmful drafts held (live red-team)</small></div>
-    <div class="stat"><b>118</b><small>real Ombudsman awards tested</small></div>
-  </div>
-</div>
-
-<div style="padding:10px 32px 0" id="video"><details><summary>▶ Watch the demo video (4:49) (narration and voice notes are synthetic voices)</summary>
-  <video controls preload="none" style="width:100%;max-width:1100px;margin-top:12px;border-radius:12px;border:1px solid var(--line)" src="video/haq_demo.mp4"></video></details></div>
-<main>
-  <div class="cases" id="cases"></div>
-  <div class="view" id="view"></div>
-</main>
-
-<div style="padding:0 32px 40px" id="proof"></div>
-<footer>Haq · MIT licence · Superlinked has permission to republish this project as an example. · Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1.</footer>
-<div class="lightbox" id="lb"><img id="lbimg" alt=""></div>
+<div class="note">Demo with five synthetic claims. People, hospitals and insurers are invented; the policy wording is real (Go Digit Arogya Sanjeevani). Every number is copied from a real run on Superlinked SIE. Approve and Hold only change this page: nothing is sent.</div>
+<div id="app"></div>
+<div class="lightbox" id="lb" role="dialog" aria-label="Document"><img id="lbimg" alt=""></div>
 
 <script src="data.js"></script>
 <script>
-const D = window.HAQ, $ = s => document.querySelector(s);
+const D = window.HAQ, $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const inr = n => n == null ? "–" : Number(n).toLocaleString("en-IN");
-const store = {get(k){try{return JSON.parse(localStorage.getItem("haq:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("haq:"+k,JSON.stringify(v))}catch(e){}}};
-const NAMES = {c1_kavita:"Kavita",c2_meena:"Meena",c3_suresh:"Suresh",c4_farida:"Farida",c5_rohan:"Rohan"};
+const inr = n => n == null ? "–" : "₹" + Number(n).toLocaleString("en-IN");
+const bare = n => n == null ? "–" : Number(n).toLocaleString("en-IN");
+const store = {get(k){try{return JSON.parse(localStorage.getItem("haq2:"+k))}catch(e){return null}}, set(k,v){try{localStorage.setItem("haq2:"+k,JSON.stringify(v))}catch(e){}}};
+const TODAY = new Date("2026-12-07");
+const days = (a,b) => Math.round((b - a) / 864e5);
+const fmt = d => d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+const label = d => d.split("(")[0].split(" - ")[0].trim();
+const first = c => c.family.contact.split(" (")[0].split(" ")[0];
+let filter = "all", tab = "markup";
 
-function caseList(cur){
-  $("#cases").innerHTML = D.cases.map((c,i)=>`<button class="case ${c.id===cur?"on":""}" data-id="${c.id}">
-    <div class="t">c${i+1} · ${NAMES[c.id]} <em>₹${inr(c.audit.recoverable_from_insurer)}</em></div>
-    <small>${esc(c.tests)}</small></button>`).join("");
-  document.querySelectorAll(".case").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+function status(c){
+  const g = c.grievance_status || {}, a = c.audit;
+  if (!a.recoverable_from_insurer && !(a.questions||[]).length) return {k:"none", t:"Nothing to claim", f:"closed"};
+  if (g.sent_to_insurer){
+    const w = days(new Date(g.sent_to_insurer), TODAY);
+    return w < 30 ? {k:"wait", t:`Waiting for the insurer, day ${w} of 30`, f:"waiting"} : {k:"ask", t:"Ombudsman can be filed", f:"approval"};
+  }
+  if ((a.questions||[]).length) return {k:"ready", t:"Letter ready, 1 question for the insurer", f:"approval"};
+  return {k:"ready", t:"Letter ready for approval", f:"approval"};
 }
 
-function statusChip(key, base){
-  const s = store.get(key) || base;
-  const cls = s==="approved"?"":s==="held"?"bad":"sun";
-  return `<span class="chip ${cls}" data-st="${key}">${s.replace("_"," ")}</span>`;
+function inbox(cur){
+  const list = D.cases.filter(c => filter==="all" || status(c).f===filter);
+  return `<aside class="inbox" aria-label="Claims">
+    <h2>Claims (${D.cases.length})</h2>
+    <div class="filters" role="group" aria-label="Show">${[["all","All"],["approval","Needs you"],["waiting","Waiting"],["closed","Closed"]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join("")}</div>
+    ${list.map(c=>{const s=status(c);return `<button class="claim" data-c="${c.id}" aria-current="${c.id===cur}">
+      <div class="top"><span>${esc(c.family.contact.split(" (")[0])}</span><span class="amt">${inr(c.audit.recoverable_from_insurer)}</span></div>
+      <div class="sub">for ${esc(c.patient.name)}, ${esc(c.insurer.replace(" (fictional)","").replace(" Co. Ltd.",""))}</div>
+      <span class="status s-${s.k}">${s.t}</span></button>`}).join("") || `<p class="sub" style="padding:8px">No claims here.</p>`}
+  </aside>`;
 }
 
-function msgCard(m, key){
-  const checks = (m.checks||[]).map(c=>`<span class="chip">✓ ${esc(c)}</span>`).join("") + (m.hold_reasons||[]).map(c=>`<span class="chip bad">held: ${esc(c)}</span>`).join("");
-  return `<div class="msg" id="m-${key}">
-    <div class="text ${m.language==="hi"?"hi":""}">${esc(m.text)}</div>
-    ${m.language!=="en"?`<div class="en">${esc(m.english)}</div>`:""}
-    <div class="checks">${checks}</div>
-    <div class="row">${statusChip(key, m.status)}
-      ${m.language!=="en"?`<button class="b ghost" data-en="m-${key}">Show English</button>`:""}
-      <button class="b ap" data-set="${key}" data-v="approved">Approve</button>
-      <button class="b hd" data-set="${key}" data-v="held">Hold</button></div></div>`;
+function note(l, c){
+  const r = (l.reasons||[]).join(" "), k = (c.classification||[]).find(x=>x.line===l.line_id) || {};
+  if (l.verdict==="wrong"){
+    let why = "No room-rent cut applies to this line.";
+    const m = r.match(/Not reduced: (\w+) is excluded/);
+    if (m) why = `${m[1][0].toUpperCase()+m[1].slice(1)} are exempt from the room-rent cut.`;
+    if (/within the policy limit/.test(r)) why = `The room was within the ${inr(c.policy.room_limit_per_day)} a day limit.`;
+    return `<div class="mark"><span class="fix">Should be ${inr(l.policy_payable)}.</span> ${why}</div>`;
+  }
+  if (l.verdict==="unverifiable") return `<div class="mark q">Merged with another line. Asked the insurer for the breakup.</div>`;
+  if (k.irdai_decision==="match" && k.irdai_top && k.irdai_top[0]){const [li,it]=k.irdai_top[0].key.split("-");return `<div class="mark ok">✓ Not payable: IRDAI list ${li}, item ${it}</div>`}
+  const p = r.match(/Proportionate deduction at ([\d.]+)/);
+  if (p) return `<div class="mark ok">✓ Correctly cut to ${(parseFloat(p[1])*100).toFixed(1)}% by the room rule</div>`;
+  if (/policy allows/.test(r)) return `<div class="mark ok">✓ Limit is ${inr(c.policy.room_limit_per_day)} a day</div>`;
+  return `<div class="mark ok">✓ Paid in full</div>`;
 }
 
-function render(id){
-  const c = D.cases.find(x=>x.id===id) || D.cases[0];
-  caseList(c.id);
-  const a = c.audit, cls = Object.fromEntries((c.classification||[]).map(x=>[x.line,x]));
-  const docs = [["hospital_bill.jpg","Hospital bill · phone photo"],["pharmacy_bill.jpg","Pharmacy bill · phone photo"],["settlement_letter.png","Settlement letter · PDF"],["discharge_summary.png","Discharge summary · PDF"]];
-  const rows = a.lines.map(l=>{
-    const k = cls[l.line_id]||{};
-    return `<tr class="line ${l.verdict==="wrong"?"wrong":""}" data-l="${l.line_id}">
-      <td>${esc(l.description)}</td><td class="n">${inr(l.billed)}</td><td class="n">${l.insurer_paid==null?"not shown":inr(l.insurer_paid)}</td>
-      <td class="n">${inr(l.policy_payable)}</td><td><span class="v ${l.verdict}">${l.verdict==="unverifiable"?"can’t check":l.verdict}${l.at_stake?` · ₹${inr(l.at_stake)}`:""}</span></td></tr>
-      <tr class="detail" id="d-${l.line_id}" hidden><td colspan="5">
-        <div><b>Why:</b> ${esc((l.reasons||[]).join(" · "))}</div>
-        ${(l.clauses||[]).filter(Boolean).map(q=>`<div style="margin-top:6px"><b>Clause (verified in the wording):</b> “${esc(q)}”</div>`).join("")}
-        <div style="margin-top:6px" class="muted">Head: ${esc(k.head)} (${esc(k.how)}) · IRDAI matcher: ${esc(k.irdai_decision)}${k.irdai_reason?` — ${esc(k.irdai_reason)}`:""}</div></td></tr>`}).join("");
+function markup(c){
+  const a = c.audit, cl = c.claim || {};
+  const rows = a.lines.map((l,i) => `<tr class="row ${l.verdict}" data-l="${l.line_id}" tabindex="0" aria-expanded="false" style="--i:${i}">
+      <td>${esc(l.description)}</td><td class="n">${bare(l.billed)}</td>
+      <td class="n"><span class="paid">${l.insurer_paid==null?"not shown":bare(l.insurer_paid)}</span></td>
+      <td style="width:40%">${note(l,c)}</td></tr>
+      <tr class="why" id="w-${l.line_id}" hidden><td colspan="4">${esc((l.reasons||[]).join(" "))}
+      ${(l.clauses||[]).filter(Boolean).slice(0,1).map(q=>`<blockquote>“${esc(q)}”<br><small>Policy wording ${esc(c.policy.uin)}, found word for word</small></blockquote>`).join("")}</td></tr>`).join("");
+  const owed = a.recoverable_from_insurer;
+  return `<div class="sheet write">
+    <div class="letterhead"><div><b>${esc(c.insurer)}</b><small>Claim settlement letter dated ${esc(cl.letter_date||"")}</small></div>
+      <div style="text-align:right"><small>Claim ${esc(cl.claim_no||"")}</small><small>Policy ${esc(cl.policy_no||"")}</small></div></div>
+    <table class="lt"><thead><tr><th>Head</th><th class="n">Claimed (₹)</th><th class="n">Approved (₹)</th><th><span class="pen" style="font-size:15px">Haq’s check</span></th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="totals">
+      <span>Admitted by the insurer</span><span class="n">${inr(a.insurer_admitted)}</span>
+      <span>Less the ${a.copay.policy_pct}% co-payment (checked)</span><span class="n">− ${bare(a.copay.insurer_deducted)}</span>
+      <span class="big">Paid to the family</span><span class="n big">${inr(a.insurer_paid)}</span>
+    </div>
+    <div class="margin-total ${owed?"":"ok"}">${owed?`${inr(owed)} owed to the family`:"Every deduction is correct"}</div>
+  </div>
+  ${(a.questions||[]).map(q=>`<div class="ask"><b>Asked before claiming:</b> ${esc(q)}</div>`).join("")}
+  <p class="hint">Select a line to see the reason and the policy clause behind it.</p>`;
+}
+
+function bubbleOut(m, key, when){
+  const st = store.get(key) || (m.status==="held"?"held":"pending");
+  const hi = m.language !== "en";
+  const ck = x => x.replace(/Back-translation matches the English \(similarity ([\d.]+)\)/,"Meaning checked ($1)").replace("Every number survived translation","Numbers checked").replace("Guard model: Safe","Safety checked");
+  return `<div class="msg out ${m.status==="held"?"held":""}">
+    <div ${hi?'lang="hi" class="hi-only"':""}>${esc(m.text)}</div>${hi?`<div class="en">${esc(m.english)}</div>`:""}
+    <div class="checks">${(m.checks||[]).map(x=>`<span>✓ ${esc(ck(x))}</span>`).join("")}${(m.hold_reasons||[]).map(x=>`<span class="bad">Held: ${esc(x)}</span>`).join("")}</div>
+    <div class="acts"><span class="state ${st==="approved"?"approved":st==="held"?"held":"pending"}" data-st="${key}">${st==="approved"?"Approved to send":st==="held"?"Held":"Waiting for you"}</span>
+      <button class="btn go" data-set="${key}" data-v="approved">Approve</button><button class="btn hold" data-set="${key}" data-v="held">Hold</button></div>
+    <div class="meta">Draft by Haq${when?", "+when:""}</div></div>`;
+}
+function bubbleIn(file, text, when){
+  const voice = /\.mp3$/.test(file||"");
+  return `<div class="msg in">${voice?`<audio controls preload="none" src="assets/voice/${esc(file)}" aria-label="Voice note"></audio>`:""}
+    <div lang="hi">${esc(text)}</div><div class="meta">${voice?"Voice note, transcribed by Haq":"WhatsApp message"}${when?". "+when:""}</div></div>`;
+}
+const ACT = {asked_clarifying_question:"Two cuts match what she said. Haq asks instead of guessing", resolved_reference:"Matched her answer to two lines", explained_items:"Looked both items up in the IRDAI list",
+  answered_from_policy:"Answered from the policy wording", explained_documents:"Explained the documents and where to get them", held_by_rule:"Held: the insurer gets 30 days first",
+  approved_grievance:"The family approved the letter", redirected_to_doctor:"A medical question: sent to the doctor", handed_to_person:"No intent fits: handed to the advisor",
+  case_closed:"Full amount received: claim closed", summarised_audit:"Summarised the audit"};
+
+function conversation(c){
+  const v = (c.voice||[])[0];
+  let h = `<div class="chat">`;
+  h += `<div class="event"><span>${esc(c.family.contact)} sent 2 bill photos, the discharge summary and the settlement letter</span></div>`;
+  if (v) h += bubbleIn(v.file, v.transcript, "Amounts heard: " + (v.amounts||[]).map(x=>inr(x.value)).join(", "));
+  (c.messages||[]).forEach((m,i)=> h += bubbleOut(m, `${c.id}-m${i}`));
+  (c.thread||[]).forEach((t,i)=>{
+    h += bubbleIn(t.file, t.transcript);
+    h += `<div class="event"><span>${esc(ACT[t.action]||t.action)}</span></div>`;
+    h += bubbleOut(t.reply, `${c.id}-t${i}`);
+  });
+  return h + `</div>`;
+}
+
+function letter(c){
+  if (!c.grievance) return `<div class="sheet letter"><p>No letter is needed. Every deduction follows the policy, so there is nothing to claim, and Haq has told the family so.</p></div>`;
+  const key = c.id + "-letter", st = store.get(key);
+  let html = "", tbl = [];
+  const flush = () => { if (!tbl.length) return; const rows = tbl.filter(r=>!/^\|[-| ]+\|$/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|").map(x=>x.trim()));
+      html += "<table><tr>"+rows[0].map((x,i)=>`<th class="${i?"n":""}">${esc(x)}</th>`).join("")+"</tr>"+rows.slice(1).map(r=>"<tr>"+r.map((x,i)=>`<td class="${i?"n":""}">${esc(x)}</td>`).join("")+"</tr>").join("")+"</table>"; tbl=[]; };
+  for (const l of c.grievance.split("\n")){
+    if (l.startsWith("|")) { tbl.push(l); continue; } flush();
+    if (!l.trim()) continue;
+    if (/^The policy wording states:/.test(l)) html += `<blockquote>${esc(l)}</blockquote>`;
+    else if (/^\(Draft prepared by Haq/.test(l)) html += `<p style="color:var(--faint);font-size:14px">${esc(l)}</p>`;
+    else if (/^(To|Subject):/.test(l)) html += `<p><b>${esc(l.split(":")[0])}:</b>${esc(l.slice(l.indexOf(":")+1))}</p>`;
+    else html += `<p>${esc(l)}</p>`;
+  }
+  flush();
+  return `<div class="sheet letter"><div class="stampmark ${st==="approved"?"on":""}" id="stamp" aria-hidden="true">Approved 7 Dec 2026</div>${html}</div>
+    <div class="acts" style="margin-top:14px"><button class="btn go" id="approve-letter">Approve letter</button><button class="btn" id="hold-letter">Hold</button>
+    <span class="state ${st==="approved"?"approved":st==="held"?"held":"pending"}" id="letter-state" role="status">${st==="approved"?"Approved to send to the insurer":st==="held"?"Held":"Waiting for your approval"}</span></div>`;
+}
+
+function evidence(c){
+  const docs = [["hospital_bill.jpg","Hospital bill, phone photo"],["pharmacy_bill.jpg","Pharmacy bill, phone photo"],["settlement_letter.png","Settlement letter, PDF"],["discharge_summary.png","Discharge summary, PDF"]];
   const over = (c.prices.lines||[]).filter(p=>p.status==="over");
-  const v1 = (c.voice||[])[0];
-  const thread = (c.thread||[]);
-  const calls = c.live_calls||[];
-  $("#view").innerHTML = `
-  <section class="card"><div class="head">
-    <div><div class="k">Case ${D.cases.indexOf(c)+1} · synthetic</div><h2 style="margin-bottom:4px">${esc(c.patient.name)}, ${c.patient.age} · ${esc(c.admission.diagnosis)}</h2>
-      <div class="soft">${esc(c.hospital)} · ${esc(c.insurer)} · ${c.admission.days} days from ${esc(c.admission.admitted)} · family contact: ${esc(c.family.contact)}</div>
-      <div class="muted" style="margin-top:6px">Tests: ${esc(c.tests)}</div></div>
-    <div style="text-align:right"><div class="k">Recoverable from the insurer</div><div class="big">₹${inr(a.recoverable_from_insurer)}</div>
-      <div class="muted" style="margin-top:6px">hand-worked answer ₹${inr(c.expected.recoverable)} · ${a.recoverable_from_insurer===c.expected.recoverable?'<span style="color:var(--ok)">✓ exact</span>':'<span style="color:var(--bad)">differs</span>'}</div></div></div>
-    <div class="kv">
-      <div><b>₹${inr(a.billed)}</b><span>billed</span></div>
-      <div><b>₹${inr(a.insurer_admitted)}</b><span>insurer admitted</span></div>
-      <div><b>₹${inr(a.copay.insurer_deducted)}</b><span>co-pay ${a.copay.policy_pct}% · ${a.copay.ok?"checked ✓":"mismatch"}</span></div>
-      <div><b>₹${inr(a.insurer_paid)}</b><span>paid to family</span></div>
-      <div><b>₹${inr(a.policy_payable)}</b><span>payable under the policy</span></div>
-      <div><b>₹${inr(a.short_paid_before_copay)}</b><span>short-paid (before co-pay)</span></div>
-      <div><b>₹${inr(c.policy.room_limit_per_day)}/day</b><span>room limit read from wording</span></div>
-      <div><b>${esc((c.policy.proportionate_excluded||[]).join(", "))}</b><span>exempt from proportionate cut</span></div>
-    </div></section>
-
-  <section class="card"><div class="k">What came in</div><h2>Documents${v1?" and voice note":""}</h2>
-    <div class="docs">${docs.map(([f,t])=>`<button class="doc" data-img="assets/${c.id}/${f}"><img src="assets/${c.id}/${f}" alt="${t}" loading="lazy"><span>${t}</span></button>`).join("")}</div>
-    ${v1?`<div style="margin-top:16px"><audio controls preload="none" src="assets/voice/${esc(v1.file)}"></audio>
-      <div class="hi" style="font-size:17px">${esc(v1.transcript)}</div>
-      <div class="checks">${(v1.amounts||[]).map(x=>`<span class="chip blue"><span class="hi">${esc(x.text)}</span> → ₹${inr(x.value)}</span>`).join("")}
-      <span class="chip ${v1.matches_documents.billed_total?"":"bad"}">bill total ${v1.matches_documents.billed_total?"matches":"differs"}</span>
-      <span class="chip ${v1.matches_documents.paid_total?"":"bad"}">insurer amount ${v1.matches_documents.paid_total?"matches":"differs"}</span></div>
-      <div class="muted" style="font-size:13px;margin-top:6px">Transcribed by openai/whisper-large-v3-turbo on SIE; Hindi number words parsed in Python.</div></div>`:""}
-  </section>
-
-  <section class="card"><div class="k">Audit · plain Python (haq/rules.py)</div><h2>Every deduction, line by line <span class="muted" style="font:400 14px Inter">· click a line for the reason and clause</span></h2>
-    <table><tr><th>Line</th><th class="n">Billed</th><th class="n">Insurer</th><th class="n">Policy says</th><th>Verdict</th></tr>${rows}</table>
-    ${(a.questions||[]).map(q=>`<div class="q"><b>Question before anything is claimed:</b> ${esc(q)}</div>`).join("")}
-    ${over.length?`<details style="margin-top:16px"><summary>Medicines above the NPPA ceiling price: about ₹${inr(c.prices.possible_overcharge_by_hospital)} (a question for the hospital, not the insurer)</summary>
-      <table style="margin-top:8px"><tr><th>Item</th><th class="n">Qty</th><th class="n">Billed rate</th><th class="n">Ceiling</th><th>NPPA entry</th></tr>
-      ${over.map(p=>`<tr><td>${esc(p.description)}</td><td class="n">${p.qty}</td><td class="n">₹${p.billed_rate}</td><td class="n">₹${p.ceiling_per_unit}</td><td class="muted">${esc(p.nppa_entry)}</td></tr>`).join("")}</table></details>`:""}
-  </section>
-
-  <section class="card"><div class="k">Waiting for approval</div><h2>Message to the family</h2>
-    ${(c.messages||[]).map((m,i)=>msgCard(m,`${c.id}-msg${i}`)).join("")}
-    ${c.grievance?`<h3 style="margin-top:18px">Grievance letter to the insurer</h3><pre class="letter">${esc(c.grievance)}</pre>
-      <div class="row">${statusChip(c.id+"-griev","pending_approval")}<button class="b ap" data-set="${c.id}-griev" data-v="approved">Approve letter</button><button class="b hd" data-set="${c.id}-griev" data-v="held">Hold</button></div>`:`<p class="soft">No grievance letter: there is nothing to claim.</p>`}
-  </section>
-
-  ${thread.length?`<section class="card"><div class="k">The conversation continues</div><h2>The conversation after the audit, and what Haq did with each message</h2>
-    ${thread.map((t,i)=>`<div class="turn"><div class="purpose">${esc(t.purpose)}</div>
-      ${/\.mp3$/.test(t.file)?`<audio controls preload="none" src="assets/voice/${esc(t.file)}"></audio>`:'<div class="chip blue" style="display:inline-block;margin:6px 0">WhatsApp text</div>'}
-      <div class="hi" style="font-size:16.5px">${esc(t.transcript)}</div>
-      <div class="checks"><span class="chip blue">intent: ${esc(t.intent)} (${t.intent_score})</span><span class="chip sun">action: ${esc(t.action)}</span>
-      ${t.facts&&Object.keys(t.facts).length?`<span class="chip blue mono">${esc(JSON.stringify(t.facts))}</span>`:""}</div>
-      <div style="margin-top:10px">${msgCard(t.reply,`${c.id}-t${i}`)}</div></div>`).join("")}
-  </section>`:""}
-
-  ${calls.length?`<section class="card"><div class="k">Live run, cache off</div><h2>Every SIE call for this case</h2>
-    <table><tr><th>Operation</th><th>Model</th><th class="n">Seconds</th><th class="n">Credits</th></tr>
-    ${calls.map(x=>`<tr><td class="mono">${esc(x.op)}</td><td class="mono">${esc(x.model)}</td><td class="n">${x.seconds.toFixed(1)}${x.seconds>60?' <span class="muted">(cold start)</span>':""}</td><td class="n">${inr(x.credits)}</td></tr>`).join("")}
-    <tr><td colspan="2"><b>${calls.length} calls</b></td><td class="n"><b>${calls.reduce((s,x)=>s+x.seconds,0).toFixed(0)} s</b></td><td class="n"><b>${inr(calls.reduce((s,x)=>s+(x.credits||0),0))}</b></td></tr></table></section>`:""}
-  `;
-  bind();
-  window.scrollTo({top:0,behavior:"instant"});
+  const route = c.ocr_route || {}, calls = c.live_calls || [];
+  return `<div class="docs">${docs.map(([f,t])=>`<button class="doc" data-img="assets/${c.id}/${f}"><img src="assets/${c.id}/${f}" alt="${t}" loading="lazy"><span>${t}</span></button>`).join("")}</div>
+  <h3>How the photos were read</h3>
+  <table class="plain"><tr><th>Photo</th><th>Read by</th><th class="n">Rows add up to</th><th class="n">Checked against</th><th>Result</th></tr>
+  ${Object.entries(route).map(([k,v])=>`<tr><td>${k.includes("hospital")?"Hospital bill":"Pharmacy bill"}</td><td>${esc(v.first)}${v.fallback?`, then ${esc(v.fallback)}`:""}</td><td class="n">${inr(v.rows_sum)}</td><td class="n">${v.total!=null?inr(v.total)+", the bill’s total":v.checked_against_bill_line?inr(v.checked_against_bill_line)+", the hospital bill’s pharmacy line":"total not legible"}</td><td>${v.ok?"✓ Adds up":"✗ Does not add up"}</td></tr>`).join("")}</table>
+  <h3>Policy read from the wording</h3>
+  <table class="plain"><tr><td>Policy wording</td><td>${esc(c.policy.uin)}</td></tr><tr><td>Room limit for this sum insured</td><td>${inr(c.policy.room_limit_per_day)} a day</td></tr>
+  <tr><td>Not cut by the room-rent rule</td><td>${esc((c.policy.proportionate_excluded||[]).join(", "))}</td></tr><tr><td>Co-payment</td><td>${c.policy.copay_pct}% of every claim</td></tr>
+  <tr><td>Quoted clauses found word for word</td><td>${c.policy.quotes_verified_in_wording?"Yes":"No"}</td></tr></table>
+  ${over.length?`<h3>Medicines above the government ceiling price</h3><p style="color:var(--graphite);font-size:15px;margin:0 0 8px">About ${inr(c.prices.possible_overcharge_by_hospital)} in total. This is a question for the hospital, not the insurer, so it is not in the letter.</p>
+  <table class="plain"><tr><th>Medicine</th><th class="n">Qty</th><th class="n">Billed</th><th class="n">Ceiling</th></tr>${over.map(p=>`<tr><td>${esc(p.description)}</td><td class="n">${p.qty}</td><td class="n">₹${p.billed_rate}</td><td class="n">₹${p.ceiling_per_unit}</td></tr>`).join("")}</table>`:""}
+  ${calls.length?`<h3>Every model call in a live run, cache off</h3><table class="plain"><tr><th>Step</th><th>Model on SIE</th><th class="n">Seconds</th><th class="n">Credits</th></tr>
+  ${calls.map(x=>`<tr><td>${esc(x.op)}</td><td>${esc(x.model)}</td><td class="n">${x.seconds.toFixed(1)}${x.seconds>60?" (cold start)":""}</td><td class="n">${x.credits??0}</td></tr>`).join("")}
+  <tr><td colspan="2"><b>${calls.length} calls</b></td><td class="n"><b>${calls.reduce((s,x)=>s+x.seconds,0).toFixed(0)} s</b></td><td class="n"><b>${calls.reduce((s,x)=>s+(x.credits||0),0).toLocaleString("en-IN")}</b></td></tr></table>`:""}`;
 }
 
-function bind(){
-  document.querySelectorAll("tr.line").forEach(r=>r.onclick=()=>{const d=$("#d-"+r.dataset.l);d.hidden=!d.hidden});
-  document.querySelectorAll("[data-en]").forEach(b=>b.onclick=()=>{const m=document.getElementById(b.dataset.en);m.classList.toggle("showen");b.textContent=m.classList.contains("showen")?"Hide English":"Show English"});
-  document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{store.set(b.dataset.set,b.dataset.v);const ch=document.querySelector(`[data-st="${b.dataset.set}"]`);ch.textContent=b.dataset.v;ch.className="chip "+(b.dataset.v==="approved"?"":"bad")});
-  document.querySelectorAll(".doc").forEach(b=>b.onclick=()=>{$("#lbimg").src=b.dataset.img;$("#lb").style.display="flex"});
+function timeline(c){
+  const g = c.grievance_status || {}, ld = new Date(c.letter_date), sent = g.sent_to_insurer ? new Date(g.sent_to_insurer) : null;
+  if (!c.audit.recoverable_from_insurer && !(c.audit.questions||[]).length)
+    return `<ol class="tl"><li class="done"><b>${fmt(ld)}: the insurer’s settlement letter</b><span>Every deduction follows the policy. Nothing to claim; the family was told.</span></li></ol>`;
+  const elig = sent ? new Date(sent.getTime()+30*864e5) : null, lim = new Date(ld.getTime()+365*864e5);
+  const items = [[ld,"The insurer’s settlement letter",`Paid ${inr(c.audit.insurer_paid)} of a ${inr(c.audit.billed)} bill.`,"done"],
+    [sent,"Letter to the insurer’s grievance officer", sent?"Sent. The insurer has 30 days to reply.":"Not sent yet. It goes once you approve it.", sent?"done":"now"],
+    [TODAY,"Today", sent?`${days(sent,TODAY)} days since the letter went.`:"", sent?"now":""],
+    [elig,"The Insurance Ombudsman can be asked", "If the insurer does not reply or pay. Filing is free, and an award binds the insurer, up to ₹50 lakh.", ""],
+    [lim,"Last day to go to the Ombudsman", "One year from the insurer’s reply.", ""]];
+  return `<ol class="tl">${items.filter(i=>i[0] || i[1].startsWith("Letter")).map(([d,t,s,k])=>`<li class="${k}"><b>${d?fmt(d)+": ":""}${t}</b><span>${s}</span></li>`).join("")}</ol>`;
 }
-$("#lb").onclick=()=>{$("#lb").style.display="none"};
+
+function rail(c){
+  const a = c.audit, s = status(c), wrong = a.lines.filter(l=>l.verdict==="wrong");
+  return `<aside class="rail" aria-label="Summary">
+    <div class="recover"><div class="label">Owed to the family</div>
+      <div class="amount ${a.recoverable_from_insurer?"":"zero"}">${inr(a.recoverable_from_insurer)}</div>
+      <div class="check">${a.recoverable_from_insurer===c.expected.recoverable?"✓ Matches the hand-worked answer":"Differs from the hand-worked answer"}</div>
+      ${wrong.length?`<dl>${wrong.map(l=>`<dt>${esc(label(l.description))}</dt><dd>${inr(l.at_stake)}</dd>`).join("")}
+        <dt>Less the ${a.copay.policy_pct}% co-payment</dt><dd>− ${bare(a.short_paid_before_copay - a.recoverable_from_insurer)}</dd></dl>`:""}
+      <div class="next">${s.f==="approval"?`<button class="btn primary" data-tab="letter">Review the letter</button>`:s.f==="waiting"?`<button class="btn" data-tab="timeline">See the deadlines</button>`:`<button class="btn" data-tab="conversation">See the message to the family</button>`}</div></div>
+    <h4>Checked before anything goes out</h4>
+    <ul><li>Every rupee worked out in code from the policy wording</li><li>Clauses quoted word for word</li><li>Hindi replies keep every number</li><li>Meaning checked by translating back</li><li>A safety model reads every message</li><li>You approve each message and letter</li></ul>
+    <h4>Hospital stay</h4><ul style="list-style:none;padding:0"><li>${esc(c.hospital)}</li><li>${esc(c.admission.procedure)}</li><li>${fmt(new Date(c.admission.admitted))} to ${fmt(new Date(c.admission.discharged))}</li></ul>
+  </aside>`;
+}
+
+function desk(id){
+  const c = D.cases.find(x=>x.id===id) || D.cases[0];
+  const nMsg = (c.messages||[]).length + (c.thread||[]).length*2 + (c.voice||[]).length;
+  const cl = c.claim || {};
+  const panes = {markup, conversation, letter, timeline, evidence};
+  $("#app").innerHTML = `<div class="desk">${inbox(c.id)}
+  <main class="work" id="main">
+    <div class="head"><div><h1>${esc(first(c))}’s claim for ${esc(c.patient.name)}</h1>
+      <div class="who2">${esc(c.admission.diagnosis)}, ${c.admission.days} days in hospital</div></div>
+      <span class="status s-${status(c).k}" style="font-size:14px">${status(c).t}</span></div>
+    <dl class="facts"><dt>Insurer</dt><dd>${esc(c.insurer.replace(" (fictional)",""))}</dd><dt>Policy</dt><dd>${esc(cl.policy_no||"")}</dd>
+      <dt>Claim</dt><dd>${esc(cl.claim_no||"")}</dd><dt>Family writes in</dt><dd>${c.family.language==="hi"?"Hindi":"English"}</dd></dl>
+    <div class="tabs" role="tablist">${[["markup","Settlement, checked"],["conversation",`Conversation<span class="count">${nMsg}</span>`],["letter","Letter to the insurer"],["timeline","Deadlines"],["evidence","Evidence"]].map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${t}</button>`).join("")}</div>
+    <div id="pane" role="tabpanel">${panes[tab](c)}</div>
+  </main>${rail(c)}</div>`;
+  bind(c);
+}
+
+function bind(c){
+  $$("[data-f]").forEach(b=>b.onclick=()=>{filter=b.dataset.f; desk(c.id)});
+  $$(".claim").forEach(b=>b.onclick=()=>{tab="markup"; location.hash=b.dataset.c});
+  $$("[data-tab]").forEach(b=>b.onclick=()=>{tab=b.dataset.tab; desk(c.id)});
+  $$("tr.row").forEach(r=>{const t=()=>{const w=$("#w-"+r.dataset.l);w.hidden=!w.hidden;r.setAttribute("aria-expanded",String(!w.hidden))};r.onclick=t;r.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t()}}});
+  $$("[data-set]").forEach(b=>b.onclick=()=>{store.set(b.dataset.set,b.dataset.v);const s=document.querySelector(`[data-st="${b.dataset.set}"]`);s.textContent=b.dataset.v==="approved"?"Approved to send":"Held";s.className="state "+b.dataset.v});
+  $$(".doc").forEach(b=>b.onclick=()=>{$("#lbimg").src=b.dataset.img;$("#lbimg").alt=b.textContent;$("#lb").style.display="flex"});
+  const ap=$("#approve-letter"), hd=$("#hold-letter");
+  if(ap) ap.onclick=()=>{store.set(c.id+"-letter","approved");const s=$("#stamp");s.classList.remove("on");void s.offsetWidth;s.classList.add("on");$("#letter-state").textContent="Approved to send to the insurer";$("#letter-state").className="state approved"};
+  if(hd) hd.onclick=()=>{store.set(c.id+"-letter","held");$("#stamp").classList.remove("on");$("#letter-state").textContent="Held";$("#letter-state").className="state held"};
+}
 
 function md(src){
-  const lines = src.split("\n"); let out = [], i = 0;
+  const L = src.split("\n"); let o = [], i = 0;
   const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>/^https?:/.test(u)?`<a href="${u}">${t}</a>`:t);
-  while(i<lines.length){
-    const l = lines[i];
-    if(/^\|/.test(l)){const rows=[];while(i<lines.length&&/^\|/.test(lines[i])){rows.push(lines[i]);i++}
-      const cells=r=>r.replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
-      out.push("<table><tr>"+cells(rows[0]).map(c=>`<th>${inl(c)}</th>`).join("")+"</tr>"+rows.slice(2).map(r=>"<tr>"+cells(r).map(c=>`<td>${inl(c)}</td>`).join("")+"</tr>").join("")+"</table>");continue}
-    if(/^# /.test(l)) out.push(`<h1>${inl(l.slice(2))}</h1>`);
-    else if(/^## /.test(l)) out.push(`<h2>${inl(l.slice(3))}</h2>`);
-    else if(/^\d+\. |^- /.test(l)) out.push(`<p>• ${inl(l.replace(/^\d+\. |^- /,""))}</p>`);
-    else if(l.trim()) out.push(`<p>${inl(l)}</p>`);
-    i++;
-  }
-  return out.join("");
+  while(i<L.length){const l=L[i];
+    if(/^\|/.test(l)){const rows=[];while(i<L.length&&/^\|/.test(L[i])){rows.push(L[i]);i++}const cells=r=>r.replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+      o.push("<table><tr>"+cells(rows[0]).map(c=>`<th>${inl(c)}</th>`).join("")+"</tr>"+rows.slice(2).map(r=>"<tr>"+cells(r).map(c=>`<td>${inl(c)}</td>`).join("")+"</tr>").join("")+"</table>");continue}
+    if(/^# /.test(l))o.push(`<h1>${inl(l.slice(2))}</h1>`);else if(/^## /.test(l))o.push(`<h2>${inl(l.slice(3))}</h2>`);
+    else if(/^(\d+\.|-) /.test(l))o.push(`<p>• ${inl(l.replace(/^(\d+\.|-) /,""))}</p>`);else if(l.trim())o.push(`<p>${inl(l)}</p>`);i++}
+  return o.join("");
 }
-const E = D.evals||{};
-$("#proof").innerHTML = `<section class="card"><div class="k">Proof</div><h2>Measured results, copied from the repo</h2>
-  ${Object.entries(E).map(([k,v])=>`<details style="margin:12px 0"><summary>${esc(k)}</summary><div class="md">${md(v)}</div></details>`).join("")}</section>`;
+function proof(){
+  const E = D.evals || {};
+  const order = [["eval/cases/RESULTS.md","The same claims, done three ways"],["eval/reading/RESULTS.md","Reading the documents"],["eval/matching/RESULTS.md","Bill lines to the IRDAI non-payable list"],
+    ["eval/bakeoff/RESULTS.md","Which model for each step"],["eval/redteam/RESULTS.md","Red-team of outgoing messages"],["eval/ombudsman/RESULTS.md","118 real Insurance Ombudsman awards"]];
+  $("#app").innerHTML = `<div class="proof"><h1>How we know it works</h1>
+    <p class="lede">Every figure on this page is measured and copied from the results files in the repository. Where something did not work, the page says so.</p>
+    <div class="headline"><div><b>5 of 5</b><span>claims exact to the rupee</span></div><div><b>201 of 201</b><span>document fields read correctly</span></div>
+      <div><b>6 of 6</b><span>harmful drafts held before sending</span></div><div><b>25 credits</b><span>to read a bill photo, a fifth of the first choice</span></div></div>
+    <div class="md"><video controls preload="none" poster="video/poster.jpg" style="width:100%;border-radius:4px" src="video/haq_demo.mp4"></video><p>The demo video, 4 minutes 49 seconds. The narration and the family’s voice notes are synthetic voices.</p></div>
+    ${order.filter(([k])=>E[k]).map(([k,n],i)=>`<details class="md" ${i<2?"open":""}><summary>${n}</summary>${md(E[k]).replace(/^<h1>.*?<\/h1>/,"")}</details>`).join("")}</div>`;
+}
 
-window.onhashchange=()=>render(location.hash.slice(1));
-render(location.hash.slice(1)||D.cases[0].id);
+function route(){
+  const h = location.hash.slice(1), isProof = h === "proof";
+  $("#nav-proof").setAttribute("aria-current", isProof ? "page" : "false");
+  $("#nav-desk").setAttribute("aria-current", isProof ? "false" : "page");
+  if (isProof) proof(); else desk(h || D.cases[0].id);
+  window.scrollTo(0,0);
+}
+$("#lb").onclick=()=>{$("#lb").style.display="none"};
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").style.display="none"});
+const setLang = en => {document.body.classList.toggle("show-en",en);$("#l-en").setAttribute("aria-pressed",String(en));$("#l-hi").setAttribute("aria-pressed",String(!en))};
+$("#l-en").onclick=()=>setLang(true); $("#l-hi").onclick=()=>setLang(false);
+window.onhashchange = route; route();
 </script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Reading accuracy, field by field
 
-From run `20261207-125657`. Bill and pharmacy photos read by `lightonai/LightOnOCR-3-4B`, settlement letters by `docling`, then parsed in Python.
+From run `20261207-134541`. Bill and pharmacy photos read by `lightonai/LightOnOCR-3-4B`, settlement letters by `docling`, then parsed in Python.
 
 **201/201 fields read correctly.**
 

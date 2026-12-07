@@ -3,7 +3,7 @@
  "today": "2026-12-07",
  "claim": {
   "policy_no": "AS/2026/220931",
-  "claim_no": "CLM/26/HL/774120",
+  "claim_no": "CLM/26/HL/790214",
   "insured": "Venkatesh Iyer",
   "letter_date": "06/11/2026",
   "insurer": "Narmada General Insurance Co. Ltd. (fictional)",
@@ -367,7 +367,7 @@
    "hold_reasons": []
   }
  ],
- "grievance_draft": "To: The Grievance Redressal Officer, Narmada General Insurance Co. Ltd. (fictional)\nSubject: Short settlement of claim CLM/26/HL/774120, policy AS/2026/220931: request to pay Rs 9,183\n\nInsured / patient: Venkatesh Iyer · Hospitalisation: 28/10/2026 to 01/11/2026 · Your settlement letter dated 06/11/2026\nPolicy wording: GODHLIP24179V022324\n\nDear Sir/Madam,\n\nMy claim was settled for Rs 73,467 against a bill of Rs 88,600. My room was charged within the policy limit of Rs 5,000 per day that applies to my sum insured of Rs 5,00,000. No proportionate deduction can therefore apply, but the following heads were reduced:\n\n| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Room rent - Twin sharing (4 days @ 4,500) | 18,000 | 16,000 | 18,000 | 2,000 |\n| Surgeon, anaesthetist and consultant fees | 30,000 | 26,667 | 30,000 | 3,333 |\n| Operation theatre charges | 15,000 | 13,333 | 15,000 | 1,667 |\n| Laboratory and radiology | 9,000 | 8,000 | 9,000 | 1,000 |\n| Pharmacy (see itemised pharmacy bill) | 11,000 | 9,778 | 11,000 | 1,222 |\n| Medical consumables | 4,000 | 3,556 | 4,000 | 444 |\n\nThe policy wording states: \"Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day\"\n\nThe short payment is Rs 9,666; after the 5% co-payment under the policy, the balance due is Rs 9,183.\n\nI request payment of the balance of Rs 9,183 within the time allowed for grievances.\n\nYours faithfully,\n[Policyholder name and signature]\n\n(Draft prepared by Haq. Not sent until the policyholder approves it.)",
+ "grievance_draft": "To: The Grievance Redressal Officer, Narmada General Insurance Co. Ltd. (fictional)\nSubject: Short settlement of claim CLM/26/HL/790214, policy AS/2026/220931: request to pay Rs 9,183\n\nInsured / patient: Venkatesh Iyer · Hospitalisation: 28/10/2026 to 01/11/2026 · Your settlement letter dated 06/11/2026\nPolicy wording: GODHLIP24179V022324\n\nDear Sir/Madam,\n\nMy claim was settled for Rs 73,467 against a bill of Rs 88,600. My room was charged within the policy limit of Rs 5,000 per day that applies to my sum insured of Rs 5,00,000. No proportionate deduction can therefore apply, but the following heads were reduced:\n\n| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Room rent - Twin sharing (4 days @ 4,500) | 18,000 | 16,000 | 18,000 | 2,000 |\n| Surgeon, anaesthetist and consultant fees | 30,000 | 26,667 | 30,000 | 3,333 |\n| Operation theatre charges | 15,000 | 13,333 | 15,000 | 1,667 |\n| Laboratory and radiology | 9,000 | 8,000 | 9,000 | 1,000 |\n| Pharmacy (see itemised pharmacy bill) | 11,000 | 9,778 | 11,000 | 1,222 |\n| Medical consumables | 4,000 | 3,556 | 4,000 | 444 |\n\nThe policy wording states: \"Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day\"\n\nThe short payment is Rs 9,666; after the 5% co-payment under the policy, the balance due is Rs 9,183.\n\nI request payment of the balance of Rs 9,183 within the time allowed for grievances.\n\nYours faithfully,\n[Policyholder name and signature]\n\n(Draft prepared by Haq. Not sent until the policyholder approves it.)",
  "approval": {
   "status": "waiting_for_family",
   "items": [
@@ -378,22 +378,22 @@
  },
  "sie": {
   "total_calls": 113,
-  "cached_calls": 113,
+  "cached_calls": 109,
   "credits_if_uncached": 4209.0,
-  "total_credits": 0,
+  "total_credits": 130.0,
   "by_model": {
    "docling": {
     "calls": 4,
-    "cached": 4,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "cached": 2,
+    "credits": 80.0,
+    "seconds": 2.3,
     "failed": 0
    },
    "zai-org/GLM-OCR": {
     "calls": 4,
-    "cached": 4,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "cached": 2,
+    "credits": 50.0,
+    "seconds": 2.08,
     "failed": 0
    },
    "openai/whisper-large-v3-turbo": {
@@ -433,5 +433,5 @@
    }
   }
  },
- "seconds": 0.1
+ "seconds": 4.6
 }

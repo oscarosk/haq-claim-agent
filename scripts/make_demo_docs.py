@@ -61,8 +61,8 @@ def bill_html(c: dict) -> str:
     total = sum(b["amount"] for b in c["bill"])
     a = c["admission"]
     return f"""<html><head><style>{CSS}</style></head><body>
-<div class="hdr"><h1>{c['hospital']['name']}</h1><div class="small">Final In-Patient Bill · GSTIN 27XXXXX0000X1Z5 · Bill No IPB/26/88213</div></div>
-<table class="kv"><tr><td>Patient</td><td>{c['patient']['name']} ({c['patient']['age']}/{c['patient']['sex']})</td><td>IP No</td><td>IP-26-55190</td></tr>
+<div class="hdr"><h1>{c['hospital']['name']}</h1><div class="small">Final In-Patient Bill · GSTIN 27XXXXX0000X1Z5 · Bill No {c.get('bill_no','IPB/26/88213')}</div></div>
+<table class="kv"><tr><td>Patient</td><td>{c['patient']['name']} ({c['patient']['age']}/{c['patient']['sex']})</td><td>IP No</td><td>{c.get('ip_no','IP-26-55190')}</td></tr>
 <tr><td>Admitted</td><td>{d(a['admitted'])}</td><td>Discharged</td><td>{d(a['discharged'])}</td></tr>
 <tr><td>Room</td><td>{c['hospital'].get('room_label','Single AC (Rs 6,000/day)')}</td><td>Payer</td><td>{c['insurer']['name']} (Reimbursement)</td></tr></table>
 <h2>Bill summary</h2><table><tr><th>#</th><th>Particulars</th><th class="n">Amount (Rs)</th></tr>{rows}
@@ -76,7 +76,7 @@ def pharmacy_html(c: dict) -> str:
         for p in c["pharmacy_items"])
     total = sum(p["amount"] for p in c["pharmacy_items"])
     return f"""<html><head><style>{CSS}</style></head><body>
-<div class="hdr"><h1>{c['hospital']['name']} · In-house Pharmacy</h1><div class="small">Itemised pharmacy bill · IP-26-55190 · {c['patient']['name']}</div></div>
+<div class="hdr"><h1>{c['hospital']['name']} · In-house Pharmacy</h1><div class="small">Itemised pharmacy bill · {c.get('ip_no','IP-26-55190')} · {c['patient']['name']}</div></div>
 <table><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr>{rows}
 <tr class="total"><td>Total</td><td></td><td></td><td class="n">{inr(total)}</td></tr></table>{FOOT}</body></html>"""
 
@@ -113,7 +113,7 @@ def settlement_html(c: dict) -> str:
                f"<b>Net amount payable: Rs {inr(net)}</b>.</p>") if pct else ""
     return f"""<html><head><style>{CSS}</style></head><body>
 <div class="hdr"><h1>{c['insurer']['name']}</h1><div class="small">Health Claims Department · Claim settlement letter</div></div>
-<p>Date: {d(s['letter_date'])}</p><p>To: {c['patient']['name']}<br/>Policy No: {c['policy']['policy_no']} ({c['policy']['product']}, Sum Insured Rs {inr(c['policy']['sum_insured'])})<br/>Claim No: CLM/26/HL/774120</p>
+<p>Date: {d(s['letter_date'])}</p><p>To: {c['patient']['name']}<br/>Policy No: {c['policy']['policy_no']} ({c['policy']['product']}, Sum Insured Rs {inr(c['policy']['sum_insured'])})<br/>Claim No: {c.get('claim_no','CLM/26/HL/774120')}</p>
 <p>Dear Sir/Madam, your reimbursement claim for hospitalisation at {c['hospital']['name']} from {d(c['admission']['admitted'])} to {d(c['admission']['discharged'])} has been settled as below.</p>
 <table><tr><th>Head</th><th class="n">Claimed</th><th class="n">Deducted</th><th class="n">Approved</th></tr>{''.join(rows)}
 <tr class="total"><td>Total</td><td class="n">{inr(total_b)}</td><td class="n">{inr(total_b - total_p)}</td><td class="n">{inr(total_p)}</td></tr></table>

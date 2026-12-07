@@ -52,7 +52,8 @@ def main() -> None:
             "expected": case["expected"], "audit": res["audit"], "classification": res["classification"],
             "prices": res["medicine_prices"], "voice": res["voice"], "messages": res["messages"],
             "grievance": res["grievance_draft"], "thread": thread, "live_calls": calls,
-            "sie": res["sie"],
+            "sie": res["sie"], "claim": res.get("claim"), "ocr_route": res.get("ocr_route"),
+            "grievance_status": case.get("grievance"), "letter_date": case["insurer_settlement"]["letter_date"],
         })
     voice = ASSETS / "voice"
     voice.mkdir(exist_ok=True)

@@ -149,7 +149,10 @@ def main() -> None:
     update_c1()
     from haq.rules import BillLine, Head, Policy, audit_deductions
 
+    refs = {"c2_meena": ("CLM/26/HL/790214", "IP-26-61872", "IPB/26/90341"), "c3_suresh": ("CLM/26/HL/795530", "IP-26-63019", "IPB/26/91277"),
+            "c4_farida": ("CLM/26/HL/801146", "IP-26-64455", "IPB/26/92813"), "c5_rohan": ("CLM/26/HL/806902", "IP-26-65731", "IPB/26/93590")}
     for c in (c2, c3, c4, c5):
+        c["claim_no"], c["ip_no"], c["bill_no"] = refs[c["id"]]
         pharm = next(b["amount"] for b in c["bill"] if b["head"] == "pharmacy")
         assert sum(p["amount"] for p in c["pharmacy_items"]) == pharm, c["id"]
         bill = [BillLine(b["id"], b["description"], Head(b["head"]), b["amount"], days=b.get("days")) for b in c["bill"]]
