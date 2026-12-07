@@ -1,0 +1,1034 @@
+{
+ "source": "IRDAI Modification Guidelines on Standardization in Health Insurance, Ref IRDAI/HLT/REG/CIR/176/09/2019 dated 27 Sep 2019, Annexure I",
+ "url": "https://irdai.gov.in/documents/37343/365525/Modification+Guidelines+on+Standardization+in+Health+Insurance.pdf/c11bdea3-aef4-b638-6501-296ccc372ef2?version=1.1&t=1665917813498&download=true",
+ "counts": {
+  "I": 68,
+  "II": 37,
+  "III": 23,
+  "IV": 18
+ },
+ "items": [
+  {
+   "list": "I",
+   "number": 1,
+   "item": "BABY FOOD",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 2,
+   "item": "BABY UTILITIES CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 3,
+   "item": "BEAUTY SERVICES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 4,
+   "item": "BELTS/ BRACES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 5,
+   "item": "BUDS",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 6,
+   "item": "COLD PACK/HOT PACK",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 7,
+   "item": "CARRY BAGS",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 8,
+   "item": "EMAIL/ INTERNET CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 9,
+   "item": "FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 10,
+   "item": "LEGGINGS",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 11,
+   "item": "LAUNDRY CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 12,
+   "item": "MINERAL WATER",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 13,
+   "item": "SANITARY PAD",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 14,
+   "item": "TELEPHONE CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 15,
+   "item": "GUEST SERVICES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 16,
+   "item": "CREPE BANDAGE",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 17,
+   "item": "DIAPER OF ANY TYPE",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 18,
+   "item": "EYELET COLLAR",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 19,
+   "item": "SLINGS",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 20,
+   "item": "BLOOD GROUPING AND CROSS MATCHING OF DONORS SAMPLES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 21,
+   "item": "SERVICE CHARGES WHERE NURSING CHARGE ALSO CHARGED",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 22,
+   "item": "Television Charges",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 23,
+   "item": "SURCHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 24,
+   "item": "ATTENDANT CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 25,
+   "item": "EXTRA DIET OF PATIENT (OTHER THAN THAT WHICH FORMS PART OF BED CHARGE)",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 26,
+   "item": "BIRTH CERTIFICATE",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 27,
+   "item": "CERTIFICATE CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 28,
+   "item": "COURIER CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 29,
+   "item": "CONVEYANCE CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 30,
+   "item": "MEDICAL CERTIFICATE",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 31,
+   "item": "MEDICAL RECORDS",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 32,
+   "item": "PHOTOCOPIES CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 33,
+   "item": "MORTUARY CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 34,
+   "item": "WALKING AIDS CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 35,
+   "item": "OXYGEN CYLINDER (FOR USAGE OUTSIDE THE HOSPITAL)",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 36,
+   "item": "SPACER",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 37,
+   "item": "SPIROMETRE",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 38,
+   "item": "NEBULIZER KIT",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 39,
+   "item": "STEAM INHALER",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 40,
+   "item": "ARMSLING",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 41,
+   "item": "THERMOMETER",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 42,
+   "item": "CERVICAL COLLAR",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 43,
+   "item": "SPLINT",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 44,
+   "item": "DIABETIC FOOT WEAR",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 45,
+   "item": "KNEE BRACES (LONG/ SHORT/ HINGED)",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 46,
+   "item": "KNEE IMMOBILIZER/SHOULDER IMMOBILIZER",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 47,
+   "item": "LUMBO SACRAL BELT",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 48,
+   "item": "NIMBUS BED OR WATER OR AIR BED CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 49,
+   "item": "AMBULANCE COLLAR",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 50,
+   "item": "AMBULANCE EQUIPMENT",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 51,
+   "item": "ABDOMINAL BINDER",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 52,
+   "item": "PRIVATE NURSES CHARGES- SPECIAL NURSING CHARGES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 53,
+   "item": "SUGAR FREE Tablets",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 54,
+   "item": "CREAMS POWDERS LOTIONS (Toiletries are not payable, only prescribed medical pharmaceuticals payable)",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 55,
+   "item": "ECG ELECTRODES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 56,
+   "item": "GLOVES",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 57,
+   "item": "NEBULISATION KIT",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 58,
+   "item": "ANY KIT WITH NO DETAILS MENTIONED [DELIVERY KIT, ORTHOKIT, RECOVERY KIT, ETC]",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 59,
+   "item": "KIDNEY TRAY",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 60,
+   "item": "MASK",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 61,
+   "item": "OUNCE GLASS",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 62,
+   "item": "OXYGEN MASK",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 63,
+   "item": "PELVIC TRACTION BELT",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 64,
+   "item": "PAN CAN",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 65,
+   "item": "TROLLY COVER",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 66,
+   "item": "UROMETER, URINE JUG",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 67,
+   "item": "AMBULANCE",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "I",
+   "number": 68,
+   "item": "VASOFIX SAFETY",
+   "meaning": "Optional items",
+   "rule": "Not payable unless the policy offers optional cover for it"
+  },
+  {
+   "list": "II",
+   "number": 1,
+   "item": "BABY CHARGES (UNLESS SPECIFIED/INDICATED)",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 2,
+   "item": "HAND WASH",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 3,
+   "item": "SHOE COVER",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 4,
+   "item": "CAPS",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 5,
+   "item": "CRADLE CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 6,
+   "item": "COMB",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 7,
+   "item": "EAU-DE-COLOGNE/ ROOM FRESHNERS",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 8,
+   "item": "FOOT COVER",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 9,
+   "item": "GOWN",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 10,
+   "item": "SLIPPERS",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 11,
+   "item": "TISSUE PAPER",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 12,
+   "item": "TOOTH PASTE",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 13,
+   "item": "TOOTH BRUSH",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 14,
+   "item": "BED PAN",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 15,
+   "item": "FACE MASK",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 16,
+   "item": "FLEXI MASK",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 17,
+   "item": "HAND HOLDER",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 18,
+   "item": "SPUTUM CUP",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 19,
+   "item": "DISINFECTANT LOTIONS",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 20,
+   "item": "LUXURY TAX",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 21,
+   "item": "HVAC",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 22,
+   "item": "HOUSE KEEPING CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 23,
+   "item": "AIR CONDITIONER CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 24,
+   "item": "IM IV INJECTION CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 25,
+   "item": "CLEAN SHEET",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 26,
+   "item": "BLANKET/WARMER BLANKET",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 27,
+   "item": "ADMISSION KIT",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 28,
+   "item": "DIABETIC CHART CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 29,
+   "item": "DOCUMENTATION CHARGES / ADMINISTRATIVE EXPENSES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 30,
+   "item": "DISCHARGE PROCEDURE CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 31,
+   "item": "DAILY CHART CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 32,
+   "item": "ENTRANCE PASS / VISITORS PASS CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 33,
+   "item": "EXPENSES RELATED TO PRESCRIPTION ON DISCHARGE",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 34,
+   "item": "FILE OPENING CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 35,
+   "item": "INCIDENTAL EXPENSES/ MISC. CHARGES (NOT EXPLAINED)",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 36,
+   "item": "PATIENT IDENTIFICATION BAND / NAME TAG",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "II",
+   "number": 37,
+   "item": "PULSEOXYMETER CHARGES",
+   "meaning": "Subsumed into room charges",
+   "rule": "Not payable separately; part of the room charge"
+  },
+  {
+   "list": "III",
+   "number": 1,
+   "item": "HAIR REMOVAL CREAM",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 2,
+   "item": "DISPOSABLES RAZORS CHARGES (for site preparations)",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 3,
+   "item": "EYE PAD",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 4,
+   "item": "EYE SHEILD",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 5,
+   "item": "CAMERA COVER",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 6,
+   "item": "DVD, CD CHARGES",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 7,
+   "item": "GAUSE SOFT",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 8,
+   "item": "GAUZE",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 9,
+   "item": "WARD AND THEATRE BOOKING CHARGES",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 10,
+   "item": "ARTHROSCOPY AND ENDOSCOPY INSTRUMENTS",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 11,
+   "item": "MICROSCOPE COVER",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 12,
+   "item": "SURGICAL BLADES, HARMONICSCALPEL,SHAVER",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 13,
+   "item": "SURGICAL DRILL",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 14,
+   "item": "EYE KIT",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 15,
+   "item": "EYE DRAPE",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 16,
+   "item": "X-RAY FILM",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 17,
+   "item": "BOYLES APPARATUS CHARGES",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 18,
+   "item": "COTTON",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 19,
+   "item": "COTTON BANDAGE",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 20,
+   "item": "SURGICAL TAPE",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 21,
+   "item": "APRON",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 22,
+   "item": "TORNIQUET",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "III",
+   "number": 23,
+   "item": "ORTHOBUNDLE, GYNAEC BUNDLE",
+   "meaning": "Subsumed into procedure charges",
+   "rule": "Not payable separately; part of the procedure charge"
+  },
+  {
+   "list": "IV",
+   "number": 1,
+   "item": "ADMISSION/REGISTRATION CHARGES",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 2,
+   "item": "HOSPITALISATION FOR EVALUATION/ DIAGNOSTIC PURPOSE",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 3,
+   "item": "URINE CONTAINER",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 4,
+   "item": "BLOOD RESERVATION CHARGES AND ANTE NATAL BOOKING CHARGES",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 5,
+   "item": "BIPAP MACHINE",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 6,
+   "item": "CPAP/ CAPO EQUIPMENTS",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 7,
+   "item": "INFUSION PUMP- COST",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 8,
+   "item": "HYDROGEN PEROXIDE\\SPIRIT\\ DISINFECTANTS ETC",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 9,
+   "item": "NUTRITION PLANNING CHARGES - DIETICIAN CHARGES- DIET CHARGES-",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 10,
+   "item": "HIV KIT",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 11,
+   "item": "ANTISEPTIC MOUTHWASH",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 12,
+   "item": "LOZENGES",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 13,
+   "item": "MOUTH PAINT",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 14,
+   "item": "VACCINATION CHARGES",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 15,
+   "item": "ALCOHOL SWABES",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 16,
+   "item": "SCRUB SOLUTION/STERILLIUM",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 17,
+   "item": "Glucometer & Strips",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  },
+  {
+   "list": "IV",
+   "number": 18,
+   "item": "URINE BAG",
+   "meaning": "Subsumed into costs of treatment",
+   "rule": "Not payable separately; part of the cost of treatment"
+  }
+ ]
+}
