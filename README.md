@@ -48,6 +48,8 @@ Short-paid ₹12,100; after the policy's 5% co-payment, **₹11,495 recoverable*
 
 The grievance letter cites two real Ombudsman awards where the insurer was directed to pay in a proportionate-deduction dispute (Complaint No. BNG-G-051-1617-0796 and AHD-G-049-1617-1080), quoting their outcomes word for word.
 
+Every run is sealed: `seal.json` holds the SHA-256 of each document the family gave and each file Haq wrote, signed with Ed25519. If anyone changes a rupee in the letter or swaps a bill photo, `python -m haq.seal verify runs/<run>/c1_kavita data/cases/c1_kavita/inputs` says so. The public key is in [`docs/haq_seal_public_key.txt`](docs/haq_seal_public_key.txt).
+
 The reply goes out in Hindi only after three checks: every number must survive translation, a back-translation must match the English (bge-m3 similarity ≥ 0.80), and the guard model must mark it Safe.
 
 ## Why this matters

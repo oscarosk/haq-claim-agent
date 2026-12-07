@@ -1,5 +1,6 @@
 {
  "case": "c2_meena",
+ "inputs_dir": "/home/claude/haq-claim-agent/data/cases/c2_meena/inputs",
  "today": "2026-12-07",
  "claim": {
   "policy_no": "AS/2026/220931",

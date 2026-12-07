@@ -328,6 +328,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     wrong = [l for l in audit.lines if l.verdict == Verdict.WRONG]
     result = {
         "case": case_dir.name,
+        "inputs_dir": str(inputs),
         "today": today.isoformat(),
         "claim": claim,
         "ocr_route": ocr_route,
@@ -530,4 +531,7 @@ def save(result: dict, out_root: Path | None = None) -> Path:
         (d / "grievance_draft.md").write_text(result["grievance_draft"])
     if result.get("ombudsman_draft"):
         (d / "ombudsman_draft.md").write_text(result["ombudsman_draft"])
+    from haq import seal
+    src = Path(result.get("inputs_dir") or "")
+    seal.seal(d, list(src.iterdir()) if src.is_dir() else [])
     return d

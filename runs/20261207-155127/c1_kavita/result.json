@@ -1,5 +1,6 @@
 {
  "case": "c1_kavita",
+ "inputs_dir": "/home/claude/haq-claim-agent/data/cases/c1_kavita/inputs",
  "today": "2026-12-07",
  "claim": {
   "policy_no": "AS/2026/104857",
@@ -598,5 +599,5 @@
    }
   }
  },
- "seconds": 0.4
+ "seconds": 0.7
 }

@@ -1,5 +1,6 @@
 {
  "case": "c3_suresh",
+ "inputs_dir": "/home/claude/haq-claim-agent/data/cases/c3_suresh/inputs",
  "today": "2026-12-07",
  "claim": {
   "policy_no": "AS/2026/318845",
