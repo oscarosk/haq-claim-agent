@@ -143,7 +143,8 @@ def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
 def run(bill, pharmacy, letter_file, voice, language, request: gr.Request):
     if not bill or not letter_file:
         raise gr.Error("Upload at least the hospital bill photo and the insurer's settlement letter, or pick a sample claim.")
-    ip = (request.client.host if request and request.client else "unknown")
+    fwd = (request.headers.get("x-forwarded-for", "") if request else "").split(",")[0].strip()   # behind Render's proxy
+    ip = fwd or (request.client.host if request and request.client else "unknown")
     msg = _allowed(ip)
     if msg:
         raise gr.Error(msg)

@@ -7,7 +7,7 @@
 
 Superlinked has permission to republish this project as an example.
 
-[![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **[Demo video](docs/video/haq_demo.mp4)** (4:49, in the repo; synthetic narration) · **Pitch deck:** _link coming_
+[![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **[Run it live on your own bill](https://haq-xd91.onrender.com)** (real SIE calls; free host, first load can take ~50 s) · **[Demo video](docs/video/haq_demo.mp4)** (4:49, in the repo; synthetic narration) · **Pitch deck:** _link coming_
 
 Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India. MIT licence.
 
@@ -21,6 +21,7 @@ Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Business
 
 ## 60-second tour for judges
 
+0. **Run it live:** [haq-xd91.onrender.com](https://haq-xd91.onrender.com) runs the real pipeline on SIE. Pick a sample claim, or upload a bill photo and the insurer's letter (PDF or photo), with an optional voice note recorded in the browser. Rate-limited to protect the credits; source in [`space/`](space/).
 0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all five cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
 1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table and ten follow-up messages: the clarifying question and the family's answer, the Ombudsman step held by the 30-day rule, the approval, a medical question sent to the doctor, an off-topic message handed to a person, and the payment that closes the case. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
