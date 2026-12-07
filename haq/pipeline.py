@@ -242,10 +242,15 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         line = next((r["amount"] for r in bill_rows if re.search(r"pharmacy|medicines", r["description"], re.I)), None)
         got = ph.get("fallback_rows_sum") if ph.get("fallback_ok") is False and ph.get("fallback_rows_sum") else ph["rows_sum"]
         ph.update({"checked_against_bill_line": line, "ok": line is not None and got is not None and abs(got - line) <= 1})
-    settle_rows = parse_settlement(readings["settlement_letter.pdf"].text)
+    # the letter as a PDF (docling) or as a phone photo (OCR)
+    letter = readings.get("settlement_letter.pdf") or readings.get("settlement_letter_photo.jpg")
+    if letter is None:
+        raise ValueError("No settlement letter (settlement_letter.pdf or settlement_letter_photo.jpg)")
+    letter_md = letter.text
+    settle_rows = parse_settlement(letter_md)
     pharmacy_rows = parse_pharmacy(readings["pharmacy_bill_photo.jpg"].text) if "pharmacy_bill_photo.jpg" in readings else []
-    si = sum_insured(readings["settlement_letter.pdf"].text)
-    claim = claim_details(readings["settlement_letter.pdf"].text)
+    si = sum_insured(letter_md)
+    claim = claim_details(letter_md)
 
     # classify lines
     lines: list[BillLine] = []
@@ -282,7 +287,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         covered = [bill_rows[i]["description"] for i in range(len(bill_rows)) if i not in pairs and any(bill_rows[i]["description"] in m for m in merged)]
         rest = [q for q in audit.questions if not any(f"'{d}'" in q for d in covered)]
         audit.questions[:] = merged + rest
-    copay_seen = insurer_copay(readings["settlement_letter.pdf"].text)
+    copay_seen = insurer_copay(letter_md)
     admitted = int(round(sum(r["approved"] for r in settle_rows if r["approved"] is not None)))   # every row, merged ones too
     copay_expected = round(admitted * policy.copay_pct / 100)
     copay_check = {"policy_pct": policy.copay_pct, "insurer_deducted": copay_seen, "expected_on_insurer_admitted": copay_expected,
