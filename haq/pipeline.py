@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import re
+from dataclasses import replace
 import time
 from dataclasses import asdict, is_dataclass
 from datetime import date
@@ -282,6 +283,17 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     insurer_paid = {f"L{i + 1}": (int(pairs[i]["approved"]) if i in pairs and pairs[i]["approved"] is not None else None)
                     for i in range(len(bill_rows))}
     audit = audit_deductions(lines, policy, insurer_paid)
+    # The proportionate cut only applies if the hospital charges by room category (policy note 3). The documents never say,
+    # so Haq assumes it does, and works out what would be due if it does not: a question for the hospital, not a claim.
+    alt = None
+    if audit.settlement.ratio is not None:
+        flat = replace(policy, hospital_has_differential_billing=False)
+        a2 = audit_deductions(lines, flat, insurer_paid)
+        if a2.recoverable > audit.recoverable:
+            m = re.search(r"(Proportionate deductions will not apply[^.]*\.)", re.sub(r"\s+", " ", policy_wording.read_text()))
+            alt = {"recoverable": a2.recoverable, "extra": a2.recoverable - audit.recoverable, "clause": m.group(1) if m else None,
+                   "ask": "Ask the hospital whether it charges the same for every room category (no differential billing). If it does, "
+                          "the policy says no proportionate deduction applies."}
     merged = merged_rows(bill_rows, settle_rows, pairs)
     if merged:
         covered = [bill_rows[i]["description"] for i in range(len(bill_rows)) if i not in pairs and any(bill_rows[i]["description"] in m for m in merged)]
@@ -324,6 +336,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         "audit": {"billed": billed_total, "insurer_admitted": admitted, "insurer_paid": paid_total,
                   "policy_payable": audit.settlement.total_payable, "short_paid_before_copay": audit.short_paid,
                   "copay": copay_check, "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
+                  "if_no_room_category_billing": alt,
                   "lines": _jsonable(audit.lines), "questions": audit.questions},
         "medicine_prices": {"possible_overcharge_by_hospital": overcharge, "lines": _jsonable(prices)},
         "voice": voice,

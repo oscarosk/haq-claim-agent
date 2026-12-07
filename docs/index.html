@@ -373,6 +373,7 @@ function rail(c){
       <div class="check">${a.recoverable_from_insurer===c.expected.recoverable?"✓ Matches the hand-worked answer":"Differs from the hand-worked answer"}</div>
       ${wrong.length?`<dl>${wrong.map(l=>`<dt>${esc(label(l.description))}</dt><dd>${inr(l.at_stake)}</dd>`).join("")}
         <dt>Less the ${a.copay.policy_pct}% co-payment</dt><dd>− ${bare(a.short_paid_before_copay - a.recoverable_from_insurer)}</dd></dl>`:""}
+      ${a.if_no_room_category_billing?`<p style="font-size:13.5px;color:var(--amber);margin:12px 0 0"><b>Also ask the hospital:</b> if it charges the same for every room category, the policy forbids the proportionate cut and ${inr(a.if_no_room_category_billing.recoverable)} would be due.</p>`:""}
       <div class="next">${s.f==="approval"?`<button class="btn primary" data-tab="letter">Review the letter</button>`:s.f==="waiting"?`<button class="btn" data-tab="timeline">See the deadlines</button>`:`<button class="btn" data-tab="conversation">See the message to the family</button>`}</div></div>
     <h4>Checked before anything goes out</h4>
     <ul><li>Every rupee worked out in code from the policy wording</li><li>Clauses quoted word for word</li><li>Hindi replies keep every number</li><li>Meaning checked by translating back</li><li>A safety model reads every message</li><li>You approve each message and letter</li></ul>

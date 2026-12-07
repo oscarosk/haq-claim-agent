@@ -27,7 +27,9 @@ for d in sorted((ROOT / "data/blind").glob("b*/")):
     want_wrong = set(c["expected"]["wrong_lines"])
     got_wrong = {ids[i] for i, l in enumerate(a["lines"]) if i < len(ids) and l["verdict"] == "wrong"}
     lines_ok = sum((ids[i] in want_wrong) == (l["verdict"] == "wrong") for i, l in enumerate(a["lines"]) if i < len(ids))
-    rows.append((d.name, c["expected"]["recoverable"], got, f"{lines_ok}/{len(ids)}", "; ".join(a["questions"])))
+    alt = a.get("if_no_room_category_billing")
+    note = "; ".join(a["questions"]) + (f" If no room-category billing: ₹{alt['recoverable']:,}" if alt else "")
+    rows.append((d.name, c["expected"]["recoverable"], got, f"{lines_ok}/{len(ids)}", note))
     detail.append({"case": d.name, "expected": c["expected"], "haq": {"recoverable": got, "lines": a["lines"], "questions": a["questions"],
                    "policy": r["policy"], "ocr_route": r.get("ocr_route")}})
     print(d.name, c["expected"]["recoverable"], got)
@@ -36,7 +38,7 @@ out = ["# Blind held-out set: 10 claims Haq's builder did not write", "",
        "Written by a separate agent from the policy wording and the IRDAI list only, without access to Haq's code, demo cases",
        "or results (`data/blind/README.md` has what each case tests and the hand-worked answer). Haq ran on them unchanged.", "",
        f"**{exact}/{len(rows)} recoverable amounts exact.**", "",
-       "| Case | Hand-worked | Haq | Lines with the right verdict | Questions Haq raised |", "|---|---|---|---|---|"]
+       "| Case | Hand-worked | Haq | Lines with the right verdict | Questions and conditional amounts Haq raised |", "|---|---|---|---|---|"]
 out += [f"| {n} | ₹{w:,} | {'error' if g is None else f'₹{g:,}'} {'✓' if g == w else '✗'} | {lo} | {q or '–'} |" for n, w, g, lo, q in rows]
 (Path(__file__).parent / "RESULTS.md").write_text("\n".join(out) + "\n")
 (Path(__file__).parent / "results.json").write_text(json.dumps(detail, indent=1, ensure_ascii=False))

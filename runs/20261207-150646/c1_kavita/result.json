@@ -199,6 +199,12 @@
   },
   "recoverable_from_insurer": 11495,
   "proportion": 0.6666666666666666,
+  "if_no_room_category_billing": {
+   "recoverable": 30495,
+   "extra": 19000,
+   "clause": "Proportionate deductions will not apply in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category.",
+   "ask": "Ask the hospital whether it charges the same for every room category (no differential billing). If it does, the policy says no proportionate deduction applies."
+  },
   "lines": [
    {
     "line_id": "L1",
