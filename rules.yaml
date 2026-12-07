@@ -1,0 +1,47 @@
+# Rules Haq applies in plain Python. Every number here comes from a public source named beside it.
+# Change a rule here, not in the code.
+
+models:
+  ocr: lightonai/LightOnOCR-3-4B
+  pdf: docling
+  speech: openai/whisper-large-v3-turbo
+  extract: fastino/gliner2-large-v1
+  embed: BAAI/bge-m3
+  rerank: Qwen/Qwen3-Reranker-4B
+  decide: fastino/GLiNER2.5-Decide
+  redact: superlinked/pii-redact
+  translate: tencent/Hy-MT2-1.8B
+  guard: Qwen/Qwen3Guard-Gen-4B
+
+# Arogya Sanjeevani standard policy (IRDAI standard product; wording from insurers' published prospectuses)
+reference_policy:
+  name: Arogya Sanjeevani
+  room_rent_per_day:
+    pct_of_sum_insured: 2
+    max_inr: 5000
+  icu_per_day:
+    pct_of_sum_insured: 5
+    max_inr: 10000
+  proportionate_deduction:
+    applies_when: room or ICU rent per day exceeds the limit
+    ratio: admissible rate per day / actual rate per day
+    excluded_heads:            # not reduced proportionately
+      - pharmacy and consumables
+      - implants and medical devices
+      - diagnostics
+    not_applicable_when: hospital does not follow differential billing by room category
+  sub_limits:
+    cataract_per_eye:
+      pct_of_sum_insured: 25
+      max_inr: 40000
+
+# Escalation path (Insurance Ombudsman Rules, 2017, as amended)
+escalation:
+  insurer_grievance_wait_days: 30     # complain to the insurer's GRO first and wait 30 days
+  ombudsman_filing_limit_days: 365    # within one year of rejection, partial settlement or the 30-day window ending
+  ombudsman_max_relief_inr: 5000000   # ₹50 lakh including expenses
+
+# Matching thresholds (set from evaluation, not guessed; updated as results come in)
+matching:
+  accept_score: null
+  ask_below_score: null
