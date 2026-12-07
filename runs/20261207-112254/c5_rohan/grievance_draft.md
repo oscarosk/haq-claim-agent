@@ -3,7 +3,7 @@ Subject: Short settlement of claim, policy GODHLIP24179V022324: request to pay R
 
 Dear Sir/Madam,
 
-My claim was settled for Rs 52,884.0 against a bill of Rs 84,400. I accept the room-rent limit of Rs 5,000 per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:
+My claim was settled for Rs 52,884 against a bill of Rs 84,400. I accept the room-rent limit of Rs 5,000 per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:
 
 | Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
 |---|---|---|---|---|

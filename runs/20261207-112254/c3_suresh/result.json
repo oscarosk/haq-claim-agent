@@ -155,8 +155,8 @@
  ],
  "audit": {
   "billed": 60500,
-  "insurer_admitted": 58500.0,
-  "insurer_paid": 55575.0,
+  "insurer_admitted": 58500,
+  "insurer_paid": 55575,
   "policy_payable": 55575,
   "short_paid_before_copay": 0,
   "copay": {

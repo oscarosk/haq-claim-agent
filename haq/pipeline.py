@@ -210,7 +210,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         rest = [q for q in audit.questions if not any(f"'{d}'" in q for d in covered)]
         audit.questions[:] = merged + rest
     copay_seen = insurer_copay(readings["settlement_letter.pdf"].text)
-    admitted = sum(r["approved"] for r in settle_rows if r["approved"] is not None)   # every row, merged ones too
+    admitted = int(round(sum(r["approved"] for r in settle_rows if r["approved"] is not None)))   # every row, merged ones too
     copay_expected = round(admitted * policy.copay_pct / 100)
     copay_check = {"policy_pct": policy.copay_pct, "insurer_deducted": copay_seen, "expected_on_insurer_admitted": copay_expected,
                    "ok": copay_seen is None and not policy.copay_pct or (copay_seen is not None and abs(copay_seen - copay_expected) <= 1)}
@@ -305,28 +305,28 @@ def draft_grievance(result: dict, facts, policy: Policy) -> str:
     a = result["audit"]
     wrong = [l for l in a["lines"] if l["verdict"] == "wrong"]
     rows = "\n".join(
-        f"| {l['description']} | {l['billed']:,} | {l['insurer_paid']:,} | {l['policy_payable']:,} | {l['at_stake']:,} |" for l in wrong)
+        f"| {l['description']} | {inr(l['billed'])} | {inr(l['insurer_paid'])} | {inr(l['policy_payable'])} | {inr(l['at_stake'])} |" for l in wrong)
     if any("within the policy limit" in " ".join(l["reasons"]) for l in wrong):
-        ground = (f"My room was charged within the policy limit of Rs {policy.room_limit_per_day:,} per day that applies to my sum insured "
-                  f"of Rs {policy.sum_insured:,}. No proportionate deduction can therefore apply, but the following heads were reduced:")
+        ground = (f"My room was charged within the policy limit of Rs {inr(policy.room_limit_per_day)} per day that applies to my sum insured "
+                  f"of Rs {inr(policy.sum_insured)}. No proportionate deduction can therefore apply, but the following heads were reduced:")
         clause = facts.room_quote
     else:
-        ground = (f"I accept the room-rent limit of Rs {policy.room_limit_per_day:,} per day and the proportionate deduction on the heads "
+        ground = (f"I accept the room-rent limit of Rs {inr(policy.room_limit_per_day)} per day and the proportionate deduction on the heads "
                   f"it applies to. However, the following heads were also reduced proportionately:")
         clause = facts.proportionate_quote
-    copay = (f"\n\nThe short payment is Rs {a['short_paid_before_copay']:,}; after the {policy.copay_pct:g}% co-payment under the policy, "
-             f"the balance due is Rs {a['recoverable_from_insurer']:,}." if policy.copay_pct else "")
+    copay = (f"\n\nThe short payment is Rs {inr(a['short_paid_before_copay'])}; after the {policy.copay_pct:g}% co-payment under the policy, "
+             f"the balance due is Rs {inr(a['recoverable_from_insurer'])}." if policy.copay_pct else "")
     ask = ("\n\nYour letter does not show every head separately, so I cannot check those deductions. "
            "Please send the line-wise computation and the reason for each deduction. Specifically: "
            + "; ".join(q.replace("The letter merges", "your letter merges").replace(" Ask the insurer for the line-wise computation.", "")
                      .replace("The settlement letter does not show", "your letter does not show") for q in a["questions"])
            if a["questions"] else "")
     return f"""To: The Grievance Redressal Officer
-Subject: Short settlement of claim, policy {facts.uin}: request to pay Rs {a['recoverable_from_insurer']:,}
+Subject: Short settlement of claim, policy {facts.uin}: request to pay Rs {inr(a['recoverable_from_insurer'])}
 
 Dear Sir/Madam,
 
-My claim was settled for Rs {a['insurer_paid']:,} against a bill of Rs {a['billed']:,}. {ground}
+My claim was settled for Rs {inr(a['insurer_paid'])} against a bill of Rs {inr(a['billed'])}. {ground}
 
 | Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
 |---|---|---|---|---|
@@ -334,7 +334,7 @@ My claim was settled for Rs {a['insurer_paid']:,} against a bill of Rs {a['bille
 
 The policy wording states: "{clause}"{copay}{ask}
 
-I request payment of the balance of Rs {a['recoverable_from_insurer']:,} within the time allowed for grievances.
+I request payment of the balance of Rs {inr(a['recoverable_from_insurer'])} within the time allowed for grievances.
 
 Yours faithfully,
 [Policyholder name and signature]

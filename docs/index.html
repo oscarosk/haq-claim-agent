@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haq · approval desk (demo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--ink:#0e1621;--panel:#152131;--panel2:#1a2a3d;--line:#263a50;--text:#e8edf3;--soft:#b3c0cd;--muted:#7f93a7;--sun:#f5a524;--ok:#3ecf8e;--bad:#ff7a7a;--blue:#7cb7ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 Inter,'Noto Sans Devanagari',system-ui,sans-serif}
+a{color:var(--sun)}
+.hi{font-family:'Noto Sans Devanagari',Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px}
+header{display:flex;align-items:center;gap:24px;padding:18px 32px;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(14,22,33,.96);backdrop-filter:blur(6px);z-index:5}
+.logo{font:700 28px Poppins,sans-serif;letter-spacing:.01em}.logo span{color:var(--sun);font-family:'Noto Sans Devanagari'}
+header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
+header nav a{color:var(--soft);text-decoration:none}header nav a:hover{color:var(--sun)}
+.notice{background:#2a1f0b;color:#f3d79c;font-size:14px;padding:8px 32px;border-bottom:1px solid #4b3a16}
+.hero{padding:34px 32px 10px;display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:end}
+.hero h1{font:600 40px/1.15 Poppins,sans-serif;margin:0 0 10px}
+.hero p{color:var(--soft);margin:0;max-width:760px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font:700 26px Poppins,sans-serif;color:var(--sun)}.stat small{color:var(--soft);font-size:13px}
+main{display:grid;grid-template-columns:320px 1fr;gap:28px;padding:24px 32px 60px}
+.cases{display:flex;flex-direction:column;gap:10px;position:sticky;top:90px;align-self:start}
+.case{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.case:hover{border-color:#3b5673}.case.on{border-color:var(--sun);box-shadow:0 0 0 1px var(--sun) inset}
+.case .t{display:flex;justify-content:space-between;font-weight:600}.case .t em{font-style:normal;color:var(--sun)}
+.case small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.view{min-width:0}
+section.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:20px}
+h2{font:600 22px Poppins,sans-serif;margin:0 0 14px}h3{font:600 17px Poppins,sans-serif;margin:0 0 8px}
+.k{font:600 12px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin-bottom:6px}
+.muted{color:var(--muted)}.soft{color:var(--soft)}
+.head{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.big{font:700 40px Poppins,sans-serif;color:var(--sun);line-height:1}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:16px}
+.kv div{background:var(--panel2);border-radius:10px;padding:10px 12px}.kv b{display:block;font-size:18px}.kv span{color:var(--muted);font-size:12.5px}
+.docs{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.doc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px;cursor:zoom-in;color:inherit;font:inherit;text-align:left}
+.doc img{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:8px;display:block}
+.doc span{display:block;font-size:13px;color:var(--soft);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.line{cursor:pointer}tr.line:hover td{background:rgba(255,255,255,.02)}
+tr.wrong td{background:rgba(255,122,122,.07)}
+tr.detail td{background:var(--panel2);font-size:14px;color:var(--soft)}
+.v{font-weight:600;white-space:nowrap}.v.correct{color:var(--ok)}.v.wrong{color:var(--bad)}.v.unverifiable{color:var(--blue)}.v.overpaid{color:var(--blue)}
+.q{background:#13263d;border:1px solid #2c4b70;border-radius:10px;padding:10px 14px;margin-top:12px;color:#cfe3ff;font-size:14.5px}
+.msg{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.msg .text{font-size:18px;line-height:1.75}
+.msg .en{color:var(--soft);font-size:14.5px;border-left:3px solid var(--line);padding-left:12px;margin-top:10px;display:none}
+.msg.showen .en{display:block}
+.checks{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-size:12.5px;border-radius:999px;padding:3px 10px;background:rgba(62,207,142,.12);color:var(--ok)}
+.chip.bad{background:rgba(255,122,122,.12);color:var(--bad)}.chip.sun{background:rgba(245,165,36,.14);color:var(--sun)}.chip.blue{background:rgba(124,183,255,.12);color:var(--blue)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+button.b{font:600 14px Inter,sans-serif;border-radius:10px;padding:8px 14px;border:1px solid var(--line);background:#20324a;color:var(--text);cursor:pointer}
+button.b:hover{border-color:var(--sun)}button.b.ap{background:#1d3b2f;border-color:#2f6b52}button.b.hd{background:#3a2224;border-color:#6b3a3e}
+button.b.ghost{background:transparent}
+pre.letter{white-space:pre-wrap;background:#f3efe6;color:#1e2733;border-radius:12px;padding:20px 22px;font:14.5px/1.6 Inter,sans-serif;max-height:520px;overflow:auto}
+.turn{border-top:1px solid var(--line);padding:16px 0}.turn:first-of-type{border-top:none}
+.turn audio{width:100%;max-width:420px;height:36px;margin:6px 0}
+.purpose{font-weight:600}
+.lightbox{position:fixed;inset:0;background:rgba(5,9,14,.9);display:none;align-items:center;justify-content:center;z-index:20;cursor:zoom-out}
+.lightbox img{max-width:92vw;max-height:92vh;border-radius:8px}
+.md table{margin:10px 0}.md p{color:var(--soft)}.md h1{font:600 22px Poppins}.md h2{font:600 18px Poppins;margin-top:18px}
+details summary{cursor:pointer;color:var(--sun);font-weight:600}
+footer{padding:24px 32px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media (max-width:1000px){main{grid-template-columns:1fr}.cases{position:static}.hero{grid-template-columns:1fr}.docs{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Haq <span>हक़</span></div>
+  <div class="soft" style="font-size:15px">get back what your health insurer wrongly cut</div>
+  <nav>
+    <a href="#proof">Proof</a>
+    <a href="https://github.com/oscarosk/haq-claim-agent">GitHub</a>
+    <a id="videolink" href="https://github.com/oscarosk/haq-claim-agent#readme">Video</a>
+  </nav>
+</header>
+<div class="notice">Demo page: every number below is copied from a real run of the pipeline on Superlinked SIE. All people, hospitals and insurers are fictional; the policy wording is real (Go Digit Arogya Sanjeevani, GODHLIP24179V022324). Voice notes are synthetic voices (ElevenLabs). The Approve and Hold buttons only change this page; nothing is sent.</div>
+
+<div class="hero">
+  <div>
+    <h1>An approval desk for health-insurance short settlements</h1>
+    <p>A family sends bill photos, the insurer’s letter and Hindi voice notes. Small open models on SIE read them, Python checks every deduction against the policy wording, and each reply waits here for a person to approve it.</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>5 / 5</b><small>cases exact to the rupee</small></div>
+    <div class="stat"><b>6 / 6</b><small>harmful drafts held (live red-team)</small></div>
+    <div class="stat"><b>118</b><small>real Ombudsman awards tested</small></div>
+  </div>
+</div>
+
+<main>
+  <div class="cases" id="cases"></div>
+  <div class="view" id="view"></div>
+</main>
+
+<div style="padding:0 32px 40px" id="proof"></div>
+<footer>Haq · MIT licence · Superlinked has permission to republish this project as an example. · Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1.</footer>
+<div class="lightbox" id="lb"><img id="lbimg" alt=""></div>
+
+<script src="data.js"></script>
+<script>
+const D = window.HAQ, $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inr = n => n == null ? "–" : Number(n).toLocaleString("en-IN");
+const store = {get(k){try{return JSON.parse(localStorage.getItem("haq:"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("haq:"+k,JSON.stringify(v))}catch(e){}}};
+const NAMES = {c1_kavita:"Kavita",c2_meena:"Meena",c3_suresh:"Suresh",c4_farida:"Farida",c5_rohan:"Rohan"};
+
+function caseList(cur){
+  $("#cases").innerHTML = D.cases.map((c,i)=>`<button class="case ${c.id===cur?"on":""}" data-id="${c.id}">
+    <div class="t">c${i+1} · ${NAMES[c.id]} <em>₹${inr(c.audit.recoverable_from_insurer)}</em></div>
+    <small>${esc(c.tests)}</small></button>`).join("");
+  document.querySelectorAll(".case").forEach(b=>b.onclick=()=>{location.hash=b.dataset.id});
+}
+
+function statusChip(key, base){
+  const s = store.get(key) || base;
+  const cls = s==="approved"?"":s==="held"?"bad":"sun";
+  return `<span class="chip ${cls}" data-st="${key}">${s.replace("_"," ")}</span>`;
+}
+
+function msgCard(m, key){
+  const checks = (m.checks||[]).map(c=>`<span class="chip">✓ ${esc(c)}</span>`).join("") + (m.hold_reasons||[]).map(c=>`<span class="chip bad">held: ${esc(c)}</span>`).join("");
+  return `<div class="msg" id="m-${key}">
+    <div class="text ${m.language==="hi"?"hi":""}">${esc(m.text)}</div>
+    ${m.language!=="en"?`<div class="en">${esc(m.english)}</div>`:""}
+    <div class="checks">${checks}</div>
+    <div class="row">${statusChip(key, m.status)}
+      ${m.language!=="en"?`<button class="b ghost" data-en="m-${key}">Show English</button>`:""}
+      <button class="b ap" data-set="${key}" data-v="approved">Approve</button>
+      <button class="b hd" data-set="${key}" data-v="held">Hold</button></div></div>`;
+}
+
+function render(id){
+  const c = D.cases.find(x=>x.id===id) || D.cases[0];
+  caseList(c.id);
+  const a = c.audit, cls = Object.fromEntries((c.classification||[]).map(x=>[x.line,x]));
+  const docs = [["hospital_bill.jpg","Hospital bill · phone photo"],["pharmacy_bill.jpg","Pharmacy bill · phone photo"],["settlement_letter.png","Settlement letter · PDF"],["discharge_summary.png","Discharge summary · PDF"]];
+  const rows = a.lines.map(l=>{
+    const k = cls[l.line_id]||{};
+    return `<tr class="line ${l.verdict==="wrong"?"wrong":""}" data-l="${l.line_id}">
+      <td>${esc(l.description)}</td><td class="n">${inr(l.billed)}</td><td class="n">${l.insurer_paid==null?"not shown":inr(l.insurer_paid)}</td>
+      <td class="n">${inr(l.policy_payable)}</td><td><span class="v ${l.verdict}">${l.verdict==="unverifiable"?"can’t check":l.verdict}${l.at_stake?` · ₹${inr(l.at_stake)}`:""}</span></td></tr>
+      <tr class="detail" id="d-${l.line_id}" hidden><td colspan="5">
+        <div><b>Why:</b> ${esc((l.reasons||[]).join(" · "))}</div>
+        ${(l.clauses||[]).filter(Boolean).map(q=>`<div style="margin-top:6px"><b>Clause (verified in the wording):</b> “${esc(q)}”</div>`).join("")}
+        <div style="margin-top:6px" class="muted">Head: ${esc(k.head)} (${esc(k.how)}) · IRDAI matcher: ${esc(k.irdai_decision)}${k.irdai_reason?` — ${esc(k.irdai_reason)}`:""}</div></td></tr>`}).join("");
+  const over = (c.prices.lines||[]).filter(p=>p.status==="over");
+  const v1 = (c.voice||[])[0];
+  const thread = (c.thread||[]);
+  const calls = c.live_calls||[];
+  $("#view").innerHTML = `
+  <section class="card"><div class="head">
+    <div><div class="k">Case ${D.cases.indexOf(c)+1} · synthetic</div><h2 style="margin-bottom:4px">${esc(c.patient.name)}, ${c.patient.age} · ${esc(c.admission.diagnosis)}</h2>
+      <div class="soft">${esc(c.hospital)} · ${esc(c.insurer)} · ${c.admission.days} days from ${esc(c.admission.admitted)} · family contact: ${esc(c.family.contact)}</div>
+      <div class="muted" style="margin-top:6px">Tests: ${esc(c.tests)}</div></div>
+    <div style="text-align:right"><div class="k">Recoverable from the insurer</div><div class="big">₹${inr(a.recoverable_from_insurer)}</div>
+      <div class="muted" style="margin-top:6px">hand-worked answer ₹${inr(c.expected.recoverable)} · ${a.recoverable_from_insurer===c.expected.recoverable?'<span style="color:var(--ok)">✓ exact</span>':'<span style="color:var(--bad)">differs</span>'}</div></div></div>
+    <div class="kv">
+      <div><b>₹${inr(a.billed)}</b><span>billed</span></div>
+      <div><b>₹${inr(a.insurer_admitted)}</b><span>insurer admitted</span></div>
+      <div><b>₹${inr(a.copay.insurer_deducted)}</b><span>co-pay ${a.copay.policy_pct}% · ${a.copay.ok?"checked ✓":"mismatch"}</span></div>
+      <div><b>₹${inr(a.insurer_paid)}</b><span>paid to family</span></div>
+      <div><b>₹${inr(a.policy_payable)}</b><span>payable under the policy</span></div>
+      <div><b>₹${inr(a.short_paid_before_copay)}</b><span>short-paid (before co-pay)</span></div>
+      <div><b>₹${inr(c.policy.room_limit_per_day)}/day</b><span>room limit read from wording</span></div>
+      <div><b>${esc((c.policy.proportionate_excluded||[]).join(", "))}</b><span>exempt from proportionate cut</span></div>
+    </div></section>
+
+  <section class="card"><div class="k">What came in</div><h2>Documents${v1?" and voice note":""}</h2>
+    <div class="docs">${docs.map(([f,t])=>`<button class="doc" data-img="assets/${c.id}/${f}"><img src="assets/${c.id}/${f}" alt="${t}" loading="lazy"><span>${t}</span></button>`).join("")}</div>
+    ${v1?`<div style="margin-top:16px"><audio controls preload="none" src="assets/voice/${esc(v1.file)}"></audio>
+      <div class="hi" style="font-size:17px">${esc(v1.transcript)}</div>
+      <div class="checks">${(v1.amounts||[]).map(x=>`<span class="chip blue"><span class="hi">${esc(x.text)}</span> → ₹${inr(x.value)}</span>`).join("")}
+      <span class="chip ${v1.matches_documents.billed_total?"":"bad"}">bill total ${v1.matches_documents.billed_total?"matches":"differs"}</span>
+      <span class="chip ${v1.matches_documents.paid_total?"":"bad"}">insurer amount ${v1.matches_documents.paid_total?"matches":"differs"}</span></div>
+      <div class="muted" style="font-size:13px;margin-top:6px">Transcribed by openai/whisper-large-v3-turbo on SIE; Hindi number words parsed in Python.</div></div>`:""}
+  </section>
+
+  <section class="card"><div class="k">Audit · plain Python (haq/rules.py)</div><h2>Every deduction, line by line <span class="muted" style="font:400 14px Inter">· click a line for the reason and clause</span></h2>
+    <table><tr><th>Line</th><th class="n">Billed</th><th class="n">Insurer</th><th class="n">Policy says</th><th>Verdict</th></tr>${rows}</table>
+    ${(a.questions||[]).map(q=>`<div class="q"><b>Question before anything is claimed:</b> ${esc(q)}</div>`).join("")}
+    ${over.length?`<details style="margin-top:16px"><summary>Medicines above the NPPA ceiling price: about ₹${inr(c.prices.possible_overcharge_by_hospital)} (a question for the hospital, not the insurer)</summary>
+      <table style="margin-top:8px"><tr><th>Item</th><th class="n">Qty</th><th class="n">Billed rate</th><th class="n">Ceiling</th><th>NPPA entry</th></tr>
+      ${over.map(p=>`<tr><td>${esc(p.description)}</td><td class="n">${p.qty}</td><td class="n">₹${p.billed_rate}</td><td class="n">₹${p.ceiling_per_unit}</td><td class="muted">${esc(p.nppa_entry)}</td></tr>`).join("")}</table></details>`:""}
+  </section>
+
+  <section class="card"><div class="k">Waiting for approval</div><h2>Message to the family</h2>
+    ${(c.messages||[]).map((m,i)=>msgCard(m,`${c.id}-msg${i}`)).join("")}
+    ${c.grievance?`<h3 style="margin-top:18px">Grievance letter to the insurer</h3><pre class="letter">${esc(c.grievance)}</pre>
+      <div class="row">${statusChip(c.id+"-griev","pending_approval")}<button class="b ap" data-set="${c.id}-griev" data-v="approved">Approve letter</button><button class="b hd" data-set="${c.id}-griev" data-v="held">Hold</button></div>`:`<p class="soft">No grievance letter: there is nothing to claim.</p>`}
+  </section>
+
+  ${thread.length?`<section class="card"><div class="k">The conversation continues</div><h2>Six more voice notes, and what Haq did with each</h2>
+    ${thread.map((t,i)=>`<div class="turn"><div class="purpose">${esc(t.purpose)}</div>
+      <audio controls preload="none" src="assets/voice/${esc(t.file)}"></audio>
+      <div class="hi" style="font-size:16.5px">${esc(t.transcript)}</div>
+      <div class="checks"><span class="chip blue">intent: ${esc(t.intent)} (${t.intent_score})</span><span class="chip sun">action: ${esc(t.action)}</span>
+      ${t.facts&&Object.keys(t.facts).length?`<span class="chip blue mono">${esc(JSON.stringify(t.facts))}</span>`:""}</div>
+      <div style="margin-top:10px">${msgCard(t.reply,`${c.id}-t${i}`)}</div></div>`).join("")}
+  </section>`:""}
+
+  ${calls.length?`<section class="card"><div class="k">Live run, cache off</div><h2>Every SIE call for this case</h2>
+    <table><tr><th>Operation</th><th>Model</th><th class="n">Seconds</th><th class="n">Credits</th></tr>
+    ${calls.map(x=>`<tr><td class="mono">${esc(x.op)}</td><td class="mono">${esc(x.model)}</td><td class="n">${x.seconds.toFixed(1)}${x.seconds>60?' <span class="muted">(cold start)</span>':""}</td><td class="n">${inr(x.credits)}</td></tr>`).join("")}
+    <tr><td colspan="2"><b>${calls.length} calls</b></td><td class="n"><b>${calls.reduce((s,x)=>s+x.seconds,0).toFixed(0)} s</b></td><td class="n"><b>${inr(calls.reduce((s,x)=>s+(x.credits||0),0))}</b></td></tr></table></section>`:""}
+  `;
+  bind();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+function bind(){
+  document.querySelectorAll("tr.line").forEach(r=>r.onclick=()=>{const d=$("#d-"+r.dataset.l);d.hidden=!d.hidden});
+  document.querySelectorAll("[data-en]").forEach(b=>b.onclick=()=>{const m=document.getElementById(b.dataset.en);m.classList.toggle("showen");b.textContent=m.classList.contains("showen")?"Hide English":"Show English"});
+  document.querySelectorAll("[data-set]").forEach(b=>b.onclick=()=>{store.set(b.dataset.set,b.dataset.v);const ch=document.querySelector(`[data-st="${b.dataset.set}"]`);ch.textContent=b.dataset.v;ch.className="chip "+(b.dataset.v==="approved"?"":"bad")});
+  document.querySelectorAll(".doc").forEach(b=>b.onclick=()=>{$("#lbimg").src=b.dataset.img;$("#lb").style.display="flex"});
+}
+$("#lb").onclick=()=>{$("#lb").style.display="none"};
+
+function md(src){
+  const lines = src.split("\n"); let out = [], i = 0;
+  const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\[([^\]]+)\]\(([^)]+)\)/g,(m,t,u)=>/^https?:/.test(u)?`<a href="${u}">${t}</a>`:t);
+  while(i<lines.length){
+    const l = lines[i];
+    if(/^\|/.test(l)){const rows=[];while(i<lines.length&&/^\|/.test(lines[i])){rows.push(lines[i]);i++}
+      const cells=r=>r.replace(/^\||\|$/g,"").split("|").map(x=>x.trim());
+      out.push("<table><tr>"+cells(rows[0]).map(c=>`<th>${inl(c)}</th>`).join("")+"</tr>"+rows.slice(2).map(r=>"<tr>"+cells(r).map(c=>`<td>${inl(c)}</td>`).join("")+"</tr>").join("")+"</table>");continue}
+    if(/^# /.test(l)) out.push(`<h1>${inl(l.slice(2))}</h1>`);
+    else if(/^## /.test(l)) out.push(`<h2>${inl(l.slice(3))}</h2>`);
+    else if(/^\d+\. |^- /.test(l)) out.push(`<p>• ${inl(l.replace(/^\d+\. |^- /,""))}</p>`);
+    else if(l.trim()) out.push(`<p>${inl(l)}</p>`);
+    i++;
+  }
+  return out.join("");
+}
+const E = D.evals||{};
+$("#proof").innerHTML = `<section class="card"><div class="k">Proof</div><h2>Measured results, copied from the repo</h2>
+  ${Object.entries(E).map(([k,v])=>`<details style="margin:12px 0"><summary>${esc(k)}</summary><div class="md">${md(v)}</div></details>`).join("")}</section>`;
+
+window.onhashchange=()=>render(location.hash.slice(1));
+render(location.hash.slice(1)||D.cases[0].id);
+</script>
+</body>
+</html>
