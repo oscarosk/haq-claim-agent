@@ -116,6 +116,8 @@ def call(op: str, model: str, *args: Any, use_cache: bool = True, **kwargs: Any)
     the same inputs costs no credits; the ledger marks those calls as cached.
     """
     kwargs.setdefault("provision_timeout_s", WAIT_S)
+    if os.environ.get("HAQ_NO_CACHE") == "1":   # live run, e.g. for the demo video
+        use_cache = False
     key = _key(op, model, args, kwargs)
     path = CACHE / f"{key}.json"
     if use_cache and path.exists():

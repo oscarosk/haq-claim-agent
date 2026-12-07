@@ -17,7 +17,8 @@ Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Business
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
 3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
 4. **The honest numbers:** [`eval/cases/RESULTS.md`](eval/cases/RESULTS.md) and [`eval/ombudsman/RESULTS.md`](eval/ombudsman/RESULTS.md).
-5. **Run it:** `python -m haq.demo` (about 3,000 SIE credits cold, zero on a rerun thanks to the cache).
+5. **Live SIE run, cache off:** `runs/*/c1_kavita/live_run_no_cache.json` has 23 calls, 167 s (139 s of it one translation model's cold start) and 1,067 credits, ending at ₹11,495.
+6. **Run it:** `python -m haq.demo` (about 3,000 SIE credits cold, zero on a rerun thanks to the cache).
 
 ## What Haq does, on case 1
 

@@ -1,0 +1,14 @@
+{
+"s01":"This is Haq. In India, when a health insurer short-settles a hospital claim, most families simply accept it. Haq checks every deduction against the policy, and helps them get back what was wrongly cut.",
+"s02":"Kavita's father spent five days in hospital. She sends what anyone would send on WhatsApp: photos of the bills, the insurer's letter as a PDF, and a voice note in Hindi.",
+"s03":"Every reading and language step runs on small open models, served by Superlinked's inference engine. LightOn OCR reads the bill photos. Docling reads the PDFs. Whisper transcribes the Hindi. B G E M3 and the Qwen3 reranker match bill lines to the regulator's list of non-payable items. This is a live run, with real timings and credits.",
+"s04":"The rules come from the policy wording itself: the room-rent limit, the heads that are exempt from proportionate deduction, and a five percent co-payment. Every clause Haq quotes is checked, word for word, against the wording.",
+"s05":"Then plain Python does every rupee. The room limit, and the proportionate cut on doctors' fees, are correct. But laboratory, pharmacy and consumables are exempt, and the insurer cut them anyway. After the co-payment, eleven thousand, four hundred and ninety-five rupees are recoverable.",
+"s06":"Haq replies in Hindi. Before anything goes out, there are three checks. Every number must survive translation. A back-translation must match the English. And a guard model must mark it safe. Then it waits for a person to approve.",
+"s07a":"When a voice note is unclear, Haq asks instead of guessing.",
+"s07b":"Two deductions fit what she said. So Haq asks which one she means.",
+"s08":"When the family wants to go straight to the Ombudsman, the thirty-day rule says: not yet. Haq tells them the date they can file, and holds.",
+"s09":"Five cases, three formats, two languages. One where the insurer was right, so there is nothing to claim. One where the letter merges two lines, so Haq asks the insurer for the breakup. All five are exact to the rupee.",
+"s10":"We tested three ways. A small LLM doing the audit got one case in four. Frontier models alone got them right, and they caught the co-payment rule we had missed, which Haq now reads from the policy. On one hundred and eighteen real Ombudsman awards, no model predicted verdicts better than the base rate. So Haq never guesses your chances. It shows the rupee gap, and the clause.",
+"s11":"Haq. Open source and MIT licensed. The narration and voice notes in this video are synthetic voices."
+}
