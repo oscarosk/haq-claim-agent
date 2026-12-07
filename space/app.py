@@ -131,7 +131,7 @@ def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
         + f"<div class='sub' style='font-size:13px'>Status: {E(m['status']).replace('_', ' ')}: nothing is sent from this demo.</div></div>"
         for m in r["messages"])
     voice = "".join(f"<p class='sub'><b>Voice note heard:</b> <span lang='hi'>{E(v['transcript'])}</span></p>" for v in r.get("voice") or [])
-    letter = (f"<div class='haq'><pre>{E(r['grievance_draft'])}</pre></div>" if r.get("grievance_draft")
+    letter = (f"<div class='haq'><pre>{E(r['grievance_draft'])}</pre><h3>Next step: complaint to the Insurance Ombudsman (held until the 30 days are up)</h3><pre>{E(r.get('ombudsman_draft') or '')}</pre></div>" if r.get("grievance_draft")
               else "<div class='haq'><p>No letter: every deduction follows the policy.</p></div>")
     s = r["sie"]
     calls = "".join(f"<tr><td>{E(m)}</td><td class='n'>{v['calls']}</td><td class='n'>{v['seconds']:.1f}</td><td class='n'>{v['credits']:.0f}</td></tr>"
@@ -224,7 +224,7 @@ with gr.Blocks(title="Haq: check a health-insurance settlement") as demo:
             out_sum = gr.HTML(label="Settlement, checked")
         with gr.Column(scale=2):
             out_msg = gr.HTML(label="Reply to the family")
-    with gr.Accordion("Letter to the insurer", open=False):
+    with gr.Accordion("Letter to the insurer, and the Ombudsman complaint", open=False):
         out_letter = gr.HTML()
     with gr.Accordion("Every SIE call in this run", open=False):
         out_log = gr.HTML()

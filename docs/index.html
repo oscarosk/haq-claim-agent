@@ -331,7 +331,10 @@ function letter(c){
   flush();
   return `<div class="sheet letter"><div class="stampmark ${st==="approved"?"on":""}" id="stamp" aria-hidden="true">Approved 7 Dec 2026</div>${html}</div>
     <div class="acts" style="margin-top:14px"><button class="btn go" id="approve-letter">Approve letter</button><button class="btn" id="hold-letter">Hold</button>
-    <span class="state ${st==="approved"?"approved":st==="held"?"held":"pending"}" id="letter-state" role="status">${st==="approved"?"Approved to send to the insurer":st==="held"?"Held":"Waiting for your approval"}</span></div>`;
+    <span class="state ${st==="approved"?"approved":st==="held"?"held":"pending"}" id="letter-state" role="status">${st==="approved"?"Approved to send to the insurer":st==="held"?"Held":"Waiting for your approval"}</span></div>
+    ${c.ombudsman?`<h3 style="margin-top:34px">Next step, prepared now: complaint to the Insurance Ombudsman</h3>
+    <p style="color:var(--graphite);font-size:15px;margin:0 0 10px">Held by Haq until the 30 days are up. It has the particulars Rule 14 of the Insurance Ombudsman Rules asks for.</p>
+    <div class="sheet letter" style="white-space:pre-wrap;font-size:14.5px">${esc(c.ombudsman)}</div>`:""}`;
 }
 
 function evidence(c){

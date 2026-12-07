@@ -51,7 +51,7 @@ def main() -> None:
             "insurer": case["insurer"]["name"], "admission": case["admission"], "policy": res["policy"],
             "expected": case["expected"], "audit": res["audit"], "classification": res["classification"],
             "prices": res["medicine_prices"], "voice": res["voice"], "messages": res["messages"],
-            "grievance": res["grievance_draft"], "thread": thread, "live_calls": calls,
+            "grievance": res["grievance_draft"], "ombudsman": res.get("ombudsman_draft"), "thread": thread, "live_calls": calls,
             "sie": res["sie"], "claim": res.get("claim"), "ocr_route": res.get("ocr_route"),
             "grievance_status": case.get("grievance"), "letter_date": case["insurer_settlement"]["letter_date"],
         })

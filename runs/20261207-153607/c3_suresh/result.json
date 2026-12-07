@@ -384,6 +384,7 @@
   }
  ],
  "grievance_draft": null,
+ "ombudsman_draft": null,
  "approval": {
   "status": "waiting_for_family",
   "items": [

@@ -2,7 +2,7 @@
 
 - **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
 - **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
-- **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi, asks when a document or a voice note is unclear, and drafts the grievance to the insurer. It holds the Ombudsman step until the 30-day rule allows it. Nothing is sent until a person approves it. Every case also produces structured JSON.
+- **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi (or 11 other Indian languages), asks when a document or a voice note is unclear, and drafts the grievance to the insurer and the Ombudsman complaint, which it holds until the 30-day rule allows it. Nothing is sent until a person approves it. Every case also produces structured JSON.
 - **Proof:** On **10 blind claims written by a separate agent that never saw Haq's code**, Haq gets **8/10 exact to the rupee** (2/10 on the first run; the two fixes and the two remaining misses are written up). The 5 demo cases are exact under two real policy wordings, and the answers change correctly when the wording changes (10/10). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
 
 Superlinked has permission to republish this project as an example.
@@ -189,6 +189,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 
 ## Limitations (honest)
 
+- On 10 blind claims Haq is 8/10: it cannot tell from the documents whether a hospital bills by room category (it now shows the amount due if not, and says to ask), and it disputes one laparoscopy-instrument line with the case writer.
 - The evaluation cases are synthetic. Real bills are messier (handwriting, multi-page bills, package rates), and we have not tested on real patient documents.
 - The rules engine covers the Arogya Sanjeevani family: room and ICU caps, proportionate deduction with exceptions, the IRDAI non-payable lists, and co-pay. It does not yet cover disease-specific sub-limits, package-rate hospitals, or room categories in other products.
 - When both room and ICU exceed their caps, Haq uses the room ratio. Policies differ on this, and Haq does not yet ask.
@@ -196,7 +197,9 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 - The Ombudsman awards are from 2012–2018 compilations. Wordings have changed since, and the labels were drafted by an LLM and spot-checked, not fully hand-labelled.
 - The Hindi was reviewed by us, not by a professional translator.
 - When the bill-line matcher is unsure ("ask"), the line keeps its bill head and is treated as payable; it is not raised as a question to the family.
-- Haq assumes the hospital bills by room category, so the proportionate deduction can apply; it does not check this.
+- Haq assumes the hospital bills by room category, so the proportionate deduction can apply. It cannot check this from the documents; it shows the amount due if the hospital does not, and tells the advisor to ask.
+- Languages other than Hindi (Tamil, Bengali and nine more) go through the same number, meaning and safety checks, but nobody has reviewed those replies.
+- The live app (Render free plan) sleeps when idle; the first visit can take about 50 seconds.
 - The Ombudsman award texts in the repo have names stripped (`eval/ombudsman/redact.py`); this is best-effort and earlier commits still hold the unredacted file.
 
 ## Setup
@@ -205,7 +208,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm]"
 python -m haq.demo                 # all five cases, writes runs/<timestamp>/
-python -m pytest tests             # 45 tests, offline (CI runs them on every push)
+python -m pytest tests             # 54 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)

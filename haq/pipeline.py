@@ -19,7 +19,7 @@ import re
 from dataclasses import replace
 import time
 from dataclasses import asdict, is_dataclass
-from datetime import date
+from datetime import date, timedelta
 from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
@@ -362,6 +362,9 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
                             family_lang, context=asked))
     result["messages"] = _jsonable(msgs)
     result["grievance_draft"] = draft_grievance(result, facts, policy) if wrong else None
+    cj = case_dir / "case.json"
+    g = (json.loads(cj.read_text()).get("grievance") or {}) if cj.exists() else {}
+    result["ombudsman_draft"] = draft_ombudsman(result, facts, policy, g, today) if wrong else None
     result["approval"] = {"status": "waiting_for_family", "items": ["grievance_draft"] + [f"message_{i + 1}" for i in range(len(msgs))]}
     result["sie"] = sie.LEDGER.summary()
     result["seconds"] = round(time.time() - t0, 1)
@@ -440,6 +443,47 @@ Yours faithfully,
 (Draft prepared by Haq. Not sent until the policyholder approves it.)"""
 
 
+def draft_ombudsman(result: dict, facts, policy: Policy, grievance: dict, today: date) -> str:
+    """The complaint to the Insurance Ombudsman, with the particulars Rule 14 of the Insurance Ombudsman Rules, 2017
+    asks for. It is held until the insurer has rejected the grievance or 30 days have passed since it was made."""
+    a, c = result["audit"], result.get("claim") or {}
+    ref = lambda k: c.get(k) or "[" + k.replace("_", " ") + "]"
+    wait = rules()["escalation"]["insurer_grievance_wait_days"]
+    sent = date.fromisoformat(grievance["sent_to_insurer"]) if grievance.get("sent_to_insurer") else None
+    if sent:
+        eligible = sent + timedelta(days=wait)
+        when = (f"Grievance made to the insurer on {sent.strftime('%d %B %Y')}; no reply. This complaint can be filed from "
+                f"{eligible.strftime('%d %B %Y')}" + (" (today or later)." if today >= eligible else f", {(eligible - today).days} days from today."))
+    else:
+        when = f"Not yet: the grievance letter must go to the insurer first, and the insurer then has {wait} days to reply."
+    wrong = [l for l in a["lines"] if l["verdict"] == "wrong"]
+    rows = "\n".join(f"| {l['description']} | {inr(l['billed'])} | {inr(l['insurer_paid'])} | {inr(l['policy_payable'])} | {inr(l['at_stake'])} |" for l in wrong)
+    return f"""COMPLAINT TO THE INSURANCE OMBUDSMAN (Insurance Ombudsman Rules, 2017, Rule 14)
+Status: {when}
+File at the Ombudsman office for the policyholder's area, or online through the Council for Insurance Ombudsmen. Filing is free.
+
+1. Complainant: [name, full postal address, phone, email]   Insured / patient: {ref('insured')}
+2. Insurer: {ref('insurer')}, [branch or office that settled the claim]
+3. Policy {ref('policy_no')} (wording {facts.uin}); claim {ref('claim_no')}; hospitalisation {ref('admitted')} to {ref('discharged')}
+4. Ground of complaint: partial repudiation of a claim (Rule 13(1)(b)).
+5. Facts: the insurer admitted Rs {inr(a['insurer_admitted'])} of a bill of Rs {inr(a['billed'])} and paid Rs {inr(a['insurer_paid'])} after the co-payment, by its settlement letter dated {ref('letter_date')}. It reduced the following heads, which the policy does not allow to be reduced in this way:
+
+| Head | Billed (Rs) | Admitted (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
+|---|---|---|---|---|
+{rows}
+
+6. Nature and extent of loss: Rs {inr(a['short_paid_before_copay'])} short paid; Rs {inr(a['recoverable_from_insurer'])} after the {policy.copay_pct:g}% co-payment.
+7. Relief sought: direct the insurer to pay Rs {inr(a['recoverable_from_insurer'])}, with interest as the regulations allow for delay.
+8. Grievance to the insurer: {('made on ' + sent.strftime('%d %B %Y') + '; copy attached') if sent else '[date; copy attached]'}. Insurer's reply: [none / date and copy].
+9. Declaration: the same matter is not pending before, and has not been decided by, any court, consumer forum or arbitrator.
+
+Attachments: policy schedule, settlement letter, final hospital bill, pharmacy bill, discharge summary, grievance letter and any reply.
+
+[Signature of the complainant]          Date: [ ]
+
+(Draft prepared by Haq for the policyholder to check and sign. Haq does not file it.)"""
+
+
 def save(result: dict, out_root: Path | None = None) -> Path:
     out_root = out_root or ROOT / "runs" / time.strftime("%Y%m%d-%H%M%S")
     d = out_root / result["case"]
@@ -447,4 +491,6 @@ def save(result: dict, out_root: Path | None = None) -> Path:
     (d / "result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False))
     if result.get("grievance_draft"):
         (d / "grievance_draft.md").write_text(result["grievance_draft"])
+    if result.get("ombudsman_draft"):
+        (d / "ombudsman_draft.md").write_text(result["ombudsman_draft"])
     return d
