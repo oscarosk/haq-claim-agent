@@ -181,6 +181,10 @@ details.md summary{cursor:pointer;font-weight:600;font-size:18px}
 
 @media (max-width:1180px){.desk{grid-template-columns:260px minmax(0,1fr)}.rail{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
 @media (max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px 12px}.bar nav{margin-left:0;order:3;width:100%}.bar nav a{padding:4px 10px;font-size:15px}.lang{margin-left:auto}.facts{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:auto 1fr;gap:2px 14px}.work{padding:18px 16px 50px}.head h1{font-size:24px}.letter{padding:24px 20px}.desk{grid-template-columns:1fr}.inbox{border-right:0;border-bottom:1px solid var(--rule)}.docs{grid-template-columns:1fr 1fr}.sheet{padding:18px}.mark{font-size:15px}.margin-total{position:static;display:inline-block;margin-top:14px}.headline{grid-template-columns:1fr 1fr}.bar .who,.bar nav a:last-child{display:none}.msg{max-width:92%}.lt thead{display:none}.lt tbody{display:block}.lt tr.row{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid #eceff3}.lt tr.row td{padding:0;border:0}.lt tr.row td:nth-child(4){grid-column:1/-1;width:auto!important}.lt tr.why{display:block}.lt tr.why[hidden]{display:none}.lt tr.why td{display:block;padding:8px 0}table.plain{display:block;overflow-x:auto}body{overflow-x:hidden}}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin:22px 0}.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--graphite)}
+.calc .wide{grid-column:1/-1}.calc input{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--rule);border-radius:6px;background:#fff}.calc input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.before .limit{font-size:18px;margin:6px 0 10px}.before tr.w td{background:#fdf3f2}.before .fine{font-size:14px;color:var(--faint);margin-top:14px}
+@media (max-width:760px){.calc{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -188,6 +192,7 @@ details.md summary{cursor:pointer;font-weight:600;font-size:18px}
   <a class="brand" href="#c1_kavita"><b>Haq</b><span lang="hi">हक़</span></a>
   <nav aria-label="Main">
     <a href="#c1_kavita" id="nav-desk">Claims desk</a>
+    <a href="#before" id="nav-before">Before admission</a>
     <a href="#proof" id="nav-proof">How we know it works</a>
     <a href="https://haq-xd91.onrender.com">Try it live</a>
     <a href="https://github.com/oscarosk/haq-claim-agent">Code</a>
@@ -450,11 +455,41 @@ function proof(){
     ${order.filter(([k])=>E[k]).map(([k,n],i)=>`<details class="md" ${i<2?"open":""}><summary>${n}</summary>${md(E[k]).replace(/^<h1>.*?<\/h1>/,"")}</details>`).join("")}</div>`;
 }
 
+function before(){
+  $("#app").innerHTML = `<div class="proof before"><h1>Before admission: which room can you afford?</h1>
+    <p class="lede">Most short settlements start at the admission desk, when the family picks a room. If the room costs more than the policy’s daily limit, the insurer cuts the room and also most other charges in the same proportion. Enter the sum insured and the hospital’s room rates to see the effect before you choose. The rules are from the Go Digit Arogya Sanjeevani wording (room limit 2% of the sum insured a day, at most ₹5,000; pharmacy, consumables, implants and diagnostics are not cut).</p>
+    <form class="calc" onsubmit="return false">
+      <label>Sum insured (₹)<input id="b-si" type="number" min="50000" step="50000" value="300000"></label>
+      <label>Days in hospital<input id="b-days" type="number" min="1" value="4"></label>
+      <label>Doctors, OT and nursing (₹, estimate)<input id="b-prof" type="number" min="0" step="1000" value="60000"></label>
+      <label>Medicines, tests, consumables, implants (₹, estimate)<input id="b-ex" type="number" min="0" step="1000" value="40000"></label>
+      <label class="wide">Room rates the hospital offers (₹ a day, comma-separated)<input id="b-rooms" value="2500, 4500, 6000, 9000"></label>
+    </form>
+    <div id="b-out"></div>
+    <p class="fine">Estimates only. The policy’s 5% co-payment comes off every claim on top of this and is not included here. If the hospital charges the same for doctors and OT whatever the room (no differential billing), the policy allows no proportionate cut; ask the billing desk. Haq checks the actual bill after discharge.</p></div>`;
+  const draw = () => {
+    const v = id => Math.max(0, Number($(id).value) || 0);
+    const si = v("#b-si"), days = Math.max(1, v("#b-days")), prof = v("#b-prof"), ex = v("#b-ex");
+    const limit = Math.min(Math.round(si * 0.02), 5000);
+    const rooms = $("#b-rooms").value.split(/[,\s]+/).map(Number).filter(x => x > 0).sort((a, b) => a - b);
+    const rows = rooms.map(r => {
+      const ratio = r > limit ? limit / r : 1, bill = r * days + prof + ex;
+      const pay = Math.min(r, limit) * days + Math.round(prof * ratio) + ex, cut = bill - pay;
+      return `<tr class="${cut ? "w" : ""}"><td>₹${r.toLocaleString("en-IN")} a day</td><td class="n">${inr(bill)}</td><td class="n">${inr(pay)}</td>
+        <td class="n">${cut ? "<b>" + inr(cut) + "</b>" : "nothing"}</td><td>${cut ? `over the ₹${limit.toLocaleString("en-IN")} limit: doctors and OT paid at ${(ratio * 100).toFixed(0)}%` : "within the limit"}</td></tr>`;
+    }).join("");
+    $("#b-out").innerHTML = `<p class="limit">Your room limit: <b>${inr(limit)} a day</b>.</p>
+      <table class="plain"><tr><th>Room</th><th class="n">Bill</th><th class="n">Insurer pays (before co-pay)</th><th class="n">You pay extra</th><th>Why</th></tr>${rows}</table>`;
+  };
+  $$(".calc input").forEach(i => i.oninput = draw); draw();
+}
+
 function route(){
-  const h = location.hash.slice(1), isProof = h === "proof";
+  const h = location.hash.slice(1), isProof = h === "proof", isBefore = h === "before";
   $("#nav-proof").setAttribute("aria-current", isProof ? "page" : "false");
-  $("#nav-desk").setAttribute("aria-current", isProof ? "false" : "page");
-  if (isProof) proof(); else desk(h || D.cases[0].id);
+  $("#nav-before").setAttribute("aria-current", isBefore ? "page" : "false");
+  $("#nav-desk").setAttribute("aria-current", isProof || isBefore ? "false" : "page");
+  if (isProof) proof(); else if (isBefore) before(); else desk(h || D.cases[0].id);
   window.scrollTo(0,0);
 }
 $("#lb").onclick=()=>{$("#lb").style.display="none"};
