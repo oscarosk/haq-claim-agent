@@ -1,0 +1,186 @@
+{
+ "id": "b20_thomas",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Ancy Thomas (wife)",
+  "language": "en"
+ },
+ "patient": {
+  "name": "Thomas Mathew Kurian",
+  "age": 55,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Mar Elias Mission Hospital, Kottayam (fictional)",
+  "differential_billing": true,
+  "room_label": "Suite room (Rs 9,000/day)",
+  "bill_note": "Paid in full by patient. Hospital tariff: surgeon and OT charges vary by room category."
+ },
+ "insurer": {
+  "name": "Vembanad General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 500000,
+  "policy_no": "AS/2026/512840"
+ },
+ "admission": {
+  "admitted": "2026-01-12",
+  "discharged": "2026-01-15",
+  "department": "General Surgery",
+  "diagnosis": "Right direct inguinal hernia",
+  "procedure": "Laparoscopic totally extraperitoneal (TEP) hernia repair with polypropylene mesh",
+  "history": "Reducible swelling in right groin for 1 year, increasing on straining; dragging pain on lifting.",
+  "course": "Laparoscopic TEP repair with 15 x 15 cm polypropylene mesh on 12-01-2026 under GA. Uneventful recovery; discharged on POD 3.",
+  "doctor": "Dr. Jacob Varghese (fictional), MS, FMAS · Reg. No. TCMC-2009-41573",
+  "days": 3
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Suite room (3 days @ 9,000)",
+   "head": "room",
+   "amount": 27000,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "Surgeon & anaesthetist fees",
+   "head": "professional",
+   "amount": 36000
+  },
+  {
+   "id": "ot",
+   "description": "OT charges (laparoscopy)",
+   "head": "ot",
+   "amount": 22500
+  },
+  {
+   "id": "d",
+   "description": "Laboratory investigations & USG inguinal region",
+   "head": "diagnostics",
+   "amount": 4860
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy (as per itemised bill)",
+   "head": "pharmacy",
+   "amount": 8930
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables (trocars, tacker, sutures)",
+   "head": "consumables",
+   "amount": 9650
+  },
+  {
+   "id": "im",
+   "description": "Implant - Polypropylene mesh 15 x 15 cm",
+   "head": "implant",
+   "amount": 14500
+  },
+  {
+   "id": "n",
+   "description": "Laundry, toiletries & admission kit",
+   "head": "nonmedical",
+   "amount": 720
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Cefuroxime 1.5 g",
+   "qty": 4,
+   "rate": 240,
+   "amount": 960
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 6,
+   "rate": 62,
+   "amount": 372
+  },
+  {
+   "description": "Inj Ketorolac 30 mg",
+   "qty": 6,
+   "rate": 26,
+   "amount": 156
+  },
+  {
+   "description": "Inj Propofol 1% 20 ml",
+   "qty": 2,
+   "rate": 390,
+   "amount": 780
+  },
+  {
+   "description": "Inj Atracurium 25 mg",
+   "qty": 2,
+   "rate": 210,
+   "amount": 420
+  },
+  {
+   "description": "Ringer Lactate 500 ml",
+   "qty": 8,
+   "rate": 55,
+   "amount": 440
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 5802,
+   "amount": 5802
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-01-28",
+  "paid": {
+   "r": 27000,
+   "p": 36000,
+   "ot": 22500,
+   "d": 4860,
+   "ph": 8930,
+   "c": 9650,
+   "im": 0,
+   "n": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent eligibility 2% of SI i.e. Rs 10,000/day; actual Rs 9,000/day is within eligibility, hence no proportionate deduction. Mesh charges Rs 14,500 disallowed - polypropylene mesh is a surgical consumable/disposable not payable as per IRDAI non-medical items list. Laundry, toiletries and admission kit Rs 720 non-payable. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/352471",
+ "ip_no": "IP-26-02958",
+ "bill_no": "MEMH/IPB/26/00463",
+ "expected": {
+  "short_paid": 14500,
+  "policy_payable": 81168,
+  "policy_payable_lines": {
+   "r": 15000,
+   "p": 20000,
+   "ot": 12500,
+   "d": 4860,
+   "ph": 8930,
+   "c": 9650,
+   "im": 14500,
+   "n": 0
+  },
+  "recoverable": 13775,
+  "wrong_lines": {
+   "im": 14500
+  },
+  "correct_lines": [
+   "d",
+   "ph",
+   "c",
+   "n"
+  ],
+  "overpaid_lines": {
+   "r": 12000,
+   "p": 16000,
+   "ot": 10000
+  },
+  "working": "SI Rs 5,00,000 -> 2% = Rs 10,000/day but the clause caps it: room limit = min(10,000, 5,000) = Rs 5,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day' (Table of Benefits 'Sublimit for room'). The insurer forgot the cap. Actual Rs 9,000/day with differential billing, so Section C.I.1 Note 2 ('In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day') applies with ratio 5,000/9,000 = 5/9. Policy room r: 3 x 5,000 = 15,000 (insurer paid 27,000 - OVERPAID by 12,000). p 36,000 x 5/9 = 20,000 (paid 36,000 - overpaid 16,000). ot 22,500 x 5/9 = 12,500 (paid 22,500 - overpaid 10,000). Overpaid lines are not offset against underpaid lines (stated rule). d, ph, c exempt and paid in full (right). im polypropylene mesh Rs 14,500: a mesh is an implant (Note 2 exception (b) 'cost of implants and medical devices'); it does not appear in any Annexure-A list and C.I.1(iv) covers 'surgical appliances'. Payable in full; insurer paid 0, short 14,500. n laundry, toiletries, admission kit Rs 720: List I item 11 'LAUNDRY CHARGES', List II item 27 'ADMISSION KIT', List V toiletries (Not Payable) - correctly disallowed. Co-pay 5% per Claims clause 'c. Co-payment' ('Each and every claim under the Policy shall be subject to a Co-payment of 5% applicable to claim amount admissible and payable'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Note: the insurer's total payout exceeds the policy_payable total; the test is that the overpayment is not netted off. Totals: policy-admissible before co-pay Rs 85,440; 5% co-pay Rs 4,272; policy_payable Rs 81,168. Insurer admitted Rs 1,08,940 before co-pay, co-pay (5%) Rs 5,447, net paid Rs 1,03,493. short_paid Rs 14,500; recoverable = short_paid less 5% co-pay share = 14,500 - 725 = Rs 13,775 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

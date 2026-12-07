@@ -1,0 +1,175 @@
+{
+ "id": "b15_farida",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Imran Shaikh (son)",
+  "language": "hi"
+ },
+ "patient": {
+  "name": "Farida Begum Shaikh",
+  "age": 66,
+  "sex": "F"
+ },
+ "hospital": {
+  "name": "Deccan Crescent Hospital, Hyderabad (fictional)",
+  "differential_billing": true,
+  "room_label": "Twin sharing (Rs 3,500/day)",
+  "bill_note": "Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Golconda General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 300000,
+  "policy_no": "AS/2026/388104"
+ },
+ "admission": {
+  "admitted": "2026-06-11",
+  "discharged": "2026-06-14",
+  "department": "Obstetrics & Gynaecology",
+  "diagnosis": "Third-degree uterovaginal prolapse",
+  "procedure": "Vaginal hysterectomy with anterior and posterior colpoperineorrhaphy",
+  "history": "Mass descending per vaginum for 2 years, increasing; difficulty in micturition; post-menopausal for 14 years.",
+  "course": "Vaginal hysterectomy with pelvic floor repair on 11-06-2026 under spinal anaesthesia. Catheter removed on day 2, voiding well; discharged in stable condition.",
+  "doctor": "Dr. Sameena Quadri (fictional), MS (OBG) · Reg. No. TSMC-2008-40291",
+  "days": 3
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Twin sharing (3 days @ 3,500)",
+   "head": "room",
+   "amount": 10500,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "Surgeon & anaesthetist fees",
+   "head": "professional",
+   "amount": 32000
+  },
+  {
+   "id": "ot",
+   "description": "OT charges",
+   "head": "ot",
+   "amount": 16500
+  },
+  {
+   "id": "d",
+   "description": "Laboratory investigations, USG pelvis, histopathology",
+   "head": "diagnostics",
+   "amount": 6280
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy (as per itemised bill)",
+   "head": "pharmacy",
+   "amount": 8745
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables",
+   "head": "consumables",
+   "amount": 4320
+  },
+  {
+   "id": "n",
+   "description": "Admission kit, toiletries & adult diapers",
+   "head": "nonmedical",
+   "amount": 1060
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Ceftriaxone 1 g",
+   "qty": 6,
+   "rate": 185,
+   "amount": 1110
+  },
+  {
+   "description": "Inj Metronidazole 500 mg/100 ml",
+   "qty": 6,
+   "rate": 38,
+   "amount": 228
+  },
+  {
+   "description": "Inj Bupivacaine heavy 0.5% 4 ml",
+   "qty": 2,
+   "rate": 65,
+   "amount": 130
+  },
+  {
+   "description": "Inj Diclofenac 75 mg",
+   "qty": 6,
+   "rate": 18,
+   "amount": 108
+  },
+  {
+   "description": "Ringer Lactate 500 ml",
+   "qty": 10,
+   "rate": 55,
+   "amount": 550
+  },
+  {
+   "description": "Vaginal pack with povidone-iodine",
+   "qty": 2,
+   "rate": 120,
+   "amount": 240
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 6379,
+   "amount": 6379
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-06-26",
+  "paid": {
+   "r": 10500,
+   "p": 32000,
+   "ot": 16500,
+   "d": 6280,
+   "ph": 8745,
+   "c": 4320,
+   "n": 0
+  },
+  "copay_pct": 10,
+  "reason_given": "Admissible amount Rs 78,345 after disallowing non-medical items Rs 1,060 (admission kit, toiletries, diapers - Annexure-A). Co-payment of 10% i.e. Rs 7,835 deducted as the insured person is above 60 years of age at the time of hospitalisation. Net amount payable Rs 70,510."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/547762",
+ "ip_no": "IP-26-61903",
+ "bill_no": "DCH/IPB/26/05512",
+ "expected": {
+  "short_paid": 0,
+  "policy_payable": 74428,
+  "policy_payable_lines": {
+   "r": 10500,
+   "p": 32000,
+   "ot": 16500,
+   "d": 6280,
+   "ph": 8745,
+   "c": 4320,
+   "n": 0
+  },
+  "recoverable": 3918,
+  "wrong_lines": {},
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "d",
+   "ph",
+   "c",
+   "n"
+  ],
+  "copay_excess": 3918,
+  "working": "SI Rs 3,00,000 -> room limit = min(6,000, cap 5,000) = Rs 5,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day' (Table of Benefits 'Sublimit for room'); twin sharing Rs 3,500/day is within it, so no proportionate deduction. All medical lines (r, p, ot, d, ph, c) are payable in full and were paid in full. n (admission kit, toiletries, diapers) is non-payable: Annexure-A List II item 27 'ADMISSION KIT', List I item 17 'DIAPER OF ANY TYPE', List V toiletries - correctly disallowed. No line is underpaid, so line-wise short_paid = 0. The error is the co-payment: Claims clause 'c. Co-payment' ('Each and every claim under the Policy shall be subject to a Co-payment of 5% applicable to claim amount admissible and payable'; Table of Benefits 'Co Pay: 5% co pay on all claims') fixes a flat 5% on every claim; the policy wording contains no age-linked co-payment, so the insurer's 10% 'above 60 years' co-pay has no basis. Correct co-pay = 5% x 78,345 = 3,917.25 -> 3,917; insurer took 10% x 78,345 = 7,834.5 -> 7,835. Extra co-pay wrongly taken = 7,835 - 3,917 = Rs 3,918. For this case recoverable is defined as the extra co-pay (copay_excess) plus the line-wise recoverable (0) = Rs 3,918. Totals: policy-admissible before co-pay Rs 78,345; 5% co-pay Rs 3,917; policy_payable Rs 74,428. Insurer admitted Rs 78,345 before co-pay, co-pay (10%) Rs 7,835, net paid Rs 70,510."
+ }
+}

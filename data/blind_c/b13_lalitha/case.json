@@ -1,0 +1,176 @@
+{
+ "id": "b13_lalitha",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Karthik Subramanian (son)",
+  "language": "ta"
+ },
+ "patient": {
+  "name": "Lalitha Subramanian",
+  "age": 67,
+  "sex": "F"
+ },
+ "hospital": {
+  "name": "Srirangam Riverside Hospital, Tiruchirappalli (fictional)",
+  "differential_billing": true,
+  "room_label": "Single AC room (Rs 6,000/day); SICU Rs 9,000/day",
+  "bill_note": "Paid in full by patient. Hospital tariff: surgeon and OT charges vary by room category."
+ },
+ "insurer": {
+  "name": "Chola Mandala General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 200000,
+  "policy_no": "AS/2026/316642"
+ },
+ "admission": {
+  "admitted": "2026-08-20",
+  "discharged": "2026-08-25",
+  "department": "General Surgery",
+  "diagnosis": "Perforated duodenal ulcer with peritonitis",
+  "procedure": "Emergency exploratory laparotomy with omental patch (Graham) repair",
+  "history": "Sudden severe epigastric pain with vomiting for 10 hours; erect X-ray abdomen showed free gas under diaphragm; known NSAID use for knee pain.",
+  "course": "Emergency laparotomy on 20-08-2026 under GA; omental patch repair and peritoneal lavage. Post-op 2 days in SICU, then shifted to room. Drain removed day 4, discharged on soft diet.",
+  "doctor": "Dr. R. Venkatesan (fictional), MS (Gen Surg) · Reg. No. TNMC-2003-58219",
+  "days": 5
+ },
+ "bill": [
+  {
+   "id": "icu",
+   "description": "SICU charges (2 days @ 9,000)",
+   "head": "icu",
+   "amount": 18000,
+   "days": 2
+  },
+  {
+   "id": "r",
+   "description": "Room rent - Single AC (3 days @ 6,000)",
+   "head": "room",
+   "amount": 18000,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "Surgeon & anaesthetist fees",
+   "head": "professional",
+   "amount": 36000
+  },
+  {
+   "id": "ot",
+   "description": "OT charges",
+   "head": "ot",
+   "amount": 21000
+  },
+  {
+   "id": "d",
+   "description": "Laboratory investigations & Radiology - CT abdomen",
+   "head": "diagnostics",
+   "amount": 9400
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy (as per itemised bill)",
+   "head": "pharmacy",
+   "amount": 17630
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables",
+   "head": "consumables",
+   "amount": 6850
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Piperacillin-Tazobactam 4.5 g",
+   "qty": 12,
+   "rate": 520,
+   "amount": 6240
+  },
+  {
+   "description": "Inj Metronidazole 500 mg/100 ml",
+   "qty": 12,
+   "rate": 38,
+   "amount": 456
+  },
+  {
+   "description": "Inj Pantoprazole 80 mg",
+   "qty": 10,
+   "rate": 115,
+   "amount": 1150
+  },
+  {
+   "description": "Inj Tramadol 50 mg",
+   "qty": 8,
+   "rate": 22,
+   "amount": 176
+  },
+  {
+   "description": "Ringer Lactate 500 ml",
+   "qty": 20,
+   "rate": 55,
+   "amount": 1100
+  },
+  {
+   "description": "Inj Propofol 1% 20 ml",
+   "qty": 2,
+   "rate": 390,
+   "amount": 780
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 7728,
+   "amount": 7728
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-09-04",
+  "paid": {
+   "icu": 12000,
+   "r": 12000,
+   "p": 24000,
+   "ot": 14000,
+   "d": 9400,
+   "ph": 17630,
+   "c": 6850
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent eligibility Rs 4,000/day (2% of SI). Patient occupied Single AC room at Rs 6,000/day. Proportionate deduction of 66.67% applied on room-category-linked charges viz. SICU charges, surgeon/anaesthetist fees and OT charges. Pharmacy, consumables and investigations allowed in full. 5% co-payment deducted as per policy."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/662905",
+ "ip_no": "IP-26-38816",
+ "bill_no": "SRH/IPB/26/07741",
+ "expected": {
+  "short_paid": 6000,
+  "policy_payable": 96786,
+  "policy_payable_lines": {
+   "icu": 18000,
+   "r": 12000,
+   "p": 24000,
+   "ot": 14000,
+   "d": 9400,
+   "ph": 17630,
+   "c": 6850
+  },
+  "recoverable": 5700,
+  "wrong_lines": {
+   "icu": 6000
+  },
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "d",
+   "ph",
+   "c"
+  ],
+  "working": "SI Rs 2,00,000 -> room limit = min(2% x 2,00,000 = 4,000, cap 5,000) = Rs 4,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day' (Table of Benefits 'Sublimit for room'); ICU limit = min(5% x 2,00,000 = 10,000, cap 10,000) = Rs 10,000/day under Section C.I.1(ii) 'Intensive Care Unit (ICU)/ Intensive Cardiac Care Unit (ICCU) expenses up to 5% of sum insured subject to maximum of Rs. 10,000/- per day'. Room r: actual 6,000 > 4,000, so 3 x 4,000 = 12,000 (insurer right). The hospital follows differential billing, so Section C.I.1 Note 2 ('In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day') applies with ratio 4,000/6,000 = 2/3 to the room-linked heads: p 36,000 x 2/3 = 24,000 (right); ot 21,000 x 2/3 = 14,000 (right). Diagnostics, pharmacy and consumables exempt and paid in full (right). ICU icu: the SICU rate of Rs 9,000/day is within its own limit of Rs 10,000/day under C.I.1(ii), so the ICU charge is admissible in full, 2 x 9,000 = 18,000. The ICU charge is itself a capped rate head, not an 'other expense' to be scaled by the room ratio; Note 2 scales other expenses by the admissible-to-actual rate of the room/ICU actually exceeded, and the ICU rate was not exceeded. The insurer cut it to 12,000 (x 2/3), short by 6,000. Co-pay 5% per Claims clause 'c. Co-payment' ('Each and every claim under the Policy shall be subject to a Co-payment of 5% applicable to claim amount admissible and payable'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 1,01,880; 5% co-pay Rs 5,094; policy_payable Rs 96,786. Insurer admitted Rs 95,880 before co-pay, co-pay (5%) Rs 4,794, net paid Rs 91,086. short_paid Rs 6,000; recoverable = short_paid less 5% co-pay share = 6,000 - 300 = Rs 5,700 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

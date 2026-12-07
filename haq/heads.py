@@ -20,7 +20,7 @@ from haq.config import rules as _rules
 RERANK = _rules()["models"]["rerank"]
 
 KEYWORDS: list[tuple[Head, re.Pattern[str]]] = [
-    (Head.ICU, re.compile(r"\b(icu|iccu|nicu|intensive care)\b", re.I)),
+    (Head.ICU, re.compile(r"\b([smpnc]icu|icu|iccu|ccu|hdu|intensive care|critical care)\b", re.I)),
     (Head.ROOM, re.compile(r"\b(room|bed charges?|ward charges?|boarding)\b", re.I)),
     (Head.NURSING, re.compile(r"\bnursing\b", re.I)),
     (Head.PROFESSIONAL, re.compile(r"\b(surgeon|anaesthe|anesthe|consultant|doctor|visit|professional)\b", re.I)),

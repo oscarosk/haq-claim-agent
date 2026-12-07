@@ -1,0 +1,16 @@
+{
+  "case": "c2_meena",
+  "sealed_at": "2026-12-07T16:09:57+0000",
+  "inputs": {
+    "discharge_summary.pdf": "b93fd6729830bebc11690c206968581b7ac874a3af566b91780ca7038c357cd8",
+    "hospital_bill_photo.jpg": "b8764a0ff75500f8bc53952ce58fb559791234d08f99e20f9b857c73a37c45cb",
+    "pharmacy_bill_photo.jpg": "5ed2cd1cd2013069c35fc8cd1525413ef0f7a664c47b52f071f380d0b4eed7b6",
+    "settlement_letter.pdf": "15b2b2909de0441d1ff547a6d9614a1ad9acd806ababe71f46ca8ec0da193c68"
+  },
+  "outputs": {
+    "result.json": "4d9da84b5759356c27141ccf4e1cc713dd9dd61d4c91bd2b1df3defec001cc42",
+    "grievance_draft.md": "9aabcfc90ca59767730fe162cd5867d06657b11528ad081e430f0d23a2686292",
+    "ombudsman_draft.md": "ba1028ba35e88d4f393c6f053b3d47bb813279cc27b7a0496ed57e8d5a55f554"
+  },
+  "signature": "XkHKbQ/iLJJGdwebdyap09yljPx16+oYssZfKN/xHO8IZc+kTsgTrfVg4AmTe26PmfzAnNejH1F8+I/9tthACw=="
+}

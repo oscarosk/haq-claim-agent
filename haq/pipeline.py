@@ -26,12 +26,12 @@ from pathlib import Path
 from typing import Any
 
 from haq.config import rules
-from haq import heads, match, nppa, sie
+from haq import conditions, heads, match, nppa, sie
 from haq.hindi_numbers import parse_amounts
 from haq.messages import compose, inr
 from haq.policy_text import read_policy, verify_quote
 from haq.read import OCR_FALLBACK, Reading, read_any, read_photo
-from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions
+from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions, half_up
 from haq.tables import amount, find_header, tables
 
 log = logging.getLogger(__name__)
@@ -280,6 +280,16 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
                      "non_medical": "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"},
     )
     quotes_ok = all(verify_quote(q, wording) for q in (facts.room_quote, facts.proportionate_quote, facts.copay_quote) if q)
+    # Items the wording's own list makes payable under a condition (sterile gloves, up to 5 ECG electrodes, ...).
+    conds = conditions.read(wording)
+    stay = sum(l.days or 0 for l in lines if l.head in (Head.ROOM, Head.ICU)) or None
+    summary_text = readings["discharge_summary.pdf"].text if "discharge_summary.pdf" in readings else ""
+    for k, l in enumerate(lines):
+        cond = conds.get((l.irdai_item or "").upper()) if l.head == Head.NON_MEDICAL else None
+        if cond and conditions.payable(l.irdai_item, l.description, stay, summary_text):
+            lines[k] = replace(l, head=Head.CONSUMABLES, irdai_item=None,
+                               note=f"Payable: the policy's list of items says \"{l.irdai_item.title()} ({cond})\", and this line meets that condition")
+            classification[k].update({"head": Head.CONSUMABLES.value, "how": f"wording condition for {l.irdai_item}: {cond}"})
 
     pairs = _pair(bill_rows, settle_rows)
     insurer_paid = {f"L{i + 1}": (int(pairs[i]["approved"]) if i in pairs and pairs[i]["approved"] is not None else None)
@@ -306,6 +316,12 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     copay_expected = round(admitted * policy.copay_pct / 100)
     copay_check = {"policy_pct": policy.copay_pct, "insurer_deducted": copay_seen, "expected_on_insurer_admitted": copay_expected,
                    "ok": copay_seen is None and not policy.copay_pct or (copay_seen is not None and abs(copay_seen - copay_expected) <= 1)}
+    # An insurer that takes more than the policy's co-payment owes the difference (e.g. 10% for "age above 60" when the wording says 5%).
+    copay_excess = (copay_seen - copay_expected) if (copay_seen and policy.copay_pct and copay_seen > copay_expected + 1) else 0
+    copay_check["excess"] = copay_excess
+    if copay_excess:
+        audit.recoverable += copay_excess
+        copay_check["quote"] = facts.copay_quote
     if policy.copay_pct and copay_seen is None:
         audit.questions.append("The settlement letter does not show the co-payment amount; ask the insurer for the computation")
     net_paid = admitted - (copay_seen or 0)
@@ -347,11 +363,18 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
 
     # draft messages (facts from code, translated and guarded)
     msgs = []
+    claimable = bool(wrong or copay_excess)
     if wrong:
         english = family_summary(wrong, policy, paid_total, billed_total, audit.recoverable)
+        if copay_excess:
+            english += f" This includes Rs {inr(copay_excess)} of co-payment the insurer took above the {policy.copay_pct:g}% your policy sets."
         if audit.questions:
             english += (" Some lines could not be checked because the insurer's letter does not show them separately; "
                         "the letter also asks the insurer for its line-wise computation.")
+    elif copay_excess:
+        english = (f"The insurer paid Rs {inr(paid_total)} of the Rs {inr(billed_total)} bill. It admitted every line correctly, but it took "
+                   f"Rs {inr(copay_seen)} as co-payment. Your policy's co-payment is {policy.copay_pct:g}%, which is Rs {inr(copay_expected)}. "
+                   f"You can ask for Rs {inr(copay_excess)} back. I have prepared a letter to the insurer for you to check before anything is sent.")
     elif audit.questions:
         english = (f"The insurer paid Rs {inr(paid_total)} of Rs {inr(billed_total)}. I cannot check every deduction yet because the "
                    f"letter does not show some lines separately. I have drafted a request to the insurer for the line-wise computation.")
@@ -365,10 +388,10 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
                             family_lang, context=asked))
     result["messages"] = _jsonable(msgs)
     result["precedents"] = precedents(wrong) if wrong else None
-    result["grievance_draft"] = draft_grievance(result, facts, policy) if wrong else None
+    result["grievance_draft"] = draft_grievance(result, facts, policy) if claimable else None
     cj = case_dir / "case.json"
     g = (json.loads(cj.read_text()).get("grievance") or {}) if cj.exists() else {}
-    result["ombudsman_draft"] = draft_ombudsman(result, facts, policy, g, today) if wrong else None
+    result["ombudsman_draft"] = draft_ombudsman(result, facts, policy, g, today) if claimable else None
     result["approval"] = {"status": "waiting_for_family", "items": ["grievance_draft"] + [f"message_{i + 1}" for i in range(len(msgs))]}
     result["sie"] = sie.LEDGER.summary()
     result["seconds"] = round(time.time() - t0, 1)
@@ -438,7 +461,13 @@ def draft_grievance(result: dict, facts, policy: Policy) -> str:
     wrong = [l for l in a["lines"] if l["verdict"] == "wrong"]
     rows = "\n".join(
         f"| {l['description']} | {inr(l['billed'])} | {inr(l['insurer_paid'])} | {inr(l['policy_payable'])} | {inr(l['at_stake'])} |" for l in wrong)
-    if any("within the policy limit" in " ".join(l["reasons"]) for l in wrong):
+    cp = a["copay"]
+    copay_para = (f"\n\nThe settlement letter deducts Rs {inr(cp['insurer_deducted'])} as co-payment. The policy wording states: "
+                  f"\"{cp.get('quote')}\" On the admitted amount of Rs {inr(a['insurer_admitted'])} that is Rs {inr(cp['expected_on_insurer_admitted'])}, "
+                  f"so Rs {inr(cp['excess'])} was deducted in excess." if cp.get("excess") else "")
+    if not wrong:
+        ground, clause = "Every head was admitted as the policy allows, but the co-payment deducted is higher than the policy permits.", None
+    elif any("within the policy limit" in " ".join(l["reasons"]) for l in wrong):
         ground = (f"My room was charged within the policy limit of Rs {inr(policy.room_limit_per_day)} per day that applies to my sum insured "
                   f"of Rs {inr(policy.sum_insured)}. No proportionate deduction can therefore apply, but the following heads were reduced:")
         clause = facts.room_quote
@@ -447,7 +476,10 @@ def draft_grievance(result: dict, facts, policy: Policy) -> str:
                   f"it applies to. However, the following heads were also reduced proportionately:")
         clause = facts.proportionate_quote
     copay = (f"\n\nThe short payment is Rs {inr(a['short_paid_before_copay'])}; after the {policy.copay_pct:g}% co-payment under the policy, "
-             f"the balance due is Rs {inr(a['recoverable_from_insurer'])}." if policy.copay_pct else "")
+             f"Rs {inr(a['short_paid_before_copay'] - half_up(a['short_paid_before_copay'] * policy.copay_pct / 100))} is due on these heads."
+             if policy.copay_pct and wrong else "")
+    table = (f"| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n{rows}\n\n"
+             f"The policy wording states: \"{clause}\"{copay}" if wrong else "")
     ask = ("\n\nYour letter does not show every head separately, so I cannot check those deductions. "
            "Please send the line-wise computation and the reason for each deduction. Specifically: "
            + "; ".join(q.replace("The letter merges", "your letter merges").replace(" Ask the insurer for the line-wise computation.", "")
@@ -465,11 +497,7 @@ Dear Sir/Madam,
 
 My claim was settled for Rs {inr(a['insurer_paid'])} against a bill of Rs {inr(a['billed'])}. {ground}
 
-| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
-|---|---|---|---|---|
-{rows}
-
-The policy wording states: "{clause}"{copay}{ask}{_cite(result, False)}
+{table}{copay_para}{ask}{_cite(result, False)}
 
 I request payment of the balance of Rs {inr(a['recoverable_from_insurer'])} within the time allowed for grievances.
 
@@ -494,6 +522,17 @@ def draft_ombudsman(result: dict, facts, policy: Policy, grievance: dict, today:
         when = f"Not yet: the grievance letter must go to the insurer first, and the insurer then has {wait} days to reply."
     wrong = [l for l in a["lines"] if l["verdict"] == "wrong"]
     rows = "\n".join(f"| {l['description']} | {inr(l['billed'])} | {inr(l['insurer_paid'])} | {inr(l['policy_payable'])} | {inr(l['at_stake'])} |" for l in wrong)
+    cp = a["copay"]
+    facts5 = ("It reduced the following heads, which the policy does not allow to be reduced in this way:\n\n"
+              "| Head | Billed (Rs) | Admitted (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n" + rows + "\n"
+              if wrong else "")
+    if cp.get("excess"):
+        facts5 += (f"\nIt deducted Rs {inr(cp['insurer_deducted'])} as co-payment; the policy's {policy.copay_pct:g}% of the admitted amount is "
+                   f"Rs {inr(cp['expected_on_insurer_admitted'])}, so Rs {inr(cp['excess'])} was taken in excess.\n")
+    loss = (f"Rs {inr(a['short_paid_before_copay'])} short paid on the heads above" + (f", which is Rs {inr(a['short_paid_before_copay'] - half_up(a['short_paid_before_copay'] * policy.copay_pct / 100))} after the {policy.copay_pct:g}% co-payment" if policy.copay_pct else "") if wrong else "")
+    if cp.get("excess"):
+        loss += ("; " if loss else "") + f"Rs {inr(cp['excess'])} of excess co-payment"
+    loss += f". Total due: Rs {inr(a['recoverable_from_insurer'])}."
     return f"""COMPLAINT TO THE INSURANCE OMBUDSMAN (Insurance Ombudsman Rules, 2017, Rule 14)
 Status: {when}
 File at the Ombudsman office for the policyholder's area, or online through the Council for Insurance Ombudsmen. Filing is free.
@@ -502,15 +541,11 @@ File at the Ombudsman office for the policyholder's area, or online through the 
 2. Insurer: {ref('insurer')}, [branch or office that settled the claim]
 3. Policy {ref('policy_no')} (wording {facts.uin}); claim {ref('claim_no')}; hospitalisation {ref('admitted')} to {ref('discharged')}
 4. Ground of complaint: partial repudiation of a claim (Rule 13(1)(b)).
-5. Facts: the insurer admitted Rs {inr(a['insurer_admitted'])} of a bill of Rs {inr(a['billed'])} and paid Rs {inr(a['insurer_paid'])} after the co-payment, by its settlement letter dated {ref('letter_date')}. It reduced the following heads, which the policy does not allow to be reduced in this way:
-
-| Head | Billed (Rs) | Admitted (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
-|---|---|---|---|---|
-{rows}
+5. Facts: the insurer admitted Rs {inr(a['insurer_admitted'])} of a bill of Rs {inr(a['billed'])} and paid Rs {inr(a['insurer_paid'])} after the co-payment, by its settlement letter dated {ref('letter_date')}. {facts5}
 
 {_cite(result, True).strip()}
 
-6. Nature and extent of loss: Rs {inr(a['short_paid_before_copay'])} short paid; Rs {inr(a['recoverable_from_insurer'])} after the {policy.copay_pct:g}% co-payment.
+6. Nature and extent of loss: {loss}
 7. Relief sought: direct the insurer to pay Rs {inr(a['recoverable_from_insurer'])}, with interest as the regulations allow for delay.
 8. Grievance to the insurer: {('made on ' + sent.strftime('%d %B %Y') + '; copy attached') if sent else '[date; copy attached]'}. Insurer's reply: [none / date and copy].
 9. Declaration: the same matter is not pending before, and has not been decided by, any court, consumer forum or arbitrator.

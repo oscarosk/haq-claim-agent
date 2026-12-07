@@ -3,7 +3,7 @@
 - **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
 - **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
 - **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi (or 11 other Indian languages), asks when a document or a voice note is unclear, and drafts the grievance to the insurer and the Ombudsman complaint, citing real published Ombudsman awards it finds on SIE, and holds the complaint until the 30-day rule allows it. Each case's documents and outputs are sealed with a signature anyone can verify. Nothing is sent until a person approves it. Every case also produces structured JSON.
-- **Proof:** On **10 blind claims written by a separate agent that never saw Haq's code**, Haq gets **8/10 exact to the rupee** (2/10 on the first run; the two fixes and the two remaining misses are written up). The 5 demo cases are exact under two real policy wordings, and the answers change correctly when the wording changes (10/10). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
+- **Proof:** On **20 blind claims in two sets, written by separate agents that never saw Haq's code**, Haq gets **16/20 exact to the rupee**, and two more are within ₹1. First runs scored 2/10 and 5/10; every fix and every remaining miss is written up. The 5 demo cases are exact under two real policy wordings, and the answers change correctly when the wording changes (10/10). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
 
 Superlinked has permission to republish this project as an example.
 
@@ -89,6 +89,10 @@ What we learned:
 - **A frontier baseline caught a rule we had missed.** Sonnet's first answers differed from ours by exactly 5%. Arogya Sanjeevani has a mandatory 5% co-payment. Haq now reads it from the wording and tests for it. With our first, looser question, Opus applied the co-pay in only 1 of 4 cases. With the sharper question, both frontier models match Haq.
 - **We do not claim to beat a frontier model on clean synthetic documents.** What Haq gives instead: every rupee comes from code you can read, every cited clause is verified word for word, the same input gives the same answer, and it runs on open models that can be self-hosted. That last point matters for a family's medical records.
 - **The small LLM should not do the maths.** It priced rooms at the cap even when the room cost less, and it ignored the co-pay. Its 8k context cannot hold the wording anyway.
+
+### Blind held-out set C ([`eval/blind_c/`](eval/blind_c/RESULTS.md))
+
+Ten more claims, written later by a new agent to try what set B did not: ICU caps, a 10% co-payment where the policy says 5%, conditionally payable items (sterile gloves, ECG electrodes, LS belt) and rounding traps. **5/10 on the first run, 8/10 after three fixes taken from the wording; the two misses are ₹1 each.** Set B and the demo cases did not change.
 
 ### Blind held-out set ([`eval/blind/`](eval/blind/RESULTS.md))
 

@@ -1,0 +1,211 @@
+{
+ "id": "b16_suresh",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Shwetha Gowda (wife)",
+  "language": "kn"
+ },
+ "patient": {
+  "name": "Suresh Gowda",
+  "age": 49,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Nandi Hills Surgical Hospital, Mysuru (fictional)",
+  "differential_billing": true,
+  "room_label": "Semi-private room (Rs 5,000/day)",
+  "bill_note": "Paid in full by patient. Consumables billed item-wise."
+ },
+ "insurer": {
+  "name": "Kaveri Basin General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 400000,
+  "policy_no": "AS/2026/402268"
+ },
+ "admission": {
+  "admitted": "2026-05-18",
+  "discharged": "2026-05-21",
+  "department": "General Surgery",
+  "diagnosis": "Acute appendicitis",
+  "procedure": "Laparoscopic appendicectomy",
+  "history": "Periumbilical pain shifting to right iliac fossa for 1 day with fever and vomiting; USG showed inflamed non-compressible appendix 9 mm.",
+  "course": "Laparoscopic appendicectomy on 18-05-2026 under GA. Catheterised peri-operatively. Uneventful recovery; discharged on POD 3.",
+  "doctor": "Dr. Nagendra Prasad (fictional), MS · Reg. No. KMC-2010-77215",
+  "days": 3
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Semi-private (3 days @ 5,000)",
+   "head": "room",
+   "amount": 15000,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "Surgeon & anaesthetist fees",
+   "head": "professional",
+   "amount": 28000
+  },
+  {
+   "id": "ot",
+   "description": "OT charges (laparoscopy)",
+   "head": "ot",
+   "amount": 15500
+  },
+  {
+   "id": "d",
+   "description": "Laboratory investigations, USG abdomen, histopathology",
+   "head": "diagnostics",
+   "amount": 5640
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy (as per itemised bill)",
+   "head": "pharmacy",
+   "amount": 7385
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables (trocars, endo-loop, sutures)",
+   "head": "consumables",
+   "amount": 6900
+  },
+  {
+   "id": "c2",
+   "description": "Sterile surgical gloves (30 pairs @ 64)",
+   "head": "consumables",
+   "amount": 1920
+  },
+  {
+   "id": "c3",
+   "description": "ECG electrodes (5 nos @ 45)",
+   "head": "consumables",
+   "amount": 225
+  },
+  {
+   "id": "c4",
+   "description": "Urine bag (3 nos @ 120)",
+   "head": "consumables",
+   "amount": 360
+  },
+  {
+   "id": "n",
+   "description": "Registration & file opening charges",
+   "head": "nonmedical",
+   "amount": 600
+  },
+  {
+   "id": "n2",
+   "description": "Telephone & television charges",
+   "head": "nonmedical",
+   "amount": 450
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Ceftriaxone 1 g",
+   "qty": 6,
+   "rate": 185,
+   "amount": 1110
+  },
+  {
+   "description": "Inj Metronidazole 500 mg/100 ml",
+   "qty": 6,
+   "rate": 38,
+   "amount": 228
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 6,
+   "rate": 62,
+   "amount": 372
+  },
+  {
+   "description": "Inj Propofol 1% 20 ml",
+   "qty": 2,
+   "rate": 390,
+   "amount": 780
+  },
+  {
+   "description": "Inj Atracurium 25 mg",
+   "qty": 2,
+   "rate": 210,
+   "amount": 420
+  },
+  {
+   "description": "Ringer Lactate 500 ml",
+   "qty": 8,
+   "rate": 55,
+   "amount": 440
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 4035,
+   "amount": 4035
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-06-02",
+  "paid": {
+   "r": 15000,
+   "p": 28000,
+   "ot": 15500,
+   "d": 5640,
+   "ph": 7385,
+   "c": 6900,
+   "c2": 0,
+   "c3": 0,
+   "c4": 0,
+   "n": 0,
+   "n2": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent within eligibility. Deductions: Rs 2,505 towards gloves, ECG electrodes and urine bags - non-payable consumables as per IRDAI list of non-medical expenses; Rs 600 registration/file charges and Rs 450 telephone/TV charges - non-payable. 5% co-payment deducted on admissible amount."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/503381",
+ "ip_no": "IP-26-27562",
+ "bill_no": "NHS/IPB/26/40927",
+ "expected": {
+  "short_paid": 2505,
+  "policy_payable": 76883,
+  "policy_payable_lines": {
+   "r": 15000,
+   "p": 28000,
+   "ot": 15500,
+   "d": 5640,
+   "ph": 7385,
+   "c": 6900,
+   "c2": 1920,
+   "c3": 225,
+   "c4": 360,
+   "n": 0,
+   "n2": 0
+  },
+  "recoverable": 2380,
+  "wrong_lines": {
+   "c2": 1920,
+   "c3": 225,
+   "c4": 360
+  },
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "d",
+   "ph",
+   "c",
+   "n",
+   "n2"
+  ],
+  "working": "SI Rs 4,00,000 -> 2% = 8,000, capped: room limit = Rs 5,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day' (Table of Benefits 'Sublimit for room'). Semi-private Rs 5,000/day equals the limit (does not exceed it), so Note 2 is not triggered; r, p, ot, d, ph, c payable in full and paid in full (right). c2 sterile gloves Rs 1,920: Annexure-A List I item 56 'GLOVES (Sterilized Gloves Payable / Unsterilized Gloves not payable)' -> payable (only examination/paper gloves are in List V). c3 ECG electrodes, 5 nos, Rs 225: List I item 55 'ECG ELECTRODES (Upto 5 electrodes are required for every case visiting OT or ICU ...)' -> payable. c4 urine bags, 3 nos over a 3-day stay, Rs 360: List IV item 18 'URINE BAG (Payable where medically necessary till a reasonable cost - maximum 1 per 24 hrs)' -> payable. The insurer disallowed all three as non-payable, short 1,920 + 225 + 360 = 2,505. n registration & file opening Rs 600: List IV item 1 and List II item 34 (Not Payable) - correctly disallowed. n2 telephone & TV Rs 450: List I item 14 'TELEPHONE CHARGES (Not Payable)' and item 22 'Television Charges (Payable Under Room Charges Not if separately levied)' - correctly disallowed. Co-pay 5% per Claims clause 'c. Co-payment' ('Each and every claim under the Policy shall be subject to a Co-payment of 5% applicable to claim amount admissible and payable'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 80,930; 5% co-pay Rs 4,047; policy_payable Rs 76,883. Insurer admitted Rs 78,425 before co-pay, co-pay (5%) Rs 3,921, net paid Rs 74,504. short_paid Rs 2,505; recoverable = short_paid less 5% co-pay share = 2,505 - 125 = Rs 2,380 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

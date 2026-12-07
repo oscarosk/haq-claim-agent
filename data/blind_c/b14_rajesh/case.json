@@ -1,0 +1,175 @@
+{
+ "id": "b14_rajesh",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Neha Agarwal (daughter)",
+  "language": "hi"
+ },
+ "patient": {
+  "name": "Rajesh Agarwal",
+  "age": 63,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Aravali Orthopaedic & Joint Care Hospital, Jaipur (fictional)",
+  "differential_billing": true,
+  "room_label": "Deluxe room (Rs 8,000/day)",
+  "bill_note": "Paid in full by patient. Hospital tariff: surgeon and OT charges vary by room category; implant billed at MRP as per sticker."
+ },
+ "insurer": {
+  "name": "Rajputana General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 1000000,
+  "policy_no": "AS/2026/1003385"
+ },
+ "admission": {
+  "admitted": "2026-07-06",
+  "discharged": "2026-07-10",
+  "department": "Orthopaedics",
+  "diagnosis": "Primary osteoarthritis right knee (Kellgren-Lawrence grade IV)",
+  "procedure": "Right total knee replacement (cemented, posterior-stabilised)",
+  "history": "Bilateral knee pain, right worse, for 6 years; failed conservative management; varus deformity and restricted walking distance.",
+  "course": "Right TKR on 07-07-2026 under spinal anaesthesia. Mobilised with walker on POD 1, CPM started. Wound healthy, discharged on POD 3.",
+  "doctor": "Dr. Vikram Singh Shekhawat (fictional), MS (Ortho) · Reg. No. RMC-2005-17733",
+  "days": 4
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Deluxe room (4 days @ 8,000)",
+   "head": "room",
+   "amount": 32000,
+   "days": 4
+  },
+  {
+   "id": "p",
+   "description": "Surgeon, assistant surgeon & anaesthetist fees",
+   "head": "professional",
+   "amount": 84000
+  },
+  {
+   "id": "ot",
+   "description": "OT charges (incl. C-arm)",
+   "head": "ot",
+   "amount": 44000
+  },
+  {
+   "id": "d",
+   "description": "Laboratory investigations, X-ray knee, ECG, 2D Echo",
+   "head": "diagnostics",
+   "amount": 9500
+  },
+  {
+   "id": "im",
+   "description": "Implant - Total knee prosthesis (cemented, PS)",
+   "head": "implant",
+   "amount": 118000
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy (as per itemised bill)",
+   "head": "pharmacy",
+   "amount": 21640
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables (bone cement, drapes, sutures)",
+   "head": "consumables",
+   "amount": 13900
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Cefuroxime 1.5 g",
+   "qty": 6,
+   "rate": 240,
+   "amount": 1440
+  },
+  {
+   "description": "Inj Tranexamic acid 500 mg",
+   "qty": 4,
+   "rate": 75,
+   "amount": 300
+  },
+  {
+   "description": "Inj Enoxaparin 40 mg",
+   "qty": 4,
+   "rate": 395,
+   "amount": 1580
+  },
+  {
+   "description": "Inj Bupivacaine heavy 0.5% 4 ml",
+   "qty": 2,
+   "rate": 65,
+   "amount": 130
+  },
+  {
+   "description": "Inj Paracetamol 1 g/100 ml IV",
+   "qty": 8,
+   "rate": 145,
+   "amount": 1160
+  },
+  {
+   "description": "Tab Etoricoxib 90 mg",
+   "qty": 10,
+   "rate": 18,
+   "amount": 180
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 16850,
+   "amount": 16850
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-07-23",
+  "paid": {
+   "r": 20000,
+   "p": 52500,
+   "ot": 27500,
+   "d": 5938,
+   "im": 73750,
+   "ph": 21640,
+   "c": 13900
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent capped at Rs 5,000/day as per policy (2% of SI subject to maximum Rs 5,000/day); actual Rs 8,000/day. Proportionate deduction @ 62.5% applied on all associated charges including implant and investigation charges, as these are linked to room category as per hospital tariff. Pharmacy and consumables allowed as per actuals. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/590317",
+ "ip_no": "IP-26-55190",
+ "bill_no": "AOJ/IPB/26/22045",
+ "expected": {
+  "short_paid": 47812,
+  "policy_payable": 249888,
+  "policy_payable_lines": {
+   "r": 20000,
+   "p": 52500,
+   "ot": 27500,
+   "d": 9500,
+   "im": 118000,
+   "ph": 21640,
+   "c": 13900
+  },
+  "recoverable": 45421,
+  "wrong_lines": {
+   "d": 3562,
+   "im": 44250
+  },
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "ph",
+   "c"
+  ],
+  "working": "SI Rs 10,00,000 -> 2% = Rs 20,000/day, but the room limit is capped: min(20,000, 5,000) = Rs 5,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day' (Table of Benefits 'Sublimit for room'). Actual Rs 8,000/day with differential billing, so Section C.I.1 Note 2 ('In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day') applies with ratio 5,000/8,000 = 0.625. Room r: 4 x 5,000 = 20,000 (right). p 84,000 x 0.625 = 52,500 (right). ot 44,000 x 0.625 = 27,500 (right). Diagnostics d 9,500 is exempt under Note 2 exception (c) 'cost of diagnostics' -> payable 9,500; insurer paid 9,500 x 0.625 = 5,937.5 -> 5,938, short 3,562. Implant im 1,18,000 is exempt under Note 2 exception (b) 'cost of implants and medical devices' -> payable 1,18,000; insurer paid 73,750, short 44,250. The insurer's claim that these vary with room category is not a ground the policy recognises: the exceptions are absolute. Pharmacy and consumables exempt under exception (a), paid in full (right). Short 3,562 + 44,250 = 47,812. Co-pay 5% per Claims clause 'c. Co-payment' ('Each and every claim under the Policy shall be subject to a Co-payment of 5% applicable to claim amount admissible and payable'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 2,63,040; 5% co-pay Rs 13,152; policy_payable Rs 2,49,888. Insurer admitted Rs 2,15,228 before co-pay, co-pay (5%) Rs 10,761, net paid Rs 2,04,467. short_paid Rs 47,812; recoverable = short_paid less 5% co-pay share = 47,812 - 2,391 = Rs 45,421 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

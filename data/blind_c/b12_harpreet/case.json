@@ -1,0 +1,191 @@
+{
+ "id": "b12_harpreet",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Gurleen Kaur Sandhu (daughter)",
+  "language": "pa"
+ },
+ "patient": {
+  "name": "Harpreet Singh Sandhu",
+  "age": 58,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Satluj Heart & Multispeciality Hospital, Ludhiana (fictional)",
+  "differential_billing": false,
+  "room_label": "Twin sharing (Rs 4,500/day); ICCU Rs 14,000/day",
+  "bill_note": "Paid in full by patient. Hospital follows a single tariff: doctor fees, cath-lab and investigation charges are the same for all room categories (tariff sheet attached)."
+ },
+ "insurer": {
+  "name": "Panchnad General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 500000,
+  "policy_no": "AS/2026/507731"
+ },
+ "admission": {
+  "admitted": "2026-10-02",
+  "discharged": "2026-10-07",
+  "department": "Cardiology",
+  "diagnosis": "Acute inferior wall ST-elevation myocardial infarction",
+  "procedure": "Primary PTCA with drug-eluting stent to RCA",
+  "history": "Sudden retrosternal chest pain with sweating for 2 hours; ECG showed ST elevation in II, III, aVF; Trop-I elevated.",
+  "course": "Taken up for primary PTCA on 02-10-2026; single DES to proximal RCA. Monitored in ICCU for 3 days, shifted to ward, discharged in stable condition.",
+  "doctor": "Dr. Manpreet Gill (fictional), DM (Cardiology) · Reg. No. PMC-2006-21754",
+  "days": 5
+ },
+ "bill": [
+  {
+   "id": "icu",
+   "description": "ICCU charges (3 days @ 14,000)",
+   "head": "icu",
+   "amount": 42000,
+   "days": 3
+  },
+  {
+   "id": "r",
+   "description": "Room rent - Twin sharing (2 days @ 4,500)",
+   "head": "room",
+   "amount": 9000,
+   "days": 2
+  },
+  {
+   "id": "p",
+   "description": "Cardiologist, interventional cardiologist & consultant fees",
+   "head": "professional",
+   "amount": 48000
+  },
+  {
+   "id": "ot",
+   "description": "Cath lab charges (PTCA)",
+   "head": "ot",
+   "amount": 38000
+  },
+  {
+   "id": "d",
+   "description": "Laboratory investigations, Trop-I, serial ECG, 2D Echo",
+   "head": "diagnostics",
+   "amount": 11600
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy (as per itemised bill)",
+   "head": "pharmacy",
+   "amount": 28450
+  },
+  {
+   "id": "c",
+   "description": "Cath lab consumables (guide catheter, guidewire, balloon, sheath)",
+   "head": "consumables",
+   "amount": 31200
+  },
+  {
+   "id": "im",
+   "description": "Implant - DES stent (Everolimus 3.0 x 28 mm)",
+   "head": "implant",
+   "amount": 72000
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Heparin 5000 IU/ml 5 ml",
+   "qty": 4,
+   "rate": 310,
+   "amount": 1240
+  },
+  {
+   "description": "Tab Ticagrelor 90 mg",
+   "qty": 20,
+   "rate": 48,
+   "amount": 960
+  },
+  {
+   "description": "Tab Aspirin 75 mg",
+   "qty": 30,
+   "rate": 2,
+   "amount": 60
+  },
+  {
+   "description": "Tab Atorvastatin 80 mg",
+   "qty": 15,
+   "rate": 32,
+   "amount": 480
+  },
+  {
+   "description": "Inj Eptifibatide 75 mg/100 ml",
+   "qty": 2,
+   "rate": 4850,
+   "amount": 9700
+  },
+  {
+   "description": "Iohexol contrast 350 mg/ml 100 ml",
+   "qty": 2,
+   "rate": 2150,
+   "amount": 4300
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 8,
+   "rate": 62,
+   "amount": 496
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 11214,
+   "amount": 11214
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-10-19",
+  "paid": {
+   "icu": 30000,
+   "r": 9000,
+   "p": 34286,
+   "ot": 27143,
+   "d": 11600,
+   "ph": 28450,
+   "c": 31200,
+   "im": 72000
+  },
+  "copay_pct": 5,
+  "reason_given": "ICCU charges admissible at Rs 10,000/day (5% of SI subject to maximum Rs 10,000/day) against actual Rs 14,000/day; Rs 12,000 deducted. Consequently proportionate deduction @ 71.43% (10,000/14,000) applied on professional and cath lab charges as per policy terms and conditions. Pharmacy, consumables, implant and investigations allowed as per actuals. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/718530",
+ "ip_no": "IP-26-90244",
+ "bill_no": "SHM/IP/26/12087",
+ "expected": {
+  "short_paid": 24571,
+  "policy_payable": 254837,
+  "policy_payable_lines": {
+   "icu": 30000,
+   "r": 9000,
+   "p": 48000,
+   "ot": 38000,
+   "d": 11600,
+   "ph": 28450,
+   "c": 31200,
+   "im": 72000
+  },
+  "recoverable": 23342,
+  "wrong_lines": {
+   "p": 13714,
+   "ot": 10857
+  },
+  "correct_lines": [
+   "icu",
+   "r",
+   "d",
+   "ph",
+   "c",
+   "im"
+  ],
+  "working": "SI Rs 5,00,000 -> ICU limit = min(5% x 5,00,000 = 25,000, cap 10,000) = Rs 10,000/day under Section C.I.1(ii) 'Intensive Care Unit (ICU)/ Intensive Cardiac Care Unit (ICCU) expenses up to 5% of sum insured subject to maximum of Rs. 10,000/- per day'; room limit = min(2% x 5,00,000 = 10,000, cap 5,000) = Rs 5,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day' (Table of Benefits 'Sublimit for room'). ICCU icu: 3 x 10,000 = 30,000 (insurer right). Room r: Rs 4,500/day is within Rs 5,000, so 9,000 in full (right). Although the ICCU rate exceeds its limit, the hospital does not follow differential billing (single tariff, differential_billing = false), so under Section C.I.1 Note 3 ('Proportionate deductions will not apply in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category') no proportionate deduction may be applied to any other head. Professional p 48,000 and cath lab ot 38,000 are payable in full; the insurer applied 10/14 (p 48,000 x 10/14 = 34,285.71 -> 34,286; ot 38,000 x 10/14 = 27,142.86 -> 27,143), short by 13,714 + 10,857 = 24,571. Diagnostics, pharmacy, consumables and the DES implant were paid in full (right; they are in any case exempt under Section C.I.1 Note 2 ('In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day')). Co-pay 5% per Claims clause 'c. Co-payment' ('Each and every claim under the Policy shall be subject to a Co-payment of 5% applicable to claim amount admissible and payable'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 2,68,250; 5% co-pay Rs 13,413; policy_payable Rs 2,54,837. Insurer admitted Rs 2,43,679 before co-pay, co-pay (5%) Rs 12,184, net paid Rs 2,31,495. short_paid Rs 24,571; recoverable = short_paid less 5% co-pay share = 24,571 - 1,229 = Rs 23,342 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

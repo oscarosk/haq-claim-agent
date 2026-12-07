@@ -32,6 +32,11 @@ class Head(str, Enum):
     OTHER = "other"                  # anything else the hospital bills
 
 
+def half_up(x: float) -> int:
+    """Round half up, as claim computations do (Python's round() sends 2,252.5 to 2,252)."""
+    return int(x + 0.5) if x >= 0 else -int(-x + 0.5)
+
+
 @dataclass
 class BillLine:
     id: str
@@ -41,6 +46,7 @@ class BillLine:
     days: int | None = None           # for room / ICU lines
     irdai_item: str | None = None     # matched IRDAI non-payable item, if any
     match_confidence: float | None = None
+    note: str | None = None           # why the head was set, when it is not the plain reading (e.g. a wording condition)
 
 
 @dataclass
@@ -152,7 +158,7 @@ def expected_settlement(bill: list[BillLine], policy: Policy) -> Settlement:
             reasons.append(f"Non-payable: matches IRDAI item '{line.irdai_item or line.description}'")
             clauses.append(policy.clause_refs.get("non_medical", "IRDAI non-medical items list"))
         elif apply_ratio and line.head not in policy.proportionate_excluded:
-            payable = round(line.amount * ratio)
+            payable = half_up(line.amount * ratio)
             reasons.append(f"Proportionate deduction at {ratio:.4f} because the room cap was exceeded")
             clauses.append(policy.clause_refs.get("proportionate", "proportionate deduction clause"))
         elif apply_ratio and line.head in policy.proportionate_excluded:
@@ -160,13 +166,15 @@ def expected_settlement(bill: list[BillLine], policy: Policy) -> Settlement:
             clauses.append(policy.clause_refs.get("proportionate", "proportionate deduction clause"))
         else:
             reasons.append("Payable in full")
+        if line.note:
+            reasons.insert(0, line.note)
         results[line.id] = LineResult(line.id, line.description, line.head, line.amount, payable, reasons, clauses)
 
     ordered = [results[l.id] for l in bill]
     total_billed = sum(r.billed for r in ordered)
     total_payable = sum(r.payable for r in ordered)
     if policy.copay_pct:
-        cut = round(total_payable * policy.copay_pct / 100)
+        cut = half_up(total_payable * policy.copay_pct / 100)
         notes.append(f"Co-pay {policy.copay_pct}% deducted: ₹{cut:,}")
         total_payable -= cut
     if total_payable > policy.sum_insured:
@@ -227,5 +235,5 @@ def audit_deductions(
     insurer_total = sum(v for v in insurer_paid.values() if v is not None)
     short = sum(l.at_stake for l in out)
     # Line amounts in a settlement letter are admitted amounts; the co-pay comes off the total.
-    recoverable = round(short * (1 - policy.copay_pct / 100))
+    recoverable = short - half_up(short * policy.copay_pct / 100)
     return Audit(out, s, insurer_total, recoverable, questions, short)
