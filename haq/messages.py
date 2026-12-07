@@ -44,18 +44,29 @@ def _sentences(text: str) -> list[str]:
     return [p for p in parts if p]
 
 
+GLOSSARY = ("Write 'policy' as 'पॉलिसी', 'insurer' as 'बीमा कंपनी', 'consumables' as 'कंज्यूमेबल्स' "
+            "and 'Ombudsman' as 'बीमा लोकपाल'.")
+
+
+def _ask(text: str, lang: str) -> str:
+    r = sie.call("chat_completions", TRANSLATE,
+                 [{"role": "user", "content": f"Translate the following text into {LANG_NAMES[lang]}. "
+                                              f"Keep every number exactly as written. {GLOSSARY} "
+                                              f"Use everyday spoken {LANG_NAMES[lang]}. Output only the translation.\n\n{text}"}],
+                 max_completion_tokens=700, temperature=0.0)
+    return r["choices"][0]["message"]["content"].strip()
+
+
 def translate(english: str, lang: str) -> str:
+    """One call per message; if a sentence goes missing (madlad400 did this), redo it sentence by sentence."""
     if lang == "en":
         return english
-    out = []
-    for s in _sentences(english):
-        r = sie.call("chat_completions", TRANSLATE,
-                     [{"role": "user", "content": f"Translate the following text into {LANG_NAMES[lang]}. "
-                                                  f"Keep every number exactly as written. Write 'policy' as 'पॉलिसी' and 'insurer' as 'बीमा कंपनी'. "
-                                                  f"Use everyday spoken {LANG_NAMES[lang]}. Output only the translation.\n\n{s}"}],
-                     max_completion_tokens=400, temperature=0.0)
-        out.append(r["choices"][0]["message"]["content"].strip())
-    return " ".join(out)
+    whole = _ask(english, lang)
+    n_src = len(_sentences(english))
+    n_out = len([x for x in re.split(r"[।.?!]+", whole) if x.strip()])
+    if n_out >= n_src and _numbers(whole) == _numbers(english):
+        return whole
+    return " ".join(_ask(s, lang) for s in _sentences(english))
 
 
 def guard(text: str, context: str = "Please check my health insurance claim.") -> str:

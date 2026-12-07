@@ -35,6 +35,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _jsonable(x: Any) -> Any:
+    from enum import Enum
+    if isinstance(x, Enum):
+        return x.value
     if is_dataclass(x):
         return {k: _jsonable(v) for k, v in asdict(x).items()}
     if isinstance(x, dict):

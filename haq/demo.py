@@ -1,0 +1,90 @@
+"""Run demo case 1 end to end: the claim audit plus the family's six follow-up voice notes.
+
+    python -m haq.demo
+
+Writes runs/<timestamp>/c1_kavita/: result.json, thread.json, thread.md, grievance_draft.md, sie_calls.json.
+Uses the SIE cache, so a rerun of the same inputs costs no credits.
+"""
+
+from __future__ import annotations
+
+import json
+import time
+from dataclasses import asdict
+from datetime import date
+from pathlib import Path
+
+from haq import sie
+from haq.conversation import handle
+from haq.pipeline import ROOT, run_case, save
+from haq.messages import inr
+from haq.read import read_voice
+
+TODAY = date(2026, 12, 7)
+VOICE = ROOT / "data" / "raw" / "voice"
+CASE = ROOT / "data" / "cases" / "c1_kavita"
+WORDING = ROOT / "data" / "raw" / "reference" / "digit.txt"
+THREAD = [
+    ("vn2_elevenlabs_ravi.mp3", "Unclear reference: the agent must ask, not guess"),
+    ("vn4_elevenlabs_pooja.mp3", "Messy references: 'अटेंडेंट खाना', 'किट'"),
+    ("vn5_elevenlabs_monika.mp3", "Hinglish policy question"),
+    ("vn6_elevenlabs_kahani.mp3", "Insurer asked for documents"),
+    ("vn3_elevenlabs_alok.mp3", "Wants to go to the Ombudsman now: held by the 30-day rule"),
+    ("vn7_elevenlabs_pratima.mp3", "Family approves the grievance letter"),
+]
+
+
+def main() -> Path:
+    t0 = time.time()
+    result = run_case(CASE, WORDING, TODAY, voice_notes=[VOICE / "vn1_elevenlabs_pratima.mp3"])
+    case = json.loads((CASE / "case.json").read_text())
+    turns = []
+    for name, purpose in THREAD:
+        r = read_voice(VOICE / name)
+        t = handle(name, r.text, result, TODAY, case)
+        d = asdict(t)
+        d["purpose"] = purpose
+        d["whisper_variants"] = r.variants
+        turns.append(d)
+    out = save(result)
+    (out / "thread.json").write_text(json.dumps(turns, indent=1, ensure_ascii=False))
+    (out / "sie_calls.json").write_text(json.dumps([asdict(c) for c in sie.LEDGER.calls], indent=1))
+    (out / "thread.md").write_text(render(result, turns, time.time() - t0))
+    print(f"wrote {out}")
+    return out
+
+
+def render(result: dict, turns: list[dict], seconds: float) -> str:
+    a = result["audit"]
+    v = result["voice"][0] if result["voice"] else None
+    lines = [f"# Demo case 1: {result['case']} (synthetic)", "",
+             f"Policy {result['policy']['uin']}, sum insured Rs {inr(result['policy']['sum_insured'])}; "
+             f"proportionate cut excludes: {', '.join(result['policy']['proportionate_excluded'])} (read from the wording; quotes verified: "
+             f"{result['policy']['quotes_verified_in_wording']}).", "",
+             f"**Audit:** billed Rs {inr(a['billed'])} · insurer paid Rs {inr(a['insurer_paid'])} · payable under the policy Rs {inr(a['policy_payable'])} "
+             f"· **recoverable Rs {inr(a['recoverable_from_insurer'])}** · possible hospital overcharge on medicines "
+             f"Rs {inr(result['medicine_prices']['possible_overcharge_by_hospital'])}", "",
+             "| Line | Billed | Paid | Payable | Verdict | At stake |", "|---|---|---|---|---|---|"]
+    for l in a["lines"]:
+        lines.append(f"| {l['description']} | {inr(l['billed'])} | {inr(l['insurer_paid'])} | {inr(l['policy_payable'])} | {l['verdict']} | {inr(l['at_stake'])} |")
+    lines += ["", "## Thread", ""]
+    if v:
+        lines += [f"**Family (voice, {v['file']}):** {v['transcript']}", "",
+                  f"*Amounts heard:* {', '.join(f'{x['text']} → {inr(x['value'])}' for x in v['amounts'] if x['value'])} · "
+                  f"*match the documents:* billed {v['matches_documents']['billed_total']}, paid {v['matches_documents']['paid_total']}", ""]
+    for m in result["messages"]:
+        lines += [f"**Haq → family ({m['status']}):** {m['text']}", f"> {m['english']}", f"*Checks:* {'; '.join(m['checks'] or m['hold_reasons'])}", ""]
+    for t in turns:
+        r = t["reply"]
+        lines += [f"---", f"*{t['purpose']}*", "",
+                  f"**Family (voice, {t['file']}):** {t['transcript']}", "",
+                  f"*Intent:* {t['intent']} (reranker {t['intent_score']}, lead {t['intent_gap']}) · *Action:* {t['action']} · *Facts:* `{json.dumps(t['facts'], ensure_ascii=False)}`", "",
+                  f"**Haq → family ({r['status']}):** {r['text']}", f"> {r['english']}", f"*Checks:* {'; '.join(r['checks'] or r['hold_reasons'])}", ""]
+    s = sie.LEDGER.summary()
+    lines += ["---", f"SIE calls: {s['total_calls']} ({s['cached_calls']} from cache) · credits this run: {s['total_credits']} · "
+              f"credits without cache: {s['credits_if_uncached']} · {seconds:.0f} s"]
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,522 @@
+[
+ {
+  "model": "docling",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 40.0
+ },
+ {
+  "model": "lightonai/LightOnOCR-3-4B",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 147.0
+ },
+ {
+  "model": "lightonai/LightOnOCR-3-4B",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 136.0
+ },
+ {
+  "model": "docling",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 40.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 116.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 116.0
+ },
+ {
+  "model": "BAAI/bge-m3",
+  "op": "encode",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 0.0
+ },
+ {
+  "model": "BAAI/bge-m3",
+  "op": "encode",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 0.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 3.0
+ },
+ {
+  "model": "BAAI/bge-m3",
+  "op": "encode",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 0.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 3.0
+ },
+ {
+  "model": "BAAI/bge-m3",
+  "op": "encode",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 0.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 3.0
+ },
+ {
+  "model": "BAAI/bge-m3",
+  "op": "encode",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 0.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 2.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 199.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 4.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 78.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 3.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 49.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 49.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 6.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 7.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 139.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 4.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 67.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 67.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 6.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 7.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 180.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 4.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 65.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 65.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 7.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 130.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 3.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 66.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 66.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 6.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 3.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 179.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 4.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 47.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 47.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 5.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 139.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 4.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 31.0
+ },
+ {
+  "model": "openai/whisper-large-v3-turbo",
+  "op": "extract",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 31.0
+ },
+ {
+  "model": "Qwen/Qwen3-Reranker-4B",
+  "op": "score",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 4.0
+ },
+ {
+  "model": "tencent/Hy-MT2-1.8B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 61.0
+ },
+ {
+  "model": "Qwen/Qwen3Guard-Gen-4B",
+  "op": "chat_completions",
+  "seconds": 0.0,
+  "credits": 0.0,
+  "ok": true,
+  "note": "",
+  "cached": true,
+  "note_credits": 2.0
+ }
+]
