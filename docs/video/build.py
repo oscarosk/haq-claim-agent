@@ -131,7 +131,8 @@ S["s08"] = page(f"""<div class='k'>Held by a rule · Insurance Ombudsman Rules, 
 <div class='card' style='flex:1;text-align:center'><div style='font-size:24px;color:#8fa3b8'>Today</div><div style='font-size:46px'>7 Dec</div></div>
 <div style='font-size:40px' class='amber'>→</div>
 <div class='card' style='flex:1;text-align:center;border-color:#f5a524'><div style='font-size:24px;color:#8fa3b8'>Ombudsman from</div><div style='font-size:46px' class='amber'>25 Dec</div></div></div>
-<div class='card hi' style='font-size:27px;line-height:1.6'>{t3['reply']['text']} <span class='pill pr'>held_by_rule</span></div>""")
+<div class='card hi' style='font-size:27px;line-height:1.6'>{t3['reply']['text']} <span class='pill pr'>held_by_rule</span></div>
+<p style='margin-top:22px;font-size:26px'>The Ombudsman complaint is already drafted with the particulars Rule 14 asks for, and held until 25 Dec.</p>""")
 
 lim = [t for t in thread if t["action"] in ("redirected_to_doctor", "handed_to_person", "case_closed")]
 pills = {"redirected_to_doctor": "pa", "handed_to_person": "pa", "case_closed": "pg"}
@@ -151,19 +152,17 @@ S["s09"] = page("""<div class='k'>Five cases · 3 formats (photo, PDF, voice) ·
 <p style='margin-top:30px'>All people, hospitals and insurers fictional; policy wording real.</p>""")
 
 S["s10"] = page("""<div class='k'>Proof · eval/</div>
-<div class='row' style='flex:1'><div class='card' style='flex:1'><b style='font-size:30px'>Same claim, three ways (c1–c4)</b>
-<table style='margin-top:14px'><tr><td>Haq · SIE reads, Python decides</td><td class='n ok'>4/4</td></tr>
-<tr><td>Qwen3.8-27B on SIE does the audit</td><td class='n bad'>1/4</td></tr>
-<tr><td>Frontier LLM alone (Sonnet, Opus)</td><td class='n ok'>4/4</td></tr></table>
-<p style='margin-top:18px;font-size:24px'>The frontier baseline caught a 5% co-pay rule we had missed — Haq now reads it from the wording.</p>
-<p style='margin-top:10px;font-size:24px'>Bake-off: GLM-OCR 159/159 fields at 25 credits a photo, vs 127 for LightOnOCR.</p></div>
+<div class='row' style='flex:1'><div class='card' style='flex:1'><b style='font-size:30px'>10 blind claims, written without seeing our code</b>
+<table style='margin-top:14px'><tr><td>First run</td><td class='n bad'>2/10</td></tr><tr><td>After two real bugs fixed</td><td class='n ok'>8/10</td></tr></table>
+<p style='margin-top:14px;font-size:24px'>Every miss reported. Same bills under two real insurers' wordings: <span class='ok'>10/10</span>.</p>
+<p style='margin-top:10px;font-size:24px'>LLM on SIE doing the audit: <span class='bad'>1/4</span>. GLM-OCR: 159/159 fields at 25 credits a photo.</p></div>
 <div class='card' style='flex:1'><b style='font-size:30px'>118 real Ombudsman awards</b>
 <table style='margin-top:14px'><tr><td>Frontier alone</td><td class='n'>74%</td></tr><tr><td>Frontier + SIE precedents</td><td class='n'>78%</td></tr>
 <tr><td>27B on SIE + precedents</td><td class='n'>73% · <span class='bad'>32 confident-wrong</span></td></tr><tr><td>Always "family wins"</td><td class='n amber'>81%</td></tr></table>
 <p style='margin-top:18px;font-size:24px'>Nobody predicts verdicts. So Haq never guesses your chances — it shows the rupee gap and the clause.</p></div></div>""")
 
 S["s11"] = page("""<div style='margin:auto 0'><h1 style='font-size:120px'>Haq <span class='hi amber' style='font-size:100px'>हक़</span></h1>
-<p style='font-size:36px;color:#e8edf3' class='mono'>github.com/oscarosk/haq-claim-agent</p>
+<p style='font-size:36px;color:#e8edf3' class='mono'>github.com/oscarosk/haq-claim-agent</p><p style='font-size:30px;color:#e8edf3'>Try it live: haq-xd91.onrender.com</p>
 <p>MIT licence · Superlinked has permission to republish this project as an example.</p>
 <p style='font-size:24px'>Narration: synthetic voice (OpenAI TTS). Voice notes: synthetic voices (ElevenLabs). All cases synthetic.</p></div>""", "Built on Superlinked SIE")
 

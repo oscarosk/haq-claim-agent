@@ -7,9 +7,9 @@
  "s06": "Haq replies in Hindi. Before anything goes out, there are three checks. Every number must survive translation. A back-translation must match the English. And a guard model must mark it safe. Then it waits for a person to approve.",
  "s07a": "When a voice note is unclear, Haq asks instead of guessing.",
  "s07b": "Two deductions fit what she said, so Haq asks which one. She replies: the first. Haq confirms both cuts are already in the letter.",
- "s08": "When the family wants to go straight to the Ombudsman, the thirty-day rule says: not yet. Haq tells them the date they can file, and holds.",
+ "s08": "When the family wants to go straight to the Ombudsman, the thirty-day rule says: not yet. Haq tells them the date they can file, and has the Ombudsman complaint already drafted, held until that day.",
  "s09": "Five cases, three formats, two languages. One where the insurer was right, so there is nothing to claim. One where the letter merges two lines, so Haq asks the insurer for the breakup. All five are exact to the rupee.",
- "s10": "We tested three ways. A small LLM doing the audit got one case in four. Frontier models alone got them right, and caught a co-payment rule we had missed, which Haq now reads from the policy. A bake-off chose each model: GLM OCR reads bills as well as LightOn, at a fifth of the cost. And on one hundred and eighteen real Ombudsman awards, no model predicted verdicts better than the base rate. So Haq never guesses your chances. It shows the rupee gap, and the clause.",
- "s11": "Haq. Open source and MIT licensed. The narration and voice notes in this video are synthetic voices.",
+ "s10": "We tested it hard. Ten new claims were written by a separate agent that never saw Haq's code. On the first run Haq got two right; we fixed two real bugs it exposed, and it now gets eight of ten exact, and we report every miss. The same bills under two real insurers' policy wordings give different answers, and Haq gets all ten right. A small LLM doing the audit got one case in four. And on one hundred and eighteen real Ombudsman awards, no model predicted verdicts better than the base rate, so Haq never guesses your chances. It shows the rupee gap, and the clause.",
+ "s11": "Haq. Try it live on your own bill, from the link in the repository. Open source and MIT licensed. The narration and voice notes in this video are synthetic voices.",
  "s08c": "And it knows its limits. A medical question goes to the doctor. An off-topic message goes to a person. And when the insurer pays the full amount, the case closes."
 }
