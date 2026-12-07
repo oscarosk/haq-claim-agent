@@ -1,0 +1,156 @@
+{
+ "id": "c2_meena",
+ "synthetic": true,
+ "note": "Synthetic demo case. People, hospital and insurer are fictional; policy terms follow the Arogya Sanjeevani standard wording.",
+ "family": {
+  "contact": "Meena Iyer (wife)",
+  "language": "hi"
+ },
+ "patient": {
+  "name": "Venkatesh Iyer",
+  "age": 58,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Sahyadri Care Hospital, Nashik (fictional)",
+  "differential_billing": true,
+  "room_label": "Twin sharing (Rs 4,500/day)",
+  "bill_note": "Amount in words: Rupees Eighty Eight Thousand Six Hundred only. Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Narmada General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 500000,
+  "policy_no": "AS/2026/220931"
+ },
+ "admission": {
+  "admitted": "2026-10-28",
+  "discharged": "2026-11-01",
+  "days": 4,
+  "department": "General Surgery",
+  "diagnosis": "Acute calculous cholecystitis",
+  "procedure": "Laparoscopic cholecystectomy",
+  "history": "Right upper abdominal pain with fever for 3 days. Ultrasound showed gall bladder calculi with wall thickening.",
+  "course": "Post-operative period uneventful. Treated with IV antibiotics, analgesics and antiemetics. Started on oral diet on day 2.",
+  "doctor": "Dr. S. Deshpande, MS (Gen Surg) · Reg. No. MMC 2011/04/5521"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Twin sharing (4 days @ 4,500)",
+   "head": "room",
+   "amount": 18000,
+   "days": 4
+  },
+  {
+   "id": "p",
+   "description": "Surgeon, anaesthetist and consultant fees",
+   "head": "professional",
+   "amount": 30000
+  },
+  {
+   "id": "o",
+   "description": "Operation theatre charges",
+   "head": "ot",
+   "amount": 15000
+  },
+  {
+   "id": "d",
+   "description": "Laboratory and radiology",
+   "head": "diagnostics",
+   "amount": 9000
+  },
+  {
+   "id": "m",
+   "description": "Pharmacy (see itemised pharmacy bill)",
+   "head": "pharmacy",
+   "amount": 11000
+  },
+  {
+   "id": "c",
+   "description": "Medical consumables",
+   "head": "consumables",
+   "amount": 4000
+  },
+  {
+   "id": "f",
+   "description": "Attendant food (2 days)",
+   "head": "non_medical",
+   "amount": 1600
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Ceftriaxone 1 g",
+   "qty": 8,
+   "rate": 185,
+   "amount": 1480
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 8,
+   "rate": 95,
+   "amount": 760
+  },
+  {
+   "description": "Inj Ondansetron 2 mg/ml (2 ml)",
+   "qty": 6,
+   "rate": 28,
+   "amount": 168
+  },
+  {
+   "description": "Inj Metronidazole 500 mg/100 ml",
+   "qty": 6,
+   "rate": 40,
+   "amount": 240
+  },
+  {
+   "description": "Tab Paracetamol 650 mg",
+   "qty": 20,
+   "rate": 2,
+   "amount": 40
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 8312,
+   "amount": 8312
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-11-06",
+  "paid": {
+   "r": 16000,
+   "p": 26667,
+   "o": 13333,
+   "d": 8000,
+   "m": 9778,
+   "c": 3556,
+   "f": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent exceeds eligible limit of Rs 4,000 per day. Proportionate deduction applied on all expenses. Non-payable items deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": "2026-11-10",
+  "reply_received": false
+ },
+ "expected": {
+  "short_paid": 9666,
+  "policy_payable": 82650,
+  "recoverable": 9183,
+  "wrong_lines": {
+   "r": 2000,
+   "p": 3333,
+   "o": 1667,
+   "d": 1000,
+   "m": 1222,
+   "c": 444
+  },
+  "correct_lines": [
+   "f"
+  ]
+ }
+}

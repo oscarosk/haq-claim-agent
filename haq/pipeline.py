@@ -176,22 +176,30 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         room_limit_per_day=min(int(si * facts.room_pct / 100), facts.room_max) if si and facts.room_pct else None,
         icu_limit_per_day=min(int(si * facts.icu_pct / 100), facts.icu_max) if si and facts.icu_pct else None,
         proportionate_excluded=facts.proportionate_excluded,
+        copay_pct=facts.copay_pct,
         clause_refs={"room_cap": facts.room_quote or "", "proportionate": facts.proportionate_quote or "",
                      "non_medical": "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"},
     )
-    quotes_ok = all(verify_quote(q, wording) for q in (facts.room_quote, facts.proportionate_quote) if q)
+    quotes_ok = all(verify_quote(q, wording) for q in (facts.room_quote, facts.proportionate_quote, facts.copay_quote) if q)
 
     pairs = _pair(bill_rows, settle_rows)
     insurer_paid = {f"L{i + 1}": (int(pairs[i]["approved"]) if i in pairs and pairs[i]["approved"] is not None else None)
                     for i in range(len(bill_rows))}
     audit = audit_deductions(lines, policy, insurer_paid)
+    copay_seen = insurer_copay(readings["settlement_letter.pdf"].text)
+    copay_expected = round(audit.insurer_total * policy.copay_pct / 100)
+    copay_check = {"policy_pct": policy.copay_pct, "insurer_deducted": copay_seen, "expected_on_insurer_admitted": copay_expected,
+                   "ok": copay_seen is None and not policy.copay_pct or (copay_seen is not None and abs(copay_seen - copay_expected) <= 1)}
+    if policy.copay_pct and copay_seen is None:
+        audit.questions.append("The settlement letter does not show the co-payment amount; ask the insurer for the computation")
+    net_paid = audit.insurer_total - (copay_seen or 0)
 
     prices = [nppa.check(p["description"], p["qty"] or 0, p["rate"] or 0) for p in pharmacy_rows if p["rate"]]
     overcharge = round(sum(p.excess or 0 for p in prices), 2)
 
     # voice: do the amounts the family mentions match the documents?
     voice = []
-    billed_total, paid_total = sum(l.amount for l in lines), audit.insurer_total
+    billed_total, paid_total = sum(l.amount for l in lines), net_paid
     for name, r in readings.items():
         if r.kind != "voice":
             continue
@@ -207,10 +215,11 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         "today": today.isoformat(),
         "policy": {"uin": facts.uin, "sum_insured": si, "room_limit_per_day": policy.room_limit_per_day,
                    "proportionate_excluded": [h.value for h in facts.proportionate_excluded],
-                   "quotes_verified_in_wording": quotes_ok, "notes": facts.notes},
+                   "copay_pct": facts.copay_pct, "quotes_verified_in_wording": quotes_ok, "notes": facts.notes},
         "classification": classification,
-        "audit": {"billed": billed_total, "insurer_paid": paid_total, "policy_payable": audit.settlement.total_payable,
-                  "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
+        "audit": {"billed": billed_total, "insurer_admitted": audit.insurer_total, "insurer_paid": paid_total,
+                  "policy_payable": audit.settlement.total_payable, "short_paid_before_copay": audit.short_paid,
+                  "copay": copay_check, "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
                   "lines": _jsonable(audit.lines), "questions": audit.questions},
         "medicine_prices": {"possible_overcharge_by_hospital": overcharge, "lines": _jsonable(prices)},
         "voice": voice,
@@ -219,13 +228,9 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     # draft messages (facts from code, translated and guarded)
     msgs = []
     if wrong:
-        parts = ", ".join(f"{l.description.split('(')[0].strip().lower()} by Rs {inr(l.at_stake)}" for l in wrong)
-        english = (f"The insurer paid Rs {inr(paid_total)} of the Rs {inr(billed_total)} bill. "
-                   f"Most deductions follow your policy, but it also cut {parts} using the room-rent rule. "
-                   f"Your policy says these are not reduced that way, so you can ask for Rs {inr(audit.recoverable)} back. "
-                   f"I have prepared a letter to the insurer for you to check before anything is sent.")
+        english = family_summary(wrong, policy, paid_total, billed_total, audit.recoverable)
     else:
-        english = f"The insurer paid Rs {inr(paid_total)} of Rs {inr(billed_total)}, and every deduction follows your policy."
+        english = f"The insurer paid Rs {inr(paid_total)} of Rs {inr(billed_total)}, and every deduction follows your policy. There is nothing to claim back."
     asked = next((r.text for r in readings.values() if r.kind == "voice"), "Please check my health insurance claim.")
     msgs.append(compose("family", english, family_lang, context=asked))
     if overcharge > 0:
@@ -240,25 +245,61 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     return result
 
 
+def insurer_copay(letter_md: str) -> int | None:
+    """The co-payment the insurer says it deducted, from the settlement letter text."""
+    m = re.search(r"co-?payment[^\n]{0,60}?Rs\.?\s?([\d,]+)", letter_md, re.I)
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def _why(wrong) -> str:
+    """'room_limit' when the room was within the cap yet cut; 'excluded_heads' when exempt heads were cut."""
+    if any("within the policy limit" in " ".join(l.reasons) for l in wrong):
+        return "room_limit"
+    return "excluded_heads"
+
+
+def family_summary(wrong, policy: Policy, paid: int, billed: int, recoverable: int) -> str:
+    parts = ", ".join(f"{l.description.split('(')[0].split(' - ')[0].strip().lower()} by Rs {inr(l.at_stake)}" for l in wrong)
+    copay = (f" This already allows for the {policy.copay_pct:g}% co-payment your policy requires." if policy.copay_pct else "")
+    if _why(wrong) == "room_limit":
+        return (f"The insurer paid Rs {inr(paid)} of the Rs {inr(billed)} bill. It treated your room as over the limit, but your policy "
+                f"allows Rs {inr(policy.room_limit_per_day)} a day for your sum insured and your room was within that. So nothing "
+                f"should have been cut for the room rule. It cut {parts}. You can ask for Rs {inr(recoverable)} back.{copay} "
+                f"I have prepared a letter to the insurer for you to check before anything is sent.")
+    return (f"The insurer paid Rs {inr(paid)} of the Rs {inr(billed)} bill. Most deductions follow your policy, but it also cut "
+            f"{parts} using the room-rent rule. Your policy says these are not reduced that way, so you can ask for "
+            f"Rs {inr(recoverable)} back.{copay} I have prepared a letter to the insurer for you to check before anything is sent.")
+
+
 def draft_grievance(result: dict, facts, policy: Policy) -> str:
     a = result["audit"]
+    wrong = [l for l in a["lines"] if l["verdict"] == "wrong"]
     rows = "\n".join(
-        f"| {l['description']} | {l['billed']:,} | {l['insurer_paid']:,} | {l['policy_payable']:,} | {l['at_stake']:,} |"
-        for l in a["lines"] if l["verdict"] == "wrong")
+        f"| {l['description']} | {l['billed']:,} | {l['insurer_paid']:,} | {l['policy_payable']:,} | {l['at_stake']:,} |" for l in wrong)
+    if any("within the policy limit" in " ".join(l["reasons"]) for l in wrong):
+        ground = (f"My room was charged within the policy limit of Rs {policy.room_limit_per_day:,} per day that applies to my sum insured "
+                  f"of Rs {policy.sum_insured:,}. No proportionate deduction can therefore apply, but the following heads were reduced:")
+        clause = facts.room_quote
+    else:
+        ground = (f"I accept the room-rent limit of Rs {policy.room_limit_per_day:,} per day and the proportionate deduction on the heads "
+                  f"it applies to. However, the following heads were also reduced proportionately:")
+        clause = facts.proportionate_quote
+    copay = (f"\n\nThe short payment is Rs {a['short_paid_before_copay']:,}; after the {policy.copay_pct:g}% co-payment under the policy, "
+             f"the balance due is Rs {a['recoverable_from_insurer']:,}." if policy.copay_pct else "")
     return f"""To: The Grievance Redressal Officer
 Subject: Short settlement of claim, policy {facts.uin}: request to pay Rs {a['recoverable_from_insurer']:,}
 
 Dear Sir/Madam,
 
-My claim was settled for Rs {a['insurer_paid']:,} against a bill of Rs {a['billed']:,}. I accept the room-rent limit of Rs {policy.room_limit_per_day:,} per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:
+My claim was settled for Rs {a['insurer_paid']:,} against a bill of Rs {a['billed']:,}. {ground}
 
-| Head | Billed (Rs) | Paid (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
+| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
 |---|---|---|---|---|
 {rows}
 
-The policy wording states: "{facts.proportionate_quote}"
+The policy wording states: "{clause}"{copay}
 
-These heads are therefore not subject to proportionate deduction. I request payment of the balance of Rs {a['recoverable_from_insurer']:,} within the time allowed for grievances.
+I request payment of the balance of Rs {a['recoverable_from_insurer']:,} within the time allowed for grievances.
 
 Yours faithfully,
 [Policyholder name and signature]

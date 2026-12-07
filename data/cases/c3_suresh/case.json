@@ -1,0 +1,151 @@
+{
+ "id": "c3_suresh",
+ "synthetic": true,
+ "note": "Synthetic demo case. People, hospital and insurer are fictional; policy terms follow the Arogya Sanjeevani standard wording.",
+ "family": {
+  "contact": "Suresh Nair (self)",
+  "language": "en"
+ },
+ "patient": {
+  "name": "Suresh Nair",
+  "age": 47,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Lakeview Hospital, Kochi (fictional)",
+  "differential_billing": true,
+  "room_label": "General ward (Rs 4,000/day)",
+  "bill_note": "Amount in words: Rupees Sixty Thousand Five Hundred only. Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Konkan Health Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 300000,
+  "policy_no": "AS/2026/318845"
+ },
+ "admission": {
+  "admitted": "2026-11-02",
+  "discharged": "2026-11-05",
+  "days": 3,
+  "department": "Internal Medicine",
+  "diagnosis": "Dengue fever with thrombocytopenia",
+  "procedure": "Conservative management",
+  "history": "High grade fever with body ache for 4 days. NS1 antigen positive. Platelet count 48,000.",
+  "course": "Managed with IV fluids and supportive care. Platelet count improved to 1,10,000 by day 3.",
+  "doctor": "Dr. R. Menon, MD (Medicine) · Reg. No. TCMC 2008/7712"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - General ward (3 days @ 4,000)",
+   "head": "room",
+   "amount": 12000,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "Consultant fees",
+   "head": "professional",
+   "amount": 20000
+  },
+  {
+   "id": "n",
+   "description": "Nursing charges",
+   "head": "nursing",
+   "amount": 10000
+  },
+  {
+   "id": "d",
+   "description": "Laboratory investigations",
+   "head": "diagnostics",
+   "amount": 6000
+  },
+  {
+   "id": "m",
+   "description": "Pharmacy (see itemised pharmacy bill)",
+   "head": "pharmacy",
+   "amount": 8000
+  },
+  {
+   "id": "c",
+   "description": "Medical consumables",
+   "head": "consumables",
+   "amount": 2500
+  },
+  {
+   "id": "t",
+   "description": "Toiletries and admission kit",
+   "head": "non_medical",
+   "amount": 800
+  },
+  {
+   "id": "f",
+   "description": "Attendant food (3 days)",
+   "head": "non_medical",
+   "amount": 1200
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 6,
+   "rate": 95,
+   "amount": 570
+  },
+  {
+   "description": "Sodium chloride 0.9% 100 ml",
+   "qty": 30,
+   "rate": 45,
+   "amount": 1350
+  },
+  {
+   "description": "Tab Paracetamol 650 mg",
+   "qty": 30,
+   "rate": 2,
+   "amount": 60
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 6020,
+   "amount": 6020
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-11-12",
+  "paid": {
+   "r": 12000,
+   "p": 20000,
+   "n": 10000,
+   "d": 6000,
+   "m": 8000,
+   "c": 2500,
+   "t": 0,
+   "f": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Non-payable items (toiletries, attendant food) deducted as per policy."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "expected": {
+  "short_paid": 0,
+  "policy_payable": 55575,
+  "recoverable": 0,
+  "wrong_lines": {},
+  "correct_lines": [
+   "r",
+   "p",
+   "n",
+   "d",
+   "m",
+   "c",
+   "t",
+   "f"
+  ]
+ }
+}

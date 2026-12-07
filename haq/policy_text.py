@@ -39,6 +39,8 @@ class PolicyFacts:
     proportionate_excluded: tuple[Head, ...]
     room_quote: str | None
     notes: list[str]
+    copay_pct: float = 0.0
+    copay_quote: str | None = None
 
 
 _EXCLUSION_WORDS = [
@@ -73,7 +75,14 @@ def read_policy(text: str) -> PolicyFacts:
     else:
         notes.append("No proportionate-deduction clause found in this policy text")
 
+    copay = re.search(r"(Each and every claim under the Policy shall be subject to a Co-?payment of (\d+(?:\.\d+)?)%.*?deduction of the co-?payment\.)", flat, re.I) \
+        or re.search(r"([^.]{0,120}subject to (?:a )?co-?payment of (\d+(?:\.\d+)?)%[^.]*\.)", flat, re.I)
+    if not copay:
+        notes.append("No co-payment clause found in this policy text")
+
     return PolicyFacts(
+        copay_pct=float(copay.group(2)) if copay else 0.0,
+        copay_quote=copay.group(1).strip() if copay else None,
         uin=uin,
         room_pct=float(room.group(2)) if room else None,
         room_max=_money(room.group(3)) if room else None,

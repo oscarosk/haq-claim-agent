@@ -1,0 +1,1196 @@
+{
+ "c1_kavita": {
+  "haq": {
+   "recoverable": 11495,
+   "expected": 11495,
+   "abs_error": 0,
+   "lines_right": 9,
+   "lines": 9,
+   "seconds": 157.3,
+   "questions": []
+  },
+  "sie_llm": {
+   "recoverable": 19900,
+   "expected": 11495,
+   "abs_error": 8405,
+   "lines_right": 6,
+   "lines": 9,
+   "seconds": 13.3,
+   "credits": 273,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Single AC (5 days @ 6,000)",
+      "billed": 30000,
+      "insurer_paid": 20000,
+      "policy_payable": 25000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 40000,
+      "insurer_paid": 26667,
+      "policy_payable": 33333
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 20000,
+      "insurer_paid": 13333,
+      "policy_payable": 16667
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 12000,
+      "insurer_paid": 8000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 18300,
+      "insurer_paid": 12200,
+      "policy_payable": 18300
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 6000,
+      "insurer_paid": 4000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Implant - PFN nail system",
+      "billed": 27800,
+      "insurer_paid": 27800,
+      "policy_payable": 27800
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 2400,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Kit",
+      "billed": 1500,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 19900
+   }
+  },
+  "sonnet_1": {
+   "recoverable": 11495,
+   "expected": 11495,
+   "abs_error": 0,
+   "lines_right": 9,
+   "lines": 9,
+   "seconds": 22.0,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44440,
+   "tokens_out": 2596,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Single AC (5 days @ 6,000)",
+      "billed": 30000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 40000,
+      "insurer_paid": 26667,
+      "policy_payable": 26667
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 20000,
+      "insurer_paid": 13333,
+      "policy_payable": 13333
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 12000,
+      "insurer_paid": 8000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 18300,
+      "insurer_paid": 12200,
+      "policy_payable": 18300
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 6000,
+      "insurer_paid": 4000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Implant - PFN nail system",
+      "billed": 27800,
+      "insurer_paid": 27800,
+      "policy_payable": 27800
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 2400,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Kit",
+      "billed": 1500,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 11495
+   }
+  },
+  "sonnet_2": {
+   "recoverable": 11495,
+   "expected": 11495,
+   "abs_error": 0,
+   "lines_right": 9,
+   "lines": 9,
+   "seconds": 18.7,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44440,
+   "tokens_out": 2443,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Single AC (5 days @ 6,000)",
+      "billed": 30000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 40000,
+      "insurer_paid": 26667,
+      "policy_payable": 26667
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 20000,
+      "insurer_paid": 13333,
+      "policy_payable": 13333
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 12000,
+      "insurer_paid": 8000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 18300,
+      "insurer_paid": 12200,
+      "policy_payable": 18300
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 6000,
+      "insurer_paid": 4000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Implant - PFN nail system",
+      "billed": 27800,
+      "insurer_paid": 27800,
+      "policy_payable": 27800
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 2400,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Kit",
+      "billed": 1500,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 11495
+   }
+  },
+  "sonnet_3": {
+   "recoverable": 11495,
+   "expected": 11495,
+   "abs_error": 0,
+   "lines_right": 9,
+   "lines": 9,
+   "seconds": 17.8,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44440,
+   "tokens_out": 2309,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Single AC (5 days @ 6,000)",
+      "billed": 30000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 40000,
+      "insurer_paid": 26667,
+      "policy_payable": 26667
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 20000,
+      "insurer_paid": 13333,
+      "policy_payable": 13333
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 12000,
+      "insurer_paid": 8000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 18300,
+      "insurer_paid": 12200,
+      "policy_payable": 18300
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 6000,
+      "insurer_paid": 4000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Implant - PFN nail system",
+      "billed": 27800,
+      "insurer_paid": 27800,
+      "policy_payable": 27800
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 2400,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Kit",
+      "billed": 1500,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 11495
+   }
+  },
+  "opus_1": {
+   "recoverable": 11495,
+   "expected": 11495,
+   "abs_error": 0,
+   "lines_right": 9,
+   "lines": 9,
+   "seconds": 8.8,
+   "model": "claude-opus-5-5",
+   "tokens_in": 44440,
+   "tokens_out": 1019,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Single AC (5 days @ 6,000)",
+      "billed": 30000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 40000,
+      "insurer_paid": 26667,
+      "policy_payable": 26667
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 20000,
+      "insurer_paid": 13333,
+      "policy_payable": 13333
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 12000,
+      "insurer_paid": 8000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 18300,
+      "insurer_paid": 12200,
+      "policy_payable": 18300
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 6000,
+      "insurer_paid": 4000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Implant - PFN nail system",
+      "billed": 27800,
+      "insurer_paid": 27800,
+      "policy_payable": 27800
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 2400,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Kit",
+      "billed": 1500,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 11495
+   }
+  }
+ },
+ "c2_meena": {
+  "haq": {
+   "recoverable": 9183,
+   "expected": 9183,
+   "abs_error": 0,
+   "lines_right": 7,
+   "lines": 7,
+   "seconds": 9.9,
+   "questions": []
+  },
+  "sie_llm": {
+   "recoverable": 11266,
+   "expected": 9183,
+   "abs_error": 2083,
+   "lines_right": 7,
+   "lines": 7,
+   "seconds": 10.9,
+   "credits": 233,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Twin sharing (4 days @ 4,500)",
+      "billed": 18000,
+      "insurer_paid": 16000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 30000,
+      "insurer_paid": 26667,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 15000,
+      "insurer_paid": 13333,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 9000,
+      "insurer_paid": 8000,
+      "policy_payable": 9000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 11000,
+      "insurer_paid": 9778,
+      "policy_payable": 11000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 4000,
+      "insurer_paid": 3556,
+      "policy_payable": 4000
+     },
+     {
+      "description": "Attendant food (2 days)",
+      "billed": 1600,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 11266
+   }
+  },
+  "sonnet_1": {
+   "recoverable": 9183,
+   "expected": 9183,
+   "abs_error": 0,
+   "lines_right": 7,
+   "lines": 7,
+   "seconds": 17.1,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44346,
+   "tokens_out": 2137,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Twin sharing (4 days @ 4,500)",
+      "billed": 18000,
+      "insurer_paid": 16000,
+      "policy_payable": 18000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 30000,
+      "insurer_paid": 26667,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 15000,
+      "insurer_paid": 13333,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 9000,
+      "insurer_paid": 8000,
+      "policy_payable": 9000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 11000,
+      "insurer_paid": 9778,
+      "policy_payable": 11000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 4000,
+      "insurer_paid": 3556,
+      "policy_payable": 4000
+     },
+     {
+      "description": "Attendant food (2 days)",
+      "billed": 1600,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 9183
+   }
+  },
+  "sonnet_2": {
+   "recoverable": 9183,
+   "expected": 9183,
+   "abs_error": 0,
+   "lines_right": 7,
+   "lines": 7,
+   "seconds": 17.1,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44346,
+   "tokens_out": 2225,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Twin sharing (4 days @ 4,500)",
+      "billed": 18000,
+      "insurer_paid": 16000,
+      "policy_payable": 18000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 30000,
+      "insurer_paid": 26667,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 15000,
+      "insurer_paid": 13333,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 9000,
+      "insurer_paid": 8000,
+      "policy_payable": 9000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 11000,
+      "insurer_paid": 9778,
+      "policy_payable": 11000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 4000,
+      "insurer_paid": 3556,
+      "policy_payable": 4000
+     },
+     {
+      "description": "Attendant food (2 days)",
+      "billed": 1600,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 9183
+   }
+  },
+  "sonnet_3": {
+   "recoverable": 9183,
+   "expected": 9183,
+   "abs_error": 0,
+   "lines_right": 7,
+   "lines": 7,
+   "seconds": 16.4,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44346,
+   "tokens_out": 2162,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Twin sharing (4 days @ 4,500)",
+      "billed": 18000,
+      "insurer_paid": 16000,
+      "policy_payable": 18000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 30000,
+      "insurer_paid": 26667,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 15000,
+      "insurer_paid": 13333,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 9000,
+      "insurer_paid": 8000,
+      "policy_payable": 9000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 11000,
+      "insurer_paid": 9778,
+      "policy_payable": 11000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 4000,
+      "insurer_paid": 3556,
+      "policy_payable": 4000
+     },
+     {
+      "description": "Attendant food (2 days)",
+      "billed": 1600,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 9183
+   }
+  },
+  "opus_1": {
+   "recoverable": 9183,
+   "expected": 9183,
+   "abs_error": 0,
+   "lines_right": 7,
+   "lines": 7,
+   "seconds": 9.0,
+   "model": "claude-opus-5-5",
+   "tokens_in": 44346,
+   "tokens_out": 1087,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Twin sharing (4 days @ 4,500)",
+      "billed": 18000,
+      "insurer_paid": 16000,
+      "policy_payable": 18000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 30000,
+      "insurer_paid": 26667,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 15000,
+      "insurer_paid": 13333,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 9000,
+      "insurer_paid": 8000,
+      "policy_payable": 9000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 11000,
+      "insurer_paid": 9778,
+      "policy_payable": 11000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 4000,
+      "insurer_paid": 3556,
+      "policy_payable": 4000
+     },
+     {
+      "description": "Attendant food (2 days)",
+      "billed": 1600,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 9183
+   }
+  }
+ },
+ "c3_suresh": {
+  "haq": {
+   "recoverable": 0,
+   "expected": 0,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 1.9,
+   "questions": []
+  },
+  "sie_llm": {
+   "recoverable": 0,
+   "expected": 0,
+   "abs_error": 0,
+   "lines_right": 7,
+   "lines": 8,
+   "seconds": 10.8,
+   "credits": 185,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - General ward (3 days @ 4,000)",
+      "billed": 12000,
+      "insurer_paid": 12000,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Consultant fees",
+      "billed": 20000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Nursing charges",
+      "billed": 10000,
+      "insurer_paid": 10000,
+      "policy_payable": 10000
+     },
+     {
+      "description": "Laboratory investigations",
+      "billed": 6000,
+      "insurer_paid": 6000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 8000,
+      "insurer_paid": 8000,
+      "policy_payable": 8000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 2500,
+      "insurer_paid": 2500,
+      "policy_payable": 2500
+     },
+     {
+      "description": "Toiletries and admission kit",
+      "billed": 800,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 1200,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 0
+   }
+  },
+  "sonnet_1": {
+   "recoverable": 0,
+   "expected": 0,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 18.6,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44270,
+   "tokens_out": 2644,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - General ward (3 days @ 4,000)",
+      "billed": 12000,
+      "insurer_paid": 12000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Consultant fees",
+      "billed": 20000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Nursing charges",
+      "billed": 10000,
+      "insurer_paid": 10000,
+      "policy_payable": 0
+     },
+     {
+      "description": "Laboratory investigations",
+      "billed": 6000,
+      "insurer_paid": 6000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 8000,
+      "insurer_paid": 8000,
+      "policy_payable": 8000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 2500,
+      "insurer_paid": 2500,
+      "policy_payable": 2500
+     },
+     {
+      "description": "Toiletries and admission kit",
+      "billed": 800,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 1200,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 0
+   }
+  },
+  "sonnet_2": {
+   "recoverable": 0,
+   "expected": 0,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 18.9,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44270,
+   "tokens_out": 2599,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - General ward (3 days @ 4,000)",
+      "billed": 12000,
+      "insurer_paid": 12000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Consultant fees",
+      "billed": 20000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Nursing charges",
+      "billed": 10000,
+      "insurer_paid": 10000,
+      "policy_payable": 0
+     },
+     {
+      "description": "Laboratory investigations",
+      "billed": 6000,
+      "insurer_paid": 6000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 8000,
+      "insurer_paid": 8000,
+      "policy_payable": 8000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 2500,
+      "insurer_paid": 2500,
+      "policy_payable": 2500
+     },
+     {
+      "description": "Toiletries and admission kit",
+      "billed": 800,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 1200,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 0
+   }
+  },
+  "sonnet_3": {
+   "recoverable": 0,
+   "expected": 0,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 21.7,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44270,
+   "tokens_out": 3121,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - General ward (3 days @ 4,000)",
+      "billed": 12000,
+      "insurer_paid": 12000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Consultant fees",
+      "billed": 20000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Nursing charges",
+      "billed": 10000,
+      "insurer_paid": 10000,
+      "policy_payable": 3000
+     },
+     {
+      "description": "Laboratory investigations",
+      "billed": 6000,
+      "insurer_paid": 6000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 8000,
+      "insurer_paid": 8000,
+      "policy_payable": 8000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 2500,
+      "insurer_paid": 2500,
+      "policy_payable": 2500
+     },
+     {
+      "description": "Toiletries and admission kit",
+      "billed": 800,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 1200,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 0
+   }
+  },
+  "opus_1": {
+   "recoverable": 0,
+   "expected": 0,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 15.9,
+   "model": "claude-opus-5-5",
+   "tokens_in": 44270,
+   "tokens_out": 1571,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - General ward (3 days @ 4,000)",
+      "billed": 12000,
+      "insurer_paid": 12000,
+      "policy_payable": 12000
+     },
+     {
+      "description": "Consultant fees",
+      "billed": 20000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Nursing charges",
+      "billed": 10000,
+      "insurer_paid": 10000,
+      "policy_payable": 3000
+     },
+     {
+      "description": "Laboratory investigations",
+      "billed": 6000,
+      "insurer_paid": 6000,
+      "policy_payable": 6000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 8000,
+      "insurer_paid": 8000,
+      "policy_payable": 8000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 2500,
+      "insurer_paid": 2500,
+      "policy_payable": 2500
+     },
+     {
+      "description": "Toiletries and admission kit",
+      "billed": 800,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     },
+     {
+      "description": "Attendant food (3 days)",
+      "billed": 1200,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 0
+   }
+  }
+ },
+ "c4_farida": {
+  "haq": {
+   "recoverable": 18881,
+   "expected": 18881,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 8.0,
+   "questions": []
+  },
+  "sie_llm": {
+   "recoverable": 19250,
+   "expected": 18881,
+   "abs_error": 369,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 11.1,
+   "credits": 197,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Deluxe single (4 days @ 8,000)",
+      "billed": 32000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 48000,
+      "insurer_paid": 30000,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 24000,
+      "insurer_paid": 15000,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 14000,
+      "insurer_paid": 8750,
+      "policy_payable": 14000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 16000,
+      "insurer_paid": 10000,
+      "policy_payable": 16000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 5000,
+      "insurer_paid": 3125,
+      "policy_payable": 5000
+     },
+     {
+      "description": "Implant - DHS plate system",
+      "billed": 18000,
+      "insurer_paid": 11250,
+      "policy_payable": 18000
+     },
+     {
+      "description": "Diet charges for attendant",
+      "billed": 2000,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 19250
+   }
+  },
+  "sonnet_1": {
+   "recoverable": 18881,
+   "expected": 18881,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 13.1,
+   "model": "claude-sonnet-5-5",
+   "tokens_in": 44361,
+   "tokens_out": 1944,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Deluxe single (4 days @ 8,000)",
+      "billed": 32000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 48000,
+      "insurer_paid": 30000,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 24000,
+      "insurer_paid": 15000,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 14000,
+      "insurer_paid": 8750,
+      "policy_payable": 14000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 16000,
+      "insurer_paid": 10000,
+      "policy_payable": 16000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 5000,
+      "insurer_paid": 3125,
+      "policy_payable": 5000
+     },
+     {
+      "description": "Implant - DHS plate system",
+      "billed": 18000,
+      "insurer_paid": 11250,
+      "policy_payable": 18000
+     },
+     {
+      "description": "Diet charges for attendant",
+      "billed": 2000,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 18881
+   }
+  },
+  "sonnet_2": {
+   "error": "BadRequestError('400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChnEB1N74WphuL3Vavhgd, path: /v1/messages, type: invalid_request_error)')"
+  },
+  "sonnet_3": {
+   "error": "BadRequestError('400 Your credit balance is too low to access the Anthropic API. Please go to Plans & Billing to upgrade or purchase credits. (request_id: req_011ChnEB1ZG1ZoAFNTrLR8aV, path: /v1/messages, type: invalid_request_error)')"
+  },
+  "opus_1": {
+   "recoverable": 18881,
+   "expected": 18881,
+   "abs_error": 0,
+   "lines_right": 8,
+   "lines": 8,
+   "seconds": 7.7,
+   "model": "claude-opus-5-5",
+   "tokens_in": 44361,
+   "tokens_out": 1012,
+   "raw": {
+    "lines": [
+     {
+      "description": "Room rent - Deluxe single (4 days @ 8,000)",
+      "billed": 32000,
+      "insurer_paid": 20000,
+      "policy_payable": 20000
+     },
+     {
+      "description": "Surgeon, anaesthetist and consultant fees",
+      "billed": 48000,
+      "insurer_paid": 30000,
+      "policy_payable": 30000
+     },
+     {
+      "description": "Operation theatre charges",
+      "billed": 24000,
+      "insurer_paid": 15000,
+      "policy_payable": 15000
+     },
+     {
+      "description": "Laboratory and radiology",
+      "billed": 14000,
+      "insurer_paid": 8750,
+      "policy_payable": 14000
+     },
+     {
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "billed": 16000,
+      "insurer_paid": 10000,
+      "policy_payable": 16000
+     },
+     {
+      "description": "Medical consumables",
+      "billed": 5000,
+      "insurer_paid": 3125,
+      "policy_payable": 5000
+     },
+     {
+      "description": "Implant - DHS plate system",
+      "billed": 18000,
+      "insurer_paid": 11250,
+      "policy_payable": 18000
+     },
+     {
+      "description": "Diet charges for attendant",
+      "billed": 2000,
+      "insurer_paid": 0,
+      "policy_payable": 0
+     }
+    ],
+    "recoverable": 18881
+   }
+  }
+ }
+}

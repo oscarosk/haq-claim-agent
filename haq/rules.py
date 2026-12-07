@@ -108,7 +108,7 @@ def _room_line(line: BillLine, limit: int | None, label: str, clause: str) -> tu
         return line.amount, None, []
     rate = line.amount / line.days
     if rate <= limit:
-        return line.amount, None, []
+        return line.amount, None, [f"{label} billed ₹{rate:,.0f}/day is within the policy limit of ₹{limit:,}/day", clause]
     payable = limit * line.days
     ratio = limit / rate
     reason = (
@@ -200,8 +200,9 @@ class Audit:
     lines: list[LineAudit]
     settlement: Settlement
     insurer_total: int
-    recoverable: int                  # sum of at_stake on WRONG lines
+    recoverable: int                  # what the family can ask back: short-paid lines, less the policy's co-pay
     questions: list[str]              # what we must ask before drafting anything
+    short_paid: int = 0               # sum of at_stake on WRONG lines, before co-pay
 
 
 def audit_deductions(
@@ -224,4 +225,7 @@ def audit_deductions(
             verdict, stake = Verdict.CORRECT, 0
         out.append(LineAudit(r.line_id, r.description, r.billed, paid, r.payable, verdict, stake, r.reasons, r.clauses))
     insurer_total = sum(v for v in insurer_paid.values() if v is not None)
-    return Audit(out, s, insurer_total, sum(l.at_stake for l in out), questions)
+    short = sum(l.at_stake for l in out)
+    # Line amounts in a settlement letter are admitted amounts; the co-pay comes off the total.
+    recoverable = round(short * (1 - policy.copay_pct / 100))
+    return Audit(out, s, insurer_total, recoverable, questions, short)

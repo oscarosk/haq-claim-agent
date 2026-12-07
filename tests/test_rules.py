@@ -68,3 +68,25 @@ def test_missing_insurer_line_is_unverifiable_not_guessed():
     a = audit_deductions(bill, Policy.arogya_sanjeevani(200000), insurer)
     assert {l.line_id: l.verdict for l in a.lines}["m"] == Verdict.UNVERIFIABLE
     assert a.questions
+
+
+def test_copay_comes_off_the_recoverable_amount():
+    from haq.rules import BillLine, Head, Policy, audit_deductions
+    p = Policy.arogya_sanjeevani(500000)
+    p.copay_pct = 5
+    bill = [BillLine("r", "Room", Head.ROOM, 18000, days=4), BillLine("p", "Fees", Head.PROFESSIONAL, 30000)]
+    a = audit_deductions(bill, p, {"r": 16000, "p": 26667})
+    assert a.short_paid == 5333
+    assert a.recoverable == 5066          # 5,333 x 0.95
+    assert a.settlement.total_payable == 45600
+
+
+def test_copay_clause_is_read_from_the_wording():
+    from pathlib import Path
+    import pytest
+    from haq.policy_text import read_policy, verify_quote
+    w = Path(__file__).resolve().parents[1] / "data" / "raw" / "reference" / "digit.txt"
+    if not w.exists():
+        pytest.skip("policy wording not downloaded")
+    f = read_policy(w.read_text())
+    assert f.copay_pct == 5.0 and verify_quote(f.copay_quote, w.read_text())

@@ -1,0 +1,158 @@
+{
+ "id": "c4_farida",
+ "synthetic": true,
+ "note": "Synthetic demo case. People, hospital and insurer are fictional; policy terms follow the Arogya Sanjeevani standard wording.",
+ "family": {
+  "contact": "Farida Khan (daughter)",
+  "language": "hi"
+ },
+ "patient": {
+  "name": "Salim Khan",
+  "age": 71,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Noor Multispeciality Hospital, Lucknow (fictional)",
+  "differential_billing": true,
+  "room_label": "Deluxe single (Rs 8,000/day)",
+  "bill_note": "Amount in words: Rupees One Lakh Fifty Nine Thousand only. Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Ganga Shield General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 250000,
+  "policy_no": "AS/2026/410276"
+ },
+ "admission": {
+  "admitted": "2026-11-08",
+  "discharged": "2026-11-12",
+  "days": 4,
+  "department": "Orthopaedics",
+  "diagnosis": "Fracture neck of femur, right",
+  "procedure": "Open reduction and internal fixation with DHS plate",
+  "history": "Slipped in the bathroom and could not stand. Known diabetic on oral medication.",
+  "course": "Post-operative period uneventful. IV antibiotics, analgesics and anticoagulant prophylaxis. Mobilised with walker on day 3.",
+  "doctor": "Dr. M. Rizvi, MS (Ortho) · Reg. No. UPMC 2006/2290"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Deluxe single (4 days @ 8,000)",
+   "head": "room",
+   "amount": 32000,
+   "days": 4
+  },
+  {
+   "id": "p",
+   "description": "Surgeon, anaesthetist and consultant fees",
+   "head": "professional",
+   "amount": 48000
+  },
+  {
+   "id": "o",
+   "description": "Operation theatre charges",
+   "head": "ot",
+   "amount": 24000
+  },
+  {
+   "id": "d",
+   "description": "Laboratory and radiology",
+   "head": "diagnostics",
+   "amount": 14000
+  },
+  {
+   "id": "m",
+   "description": "Pharmacy (see itemised pharmacy bill)",
+   "head": "pharmacy",
+   "amount": 16000
+  },
+  {
+   "id": "c",
+   "description": "Medical consumables",
+   "head": "consumables",
+   "amount": 5000
+  },
+  {
+   "id": "i",
+   "description": "Implant - DHS plate system",
+   "head": "implants",
+   "amount": 18000
+  },
+  {
+   "id": "f",
+   "description": "Diet charges for attendant",
+   "head": "non_medical",
+   "amount": 2000
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Ceftriaxone 1 g",
+   "qty": 8,
+   "rate": 185,
+   "amount": 1480
+  },
+  {
+   "description": "Inj Enoxaparin 40 mg",
+   "qty": 4,
+   "rate": 450,
+   "amount": 1800
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 8,
+   "rate": 95,
+   "amount": 760
+  },
+  {
+   "description": "Tab Paracetamol 650 mg",
+   "qty": 30,
+   "rate": 2,
+   "amount": 60
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 11900,
+   "amount": 11900
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-11-18",
+  "paid": {
+   "r": 20000,
+   "p": 30000,
+   "o": 15000,
+   "d": 8750,
+   "m": 10000,
+   "c": 3125,
+   "i": 11250,
+   "f": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent exceeds eligible limit of Rs 5,000 per day. Proportionate deduction applied on all heads. Non-payable items deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "expected": {
+  "short_paid": 19875,
+  "policy_payable": 112100,
+  "recoverable": 18881,
+  "wrong_lines": {
+   "d": 5250,
+   "m": 6000,
+   "c": 1875,
+   "i": 6750
+  },
+  "correct_lines": [
+   "r",
+   "p",
+   "o",
+   "f"
+  ]
+ }
+}

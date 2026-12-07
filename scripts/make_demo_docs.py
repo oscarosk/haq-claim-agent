@@ -14,6 +14,7 @@ from __future__ import annotations
 import json
 import random
 import sys
+import zlib
 from datetime import date
 from pathlib import Path
 
@@ -63,10 +64,10 @@ def bill_html(c: dict) -> str:
 <div class="hdr"><h1>{c['hospital']['name']}</h1><div class="small">Final In-Patient Bill · GSTIN 27XXXXX0000X1Z5 · Bill No IPB/26/88213</div></div>
 <table class="kv"><tr><td>Patient</td><td>{c['patient']['name']} ({c['patient']['age']}/{c['patient']['sex']})</td><td>IP No</td><td>IP-26-55190</td></tr>
 <tr><td>Admitted</td><td>{d(a['admitted'])}</td><td>Discharged</td><td>{d(a['discharged'])}</td></tr>
-<tr><td>Room</td><td>Single AC (Rs 6,000/day)</td><td>Payer</td><td>{c['insurer']['name']} (Reimbursement)</td></tr></table>
+<tr><td>Room</td><td>{c['hospital'].get('room_label','Single AC (Rs 6,000/day)')}</td><td>Payer</td><td>{c['insurer']['name']} (Reimbursement)</td></tr></table>
 <h2>Bill summary</h2><table><tr><th>#</th><th>Particulars</th><th class="n">Amount (Rs)</th></tr>{rows}
 <tr class="total"><td></td><td>Total</td><td class="n">{inr(total)}</td></tr></table>
-<p class="small">Amount in words: Rupees One Lakh Fifty Eight Thousand only. Paid in full by patient.</p>{FOOT}</body></html>"""
+<p class="small">{c['hospital'].get('bill_note','Amount in words: Rupees One Lakh Fifty Eight Thousand only. Paid in full by patient.')}</p>{FOOT}</body></html>"""
 
 
 def pharmacy_html(c: dict) -> str:
@@ -83,15 +84,15 @@ def pharmacy_html(c: dict) -> str:
 def discharge_html(c: dict) -> str:
     a = c["admission"]
     return f"""<html><head><style>{CSS}</style></head><body>
-<div class="hdr"><h1>{c['hospital']['name']}</h1><div class="small">Discharge Summary · Department of Orthopaedics</div></div>
+<div class="hdr"><h1>{c['hospital']['name']}</h1><div class="small">Discharge Summary · Department of {a.get('department','Orthopaedics')}</div></div>
 <table class="kv"><tr><td>Name</td><td>{c['patient']['name']}</td><td>Age/Sex</td><td>{c['patient']['age']}/{c['patient']['sex']}</td></tr>
 <tr><td>Date of admission</td><td>{d(a['admitted'])}</td><td>Date of discharge</td><td>{d(a['discharged'])}</td></tr></table>
 <h2>Diagnosis</h2><p>{a['diagnosis']}.</p>
-<h2>History</h2><p>Patient had a fall at home on {d(a['admitted'])} and was unable to bear weight on the left leg. Known case of hypertension on regular medication. No other significant history.</p>
+<h2>History</h2><p>{a.get('history', 'Patient had a fall at home on ' + d(a['admitted']) + ' and was unable to bear weight on the left leg. Known case of hypertension on regular medication. No other significant history.')}</p>
 <h2>Procedure</h2><p>{a['procedure']} under spinal anaesthesia on {d(a['admitted'])[:2]}/{d(a['admitted'])[3:]}.</p>
-<h2>Course in hospital</h2><p>Post-operative period uneventful. Treated with IV antibiotics, analgesics, proton pump inhibitor and anticoagulant prophylaxis. Mobilised with walker on day 3.</p>
+<h2>Course in hospital</h2><p>{a.get('course','Post-operative period uneventful. Treated with IV antibiotics, analgesics, proton pump inhibitor and anticoagulant prophylaxis. Mobilised with walker on day 3.')}</p>
 <h2>Advice on discharge</h2><p>Tab Paracetamol 650 mg SOS. Physiotherapy as advised. Review in OPD after 2 weeks with X-ray.</p>
-<p>Dr. A. Kulkarni, MS (Ortho) · Reg. No. MMC 2009/11/3412</p>{FOOT}</body></html>"""
+<p>{a.get('doctor','Dr. A. Kulkarni, MS (Ortho) · Reg. No. MMC 2009/11/3412')}</p>{FOOT}</body></html>"""
 
 
 def settlement_html(c: dict) -> str:
@@ -103,14 +104,19 @@ def settlement_html(c: dict) -> str:
                     f"<td class='n'>{inr(b['amount'] - paid)}</td><td class='n'>{inr(paid)}</td></tr>")
     total_b = sum(b["amount"] for b in c["bill"])
     total_p = sum(s["paid"].values())
+    pct = s.get("copay_pct", 0)
+    copay = round(total_p * pct / 100)
+    net = total_p - copay
+    copay_p = (f"<p>Admitted amount: Rs {inr(total_p)}. Less: Co-payment {pct}% of admitted amount as per policy: Rs {inr(copay)}. "
+               f"<b>Net amount payable: Rs {inr(net)}</b>.</p>") if pct else ""
     return f"""<html><head><style>{CSS}</style></head><body>
 <div class="hdr"><h1>{c['insurer']['name']}</h1><div class="small">Health Claims Department · Claim settlement letter</div></div>
 <p>Date: {d(s['letter_date'])}</p><p>To: {c['patient']['name']}<br/>Policy No: {c['policy']['policy_no']} ({c['policy']['product']}, Sum Insured Rs {inr(c['policy']['sum_insured'])})<br/>Claim No: CLM/26/HL/774120</p>
 <p>Dear Sir/Madam, your reimbursement claim for hospitalisation at {c['hospital']['name']} from {d(c['admission']['admitted'])} to {d(c['admission']['discharged'])} has been settled as below.</p>
 <table><tr><th>Head</th><th class="n">Claimed</th><th class="n">Deducted</th><th class="n">Approved</th></tr>{''.join(rows)}
 <tr class="total"><td>Total</td><td class="n">{inr(total_b)}</td><td class="n">{inr(total_b - total_p)}</td><td class="n">{inr(total_p)}</td></tr></table>
-<h2>Reason for deduction</h2><p>{s['reason_given']}</p>
-<p>The approved amount of Rs {inr(total_p)} has been credited to your registered bank account. If you are not satisfied, you may write to our Grievance Redressal Officer.</p>{FOOT}</body></html>"""
+{copay_p}<h2>Reason for deduction</h2><p>{s['reason_given']}</p>
+<p>The amount of Rs {inr(net)} has been credited to your registered bank account. If you are not satisfied, you may write to our Grievance Redressal Officer.</p>{FOOT}</body></html>"""
 
 
 def as_photo(png: Path, jpg: Path, seed: int) -> None:
@@ -147,7 +153,7 @@ def main(case_id: str) -> None:
                 box = page.locator("body").bounding_box()
                 page.screenshot(path=str(png), clip={"x": 0, "y": 0, "width": 900,
                                                      "height": box["y"] + box["height"] + 40})
-                as_photo(png, out / f"{name}_photo.jpg", seed=hash(name) % 1000)
+                as_photo(png, out / f"{name}_photo.jpg", seed=zlib.crc32((case_id + name).encode()) % 1000)
         browser.close()
     print("wrote", sorted(x.name for x in out.iterdir()))
 
