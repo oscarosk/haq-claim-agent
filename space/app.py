@@ -91,6 +91,7 @@ CSS = """
 .haq .mark{font-family:Kalam,cursive;color:#1f3fa6}.haq .ok{color:#1d6b45}.haq .q{color:#7a5000}
 .haq .msg{background:#e3f1dd;border-radius:10px;padding:10px 12px;margin:8px 0;font-size:16px}
 .haq .chk{color:#1d6b45;font-size:13px}.haq .bad{color:#b3261e;font-size:13px}
+.haq .sheet{background:#fbfaf7;border:1px solid #e3e0d8;border-radius:6px;padding:18px 22px;font-size:15px;line-height:1.55}.haq .sheet table{margin:8px 0}.haq blockquote{border-left:3px solid #c9c4b8;margin:10px 0;padding:4px 12px;color:#555}
 .haq pre{white-space:pre-wrap;background:#fbfaf7;border:1px solid #e3e0d8;border-radius:6px;padding:14px;font-family:inherit;font-size:14.5px}
 """
 
@@ -109,6 +110,32 @@ def _note(l: dict, r: dict) -> str:
     if l["verdict"] == "unverifiable":
         return "<span class='mark q'>Not shown on its own line: asked the insurer.</span>"
     return f"<span class='mark ok'>✓ {E((l.get('reasons') or ['Correct'])[0])}</span>"
+
+
+def _doc(text: str) -> str:
+    """A drafted letter as HTML: paragraphs, its markdown table as a table, the quoted clause as a quote."""
+    out, tbl = [], []
+    def flush():
+        if tbl:
+            rows = [[c.strip() for c in t.strip("|").split("|")] for t in tbl if not set(t) <= set("|- ")]
+            out.append("<table><tr>" + "".join(f"<th>{E(c)}</th>" for c in rows[0]) + "</tr>"
+                       + "".join("<tr>" + "".join(f"<td>{E(c)}</td>" for c in r) + "</tr>" for r in rows[1:]) + "</table>")
+            tbl.clear()
+    for l in text.split("\n"):
+        if l.startswith("|"):
+            tbl.append(l)
+            continue
+        flush()
+        if not l.strip():
+            continue
+        if l.startswith("The policy wording states:"):
+            out.append(f"<blockquote>{E(l)}</blockquote>")
+        elif l.startswith(("To:", "Subject:", "COMPLAINT TO", "Status:")):
+            out.append(f"<p><b>{E(l)}</b></p>")
+        else:
+            out.append(f"<p>{E(l)}</p>")
+    flush()
+    return "<div class='sheet'>" + "".join(out) + "</div>"
 
 
 def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
@@ -131,7 +158,11 @@ def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
         + f"<div class='sub' style='font-size:13px'>Status: {E(m['status']).replace('_', ' ')}: nothing is sent from this demo.</div></div>"
         for m in r["messages"])
     voice = "".join(f"<p class='sub'><b>Voice note heard:</b> <span lang='hi'>{E(v['transcript'])}</span></p>" for v in r.get("voice") or [])
-    letter = (f"<div class='haq'><pre>{E(r['grievance_draft'])}</pre><h3>Next step: complaint to the Insurance Ombudsman (held until the 30 days are up)</h3><pre>{E(r.get('ombudsman_draft') or '')}</pre></div>" if r.get("grievance_draft")
+    p = r.get("precedents") or {}
+    cited = ("".join(f"<li>Complaint No. {E(x['complaint_no'])}, {E(x['award_date'] or '')}: “{E(x['outcome'])}”</li>" for x in p.get("awards") or []))
+    prec = (f"<p class='sub'>Real Ombudsman awards cited (found on SIE with bge-m3 and Qwen3-Reranker-4B; in {p['stats']['family_got_money']} of "
+            f"{p['stats']['decided']} published room-rent awards the insurer was told to pay):</p><ul>{cited}</ul>" if cited else "")
+    letter = (f"<div class='haq'>{prec}{_doc(r['grievance_draft'])}<h3>Next step: complaint to the Insurance Ombudsman (held until the 30 days are up)</h3>{_doc(r.get('ombudsman_draft') or '')}</div>" if r.get("grievance_draft")
               else "<div class='haq'><p>No letter: every deduction follows the policy.</p></div>")
     s = r["sie"]
     calls = "".join(f"<tr><td>{E(m)}</td><td class='n'>{v['calls']}</td><td class='n'>{v['seconds']:.1f}</td><td class='n'>{v['credits']:.0f}</td></tr>"

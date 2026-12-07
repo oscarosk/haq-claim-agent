@@ -27,6 +27,17 @@ TESTS = {
 }
 
 
+def sealed(d):
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from haq import seal
+    if not (d / "seal.json").exists():
+        return None
+    m = json.loads((d / "seal.json").read_text())
+    m["verified"] = not seal.verify(d)
+    return m
+
+
 def pdf_png(pdf: Path, out: Path) -> None:
     subprocess.run(["pdftoppm", "-r", "90", "-png", "-singlefile", "-f", "1", "-l", "1", str(pdf), str(out.with_suffix(""))], check=True)
 
@@ -53,6 +64,7 @@ def main() -> None:
             "prices": res["medicine_prices"], "voice": res["voice"], "messages": res["messages"],
             "grievance": res["grievance_draft"], "ombudsman": res.get("ombudsman_draft"), "thread": thread, "live_calls": calls,
             "sie": res["sie"], "claim": res.get("claim"), "ocr_route": res.get("ocr_route"),
+            "precedents": res.get("precedents"), "seal": sealed(RUN / cid),
             "grievance_status": case.get("grievance"), "letter_date": case["insurer_settlement"]["letter_date"],
         })
     voice = ASSETS / "voice"

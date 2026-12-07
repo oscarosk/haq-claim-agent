@@ -180,7 +180,7 @@ h3{font-size:18px;margin:28px 0 8px}
 details.md summary{cursor:pointer;font-weight:600;font-size:18px}
 
 @media (max-width:1180px){.desk{grid-template-columns:260px minmax(0,1fr)}.rail{grid-column:1/-1;border-left:0;border-top:1px solid var(--rule)}}
-@media (max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px 12px}.bar nav{margin-left:0;order:3;width:100%}.bar nav a{padding:4px 10px;font-size:15px}.lang{margin-left:auto}.facts{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:auto 1fr;gap:2px 14px}.work{padding:18px 16px 50px}.head h1{font-size:24px}.letter{padding:24px 20px}.desk{grid-template-columns:1fr}.inbox{border-right:0;border-bottom:1px solid var(--rule)}.docs{grid-template-columns:1fr 1fr}.sheet{padding:18px}.mark{font-size:15px}.margin-total{position:static;display:inline-block;margin-top:14px}.headline{grid-template-columns:1fr 1fr}.bar .who,.bar nav a:last-child{display:none}.msg{max-width:92%}}
+@media (max-width:760px){.bar{flex-wrap:wrap;height:auto;padding:10px 14px;gap:8px 12px}.bar nav{margin-left:0;order:3;width:100%}.bar nav a{padding:4px 10px;font-size:15px}.lang{margin-left:auto}.facts{grid-auto-flow:row;grid-template-rows:none;grid-template-columns:auto 1fr;gap:2px 14px}.work{padding:18px 16px 50px}.head h1{font-size:24px}.letter{padding:24px 20px}.desk{grid-template-columns:1fr}.inbox{border-right:0;border-bottom:1px solid var(--rule)}.docs{grid-template-columns:1fr 1fr}.sheet{padding:18px}.mark{font-size:15px}.margin-total{position:static;display:inline-block;margin-top:14px}.headline{grid-template-columns:1fr 1fr}.bar .who,.bar nav a:last-child{display:none}.msg{max-width:92%}.lt thead{display:none}.lt tbody{display:block}.lt tr.row{display:grid;grid-template-columns:1fr auto auto;gap:4px 14px;padding:12px 0;border-bottom:1px solid #eceff3}.lt tr.row td{padding:0;border:0}.lt tr.row td:nth-child(4){grid-column:1/-1;width:auto!important}.lt tr.why{display:block}.lt tr.why[hidden]{display:none}.lt tr.why td{display:block;padding:8px 0}table.plain{display:block;overflow-x:auto}body{overflow-x:hidden}}
 </style>
 </head>
 <body>
@@ -314,27 +314,33 @@ function conversation(c){
   return h + `</div>`;
 }
 
-function letter(c){
-  if (!c.grievance) return `<div class="sheet letter"><p>No letter is needed. Every deduction follows the policy, so there is nothing to claim, and Haq has told the family so.</p></div>`;
-  const key = c.id + "-letter", st = store.get(key);
+function letterHtml(src){
   let html = "", tbl = [];
   const flush = () => { if (!tbl.length) return; const rows = tbl.filter(r=>!/^\|[-| ]+\|$/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|").map(x=>x.trim()));
       html += "<table><tr>"+rows[0].map((x,i)=>`<th class="${i?"n":""}">${esc(x)}</th>`).join("")+"</tr>"+rows.slice(1).map(r=>"<tr>"+r.map((x,i)=>`<td class="${i?"n":""}">${esc(x)}</td>`).join("")+"</tr>").join("")+"</table>"; tbl=[]; };
-  for (const l of c.grievance.split("\n")){
+  for (const l of src.split("\n")){
     if (l.startsWith("|")) { tbl.push(l); continue; } flush();
     if (!l.trim()) continue;
     if (/^The policy wording states:/.test(l)) html += `<blockquote>${esc(l)}</blockquote>`;
     else if (/^\(Draft prepared by Haq/.test(l)) html += `<p style="color:var(--faint);font-size:14px">${esc(l)}</p>`;
+    else if (/^(COMPLAINT TO|Status:)/.test(l)) html += `<p><b>${esc(l)}</b></p>`;
     else if (/^(To|Subject):/.test(l)) html += `<p><b>${esc(l.split(":")[0])}:</b>${esc(l.slice(l.indexOf(":")+1))}</p>`;
     else html += `<p>${esc(l)}</p>`;
   }
   flush();
+  return html;
+}
+
+function letter(c){
+  if (!c.grievance) return `<div class="sheet letter"><p>No letter is needed. Every deduction follows the policy, so there is nothing to claim, and Haq has told the family so.</p></div>`;
+  const key = c.id + "-letter", st = store.get(key);
+  const html = letterHtml(c.grievance);
   return `<div class="sheet letter"><div class="stampmark ${st==="approved"?"on":""}" id="stamp" aria-hidden="true">Approved 7 Dec 2026</div>${html}</div>
     <div class="acts" style="margin-top:14px"><button class="btn go" id="approve-letter">Approve letter</button><button class="btn" id="hold-letter">Hold</button>
     <span class="state ${st==="approved"?"approved":st==="held"?"held":"pending"}" id="letter-state" role="status">${st==="approved"?"Approved to send to the insurer":st==="held"?"Held":"Waiting for your approval"}</span></div>
     ${c.ombudsman?`<h3 style="margin-top:34px">Next step, prepared now: complaint to the Insurance Ombudsman</h3>
     <p style="color:var(--graphite);font-size:15px;margin:0 0 10px">Held by Haq until the 30 days are up. It has the particulars Rule 14 of the Insurance Ombudsman Rules asks for.</p>
-    <div class="sheet letter" style="white-space:pre-wrap;font-size:14.5px">${esc(c.ombudsman)}</div>`:""}`;
+    <div class="sheet letter ombud">${letterHtml(c.ombudsman)}</div>`:""}`;
 }
 
 function evidence(c){
@@ -349,7 +355,13 @@ function evidence(c){
   <table class="plain"><tr><td>Policy wording</td><td>${esc(c.policy.uin)}</td></tr><tr><td>Room limit for this sum insured</td><td>${inr(c.policy.room_limit_per_day)} a day</td></tr>
   <tr><td>Not cut by the room-rent rule</td><td>${esc((c.policy.proportionate_excluded||[]).join(", "))}</td></tr><tr><td>Co-payment</td><td>${c.policy.copay_pct}% of every claim</td></tr>
   <tr><td>Quoted clauses found word for word</td><td>${c.policy.quotes_verified_in_wording?"Yes":"No"}</td></tr></table>
-  ${over.length?`<h3>Medicines above the government ceiling price</h3><p style="color:var(--graphite);font-size:15px;margin:0 0 8px">About ${inr(c.prices.possible_overcharge_by_hospital)} in total. This is a question for the hospital, not the insurer, so it is not in the letter.</p>
+  ${c.precedents&&c.precedents.awards&&c.precedents.awards.length?`<h3>Ombudsman awards cited in the letters</h3>
+  <p style="color:var(--graphite);font-size:15px;margin:0 0 8px">Found on SIE (bge-m3, then Qwen3-Reranker-4B) among ${c.precedents.stats.decided} decided room-rent and proportionate-deduction awards in the Council for Insurance Ombudsmen’s published compilations. In ${c.precedents.stats.family_got_money} of them the insurer was told to pay. Outcomes are quoted word for word.</p>
+  <table class="plain"><tr><th>Complaint</th><th>Award date</th><th>Outcome, as written in the award</th><th class="n">Match</th></tr>${c.precedents.awards.map(x=>`<tr><td>${esc(x.complaint_no)}</td><td>${esc(x.award_date||"–")}</td><td>“${esc(x.outcome)}”</td><td class="n">${x.score.toFixed(2)}</td></tr>`).join("")}</table>`:""}
+  ${c.seal?`<h3>Sealed evidence</h3>
+  <p style="color:var(--graphite);font-size:15px;margin:0 0 8px">${c.seal.verified?"✓ Signature checked against Haq’s public key. ":""}Each document and each file Haq wrote is fingerprinted (SHA-256) and the set is signed (Ed25519). Change one rupee in the letter or swap a photo and <code>python -m haq.seal verify</code> reports it.</p>
+  <table class="plain">${[...Object.entries(c.seal.inputs).map(([k,v])=>["Given by the family: "+k,v]),...Object.entries(c.seal.outputs).map(([k,v])=>["Written by Haq: "+k,v])].map(([k,v])=>`<tr><td>${esc(k)}</td><td><code>${v.slice(0,16)}…</code></td></tr>`).join("")}</table>`:""}
+  ${over.length?`<h3>Medicines above the government ceiling price</h3><p style="color:var(--graphite);font-size:15px;margin:0 0 8px">About ${inr(Math.round(c.prices.possible_overcharge_by_hospital))} in total. This is a question for the hospital, not the insurer, so it is not in the letter.</p>
   <table class="plain"><tr><th>Medicine</th><th class="n">Qty</th><th class="n">Billed</th><th class="n">Ceiling</th></tr>${over.map(p=>`<tr><td>${esc(p.description)}</td><td class="n">${p.qty}</td><td class="n">₹${p.billed_rate}</td><td class="n">₹${p.ceiling_per_unit}</td></tr>`).join("")}</table>`:""}
   ${calls.length?`<h3>Every model call in a live run, cache off</h3><table class="plain"><tr><th>Step</th><th>Model on SIE</th><th class="n">Seconds</th><th class="n">Credits</th></tr>
   ${calls.map(x=>`<tr><td>${esc(x.op)}</td><td>${esc(x.model)}</td><td class="n">${x.seconds.toFixed(1)}${x.seconds>60?" (cold start)":""}</td><td class="n">${x.credits??0}</td></tr>`).join("")}
@@ -377,6 +389,7 @@ function rail(c){
       <div class="check">${a.recoverable_from_insurer===c.expected.recoverable?"✓ Matches the hand-worked answer":"Differs from the hand-worked answer"}</div>
       ${wrong.length?`<dl>${wrong.map(l=>`<dt>${esc(label(l.description))}</dt><dd>${inr(l.at_stake)}</dd>`).join("")}
         <dt>Less the ${a.copay.policy_pct}% co-payment</dt><dd>− ${bare(a.short_paid_before_copay - a.recoverable_from_insurer)}</dd></dl>`:""}
+      ${c.precedents&&c.precedents.stats?`<p style="font-size:13.5px;color:var(--graphite);margin:12px 0 0">In ${c.precedents.stats.family_got_money} of ${c.precedents.stats.decided} published Ombudsman awards on room-rent deductions, the insurer was told to pay. Two are cited in the letter.</p>`:""}
       ${a.if_no_room_category_billing?`<p style="font-size:13.5px;color:var(--amber);margin:12px 0 0"><b>Also ask the hospital:</b> if it charges the same for every room category, the policy forbids the proportionate cut and ${inr(a.if_no_room_category_billing.recoverable)} would be due.</p>`:""}
       <div class="next">${s.f==="approval"?`<button class="btn primary" data-tab="letter">Review the letter</button>`:s.f==="waiting"?`<button class="btn" data-tab="timeline">See the deadlines</button>`:`<button class="btn" data-tab="conversation">See the message to the family</button>`}</div></div>
     <h4>Checked before anything goes out</h4>
