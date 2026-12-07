@@ -120,6 +120,9 @@ def call(op: str, model: str, *args: Any, use_cache: bool = True, **kwargs: Any)
         use_cache = False
     key = _key(op, model, args, kwargs)
     path = CACHE / f"{key}.json"
+    if os.environ.get("HAQ_LOG_KEYS"):
+        with open(os.environ["HAQ_LOG_KEYS"], "a") as f:
+            f.write(key + "\n")
     if use_cache and path.exists():
         saved = json.loads(path.read_text())
         LEDGER.add(Call(model, op, 0.0, 0.0, True, cached=True, note_credits=saved.get("credits") or 0.0))

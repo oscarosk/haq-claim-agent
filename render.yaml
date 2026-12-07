@@ -1,0 +1,15 @@
+# Render blueprint for the live demo (free plan). Set SIE_API_KEY in the Render dashboard; never commit it.
+services:
+  - type: web
+    name: haq
+    runtime: python
+    plan: free
+    buildCommand: sh space/build.sh && pip install -r _space/requirements.txt
+    startCommand: cd _space && python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: SIE_BASE_URL
+        value: https://api.superlinked.com
+      - key: SIE_API_KEY
+        sync: false
