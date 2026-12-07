@@ -243,7 +243,7 @@ function note(l, c){
   if (l.verdict==="wrong"){
     let why = "No room-rent cut applies to this line.";
     const m = r.match(/Not reduced: (\w+) is excluded/);
-    if (m) why = `${m[1][0].toUpperCase()+m[1].slice(1)} are exempt from the room-rent cut.`;
+    if (m) why = `${({pharmacy:"Medicines",consumables:"Consumables",diagnostics:"Diagnostics",implants:"Implants and devices"})[m[1]]||m[1]} are exempt from the room-rent cut.`;
     if (/within the policy limit/.test(r)) why = `The room was within the ${inr(c.policy.room_limit_per_day)} a day limit.`;
     return `<div class="mark"><span class="fix">Should be ${inr(l.policy_payable)}.</span> ${why}</div>`;
   }

@@ -100,7 +100,9 @@ def _note(l: dict, r: dict) -> str:
     if l["verdict"] == "wrong":
         t = "No room-rent cut applies to this line."
         if "Not reduced:" in why:
-            t = why.split("Not reduced:")[1].split(" is excluded")[0].strip().capitalize() + " are exempt from the room-rent cut."
+            head = why.split("Not reduced:")[1].split(" is excluded")[0].strip()
+            t = {"pharmacy": "Medicines", "consumables": "Consumables", "diagnostics": "Diagnostics",
+                 "implants": "Implants and devices"}.get(head, head.capitalize()) + " are exempt from the room-rent cut."
         if "within the policy limit" in why:
             t = f"The room was within the {_indian(r['policy']['room_limit_per_day'])} a day limit."
         return f"<span class='mark'><b>Should be {_indian(l['policy_payable'])}.</b> {E(t)}</span>"
@@ -148,7 +150,7 @@ def run(bill, pharmacy, letter_file, voice, language, request: gr.Request):
     msg = _allowed(ip)
     if msg:
         raise gr.Error(msg)
-    with LOCK, tempfile.TemporaryDirectory() as tmp:
+    with LOCK, tempfile.TemporaryDirectory() as tmp:  # noqa: SIM117
         case = Path(tmp) / "your_claim"
         inp = case / "inputs"
         inp.mkdir(parents=True)
@@ -171,7 +173,16 @@ def run(bill, pharmacy, letter_file, voice, language, request: gr.Request):
         return render(r, time.time() - t)
 
 
-def sample(name):
+def sample(name, request: gr.Request = None):
+    fwd = (request.headers.get("x-forwarded-for", "") if request else "").split(",")[0].strip()
+    ip = "sample:" + (fwd or (request.client.host if request and request.client else "unknown"))
+    q = RECENT.setdefault(ip, deque())
+    now = time.time()
+    while q and now - q[0] > 3600:
+        q.popleft()
+    if len(q) >= 30:
+        raise gr.Error("Too many sample runs from here in the last hour. Try again later.")
+    q.append(now)
     cid = SAMPLES[name]
     d = ROOT / "samples" / cid
     with LOCK:
