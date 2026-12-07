@@ -1,0 +1,165 @@
+{
+ "id": "b06_gopal",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Rekha Hegde (daughter-in-law)",
+  "language": "kn"
+ },
+ "patient": {
+  "name": "Gopal Hegde",
+  "age": 58,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Malnad Care Hospital, Shivamogga (fictional)",
+  "differential_billing": true,
+  "room_label": "Single room (Rs 6,000/day)",
+  "bill_note": "Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Tunga General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 250000,
+  "policy_no": "AS/2026/260481"
+ },
+ "admission": {
+  "admitted": "2026-06-09",
+  "discharged": "2026-06-11",
+  "days": 2,
+  "department": "General Surgery",
+  "diagnosis": "Right inguinal hernia",
+  "procedure": "Laparoscopic TEP hernia repair with polypropylene mesh",
+  "history": "Right groin swelling for 1 year with dragging pain.",
+  "course": "Laparoscopic TEP repair on 09-06-2026 under GA. Uneventful, discharged on post-op day 2.",
+  "doctor": "Dr. Mahesh Bhat (fictional), MS · Reg. No. KMC-61027"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Single room (2 days @ 6,000)",
+   "head": "room",
+   "amount": 12000,
+   "days": 2
+  },
+  {
+   "id": "p",
+   "description": "Surgeon, assistant surgeon and anaesthetist fees",
+   "head": "professional",
+   "amount": 18000
+  },
+  {
+   "id": "ot",
+   "description": "Operation theatre charges (laparoscopy)",
+   "head": "ot",
+   "amount": 15000
+  },
+  {
+   "id": "im",
+   "description": "Implant - polypropylene mesh 15 x 15 cm",
+   "head": "implants",
+   "amount": 6500
+  },
+  {
+   "id": "d",
+   "description": "Investigations (CBC, RFT, ECG, USG inguinal, 2D echo)",
+   "head": "diagnostics",
+   "amount": 9600
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy - medicines",
+   "head": "pharmacy",
+   "amount": 5640
+  },
+  {
+   "id": "n",
+   "description": "Attendant diet charges",
+   "head": "non_medical",
+   "amount": 600
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Cefuroxime 1.5 g",
+   "qty": 3,
+   "rate": 210,
+   "amount": 630
+  },
+  {
+   "description": "Inj Propofol 1% 20 ml",
+   "qty": 1,
+   "rate": 390,
+   "amount": 390
+  },
+  {
+   "description": "Inj Atracurium 25 mg",
+   "qty": 2,
+   "rate": 145,
+   "amount": 290
+  },
+  {
+   "description": "Inj Ketorolac 30 mg",
+   "qty": 4,
+   "rate": 22,
+   "amount": 88
+  },
+  {
+   "description": "Inj Ondansetron 4 mg/2 ml",
+   "qty": 3,
+   "rate": 28,
+   "amount": 84
+  },
+  {
+   "description": "Ringer Lactate 500 ml",
+   "qty": 5,
+   "rate": 55,
+   "amount": 275
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 3883,
+   "amount": 3883
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-06-22",
+  "paid": {
+   "r": 10000,
+   "p": 15000,
+   "ot": 12500,
+   "im": 6500,
+   "d": 8000,
+   "ph": 5640,
+   "n": 600
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent eligibility Rs 5,000/day. Proportionate deduction (83.33%) applied on professional, OT and investigation charges. Pharmacy and implant paid in full. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/772146",
+ "ip_no": "IP-26-66501",
+ "bill_no": "IPB/26/86224",
+ "expected": {
+  "short_paid": 1600,
+  "policy_payable": 56278,
+  "recoverable": 1520,
+  "wrong_lines": {
+   "d": 1600
+  },
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "im",
+   "ph"
+  ],
+  "working": "SI Rs 2,50,000 -> room limit = min(2% x 2,50,000 = 5,000, cap 5,000) = Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Room r 2 x 5,000 = 10,000 (right). Ratio 5,000/6,000 = 5/6 under Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics'): p 18,000 x 5/6 = 15,000 (right), ot 15,000 x 5/6 = 12,500 (right). Implant im and pharmacy ph exempt, paid in full (right). Diagnostics d is EXEMPT (Note 2 (c)) so 9,600 payable; insurer cut it by 5/6 to 8,000, short 1,600. Attendant diet n is NOT payable (Annexure A List I item 9, 'Food charges other than patient's diet provided by hospital') yet the insurer admitted 600 - an overpayment. Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 59,240; 5% co-pay Rs 2,962; policy_payable Rs 56,278. Insurer admitted Rs 58,240 before co-pay, co-pay Rs 2,912, net paid Rs 55,328. short_paid Rs 1,600; recoverable = short_paid less 5% co-pay share = 1,600 - 80 = Rs 1,520 (co-pay share rounded half-up to the nearest rupee). Overpaid line(s) NOT offset against short-paid lines: n overpaid by Rs 600. Net of everything the family is actually Rs 950 away from the policy-correct payout, but per the rules the recoverable figure is shown without offset."
+ }
+}

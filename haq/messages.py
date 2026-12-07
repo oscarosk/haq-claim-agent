@@ -11,6 +11,7 @@ Nothing is sent from here: messages go to an approval queue.
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -23,7 +24,8 @@ from haq.config import rules as _rules
 TRANSLATE = _rules()["models"]["translate"]
 BACK_MIN = _rules()["translation"]["back_translation_min_similarity"]
 GUARD = _rules()["models"]["guard"]
-LANG_NAMES = {"hi": "Hindi", "mr": "Marathi", "en": "English"}
+LANG_NAMES = {"hi": "Hindi", "mr": "Marathi", "en": "English", "bn": "Bengali", "gu": "Gujarati", "ta": "Tamil",
+              "te": "Telugu", "kn": "Kannada", "ml": "Malayalam", "pa": "Punjabi", "or": "Odia", "ur": "Urdu"}
 
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 _DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
@@ -41,8 +43,13 @@ class OutMessage:
     hold_reasons: list[str] = field(default_factory=list)
 
 
+def _ascii_digits(s: str) -> str:
+    """Any script's digits (Devanagari, Bengali, Gujarati, Tamil...) as 0-9, so numbers compare across scripts."""
+    return "".join(str(unicodedata.digit(ch)) if ch.isdigit() and not ch.isascii() else ch for ch in s)
+
+
 def _numbers(s: str) -> list[str]:
-    return sorted(n.replace(",", "") for n in _NUM.findall(s.translate(_DEVANAGARI_DIGITS)))
+    return sorted(n.replace(",", "") for n in _NUM.findall(_ascii_digits(s.translate(_DEVANAGARI_DIGITS))))
 
 
 def _sentences(text: str) -> list[str]:
@@ -64,7 +71,7 @@ def glossary_for(text: str) -> str:
 def _ask(text: str, lang: str) -> str:
     r = sie.call("chat_completions", TRANSLATE,
                  [{"role": "user", "content": f"Translate the following text into {LANG_NAMES[lang]}. "
-                                              f"Keep every number exactly as written. {glossary_for(text)} "
+                                              f"Keep every number exactly as written{'' if lang in ('hi', 'mr') else ', in Western digits'}. {glossary_for(text) if lang in ('hi', 'mr') else ''} "
                                               f"Use everyday spoken {LANG_NAMES[lang]}. Output only the translation.\n\n{text}"}],
                  max_completion_tokens=700, temperature=0.0)
     return r["choices"][0]["message"]["content"].strip()

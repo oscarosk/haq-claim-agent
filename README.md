@@ -3,7 +3,7 @@
 - **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
 - **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
 - **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi, asks when a document or a voice note is unclear, and drafts the grievance to the insurer. It holds the Ombudsman step until the 30-day rule allows it. Nothing is sent until a person approves it. Every case also produces structured JSON.
-- **Proof:** All 5 synthetic cases come out exact to the rupee against hand-worked answers, including one where the insurer was right and Haq correctly finds nothing to claim. An LLM doing the audit on SIE (Qwen3.8-27B) gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the trivial baseline at predicting the verdict. That is why Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
+- **Proof:** On **10 blind claims written by a separate agent that never saw Haq's code**, Haq gets **8/10 exact to the rupee** (2/10 on the first run; the two fixes and the two remaining misses are written up). The 5 demo cases are exact under two real policy wordings, and the answers change correctly when the wording changes (10/10). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
 
 Superlinked has permission to republish this project as an example.
 
@@ -83,6 +83,26 @@ What we learned:
 - **A frontier baseline caught a rule we had missed.** Sonnet's first answers differed from ours by exactly 5%. Arogya Sanjeevani has a mandatory 5% co-payment. Haq now reads it from the wording and tests for it. With our first, looser question, Opus applied the co-pay in only 1 of 4 cases. With the sharper question, both frontier models match Haq.
 - **We do not claim to beat a frontier model on clean synthetic documents.** What Haq gives instead: every rupee comes from code you can read, every cited clause is verified word for word, the same input gives the same answer, and it runs on open models that can be self-hosted. That last point matters for a family's medical records.
 - **The small LLM should not do the maths.** It priced rooms at the cap even when the room cost less, and it ignored the co-pay. Its 8k context cannot hold the wording anyway.
+
+### Blind held-out set ([`eval/blind/`](eval/blind/RESULTS.md))
+
+Ten claims written from the policy wording alone by a separate agent with no access to Haq's code, cases or results.
+They use six more Indian languages, a hospital without room-category billing, an overpaid line, a ₹1 lakh policy and more.
+
+| Run | Exact | What changed |
+|---|---|---|
+| First | 2/10 | 6 cases crashed: replies only supported Hindi, Marathi and English |
+| Second | 7/10 | Replies in 12 Indian languages; number check reads every script's digits |
+| Third | **8/10** | "Investigations" (plural) now reads as diagnostics; it had been matched to "medical records" |
+
+Still wrong: a hospital that does not bill by room category (Haq cannot see this in the documents and should ask), and
+one disputed line of laparoscopy instruments. Details in the results file.
+
+### Same bills, two real policy wordings ([`eval/wordings/`](eval/wordings/RESULTS.md))
+
+SBI General's 2020 Arogya Sanjeevani wording exempts only medicines from the room-rent cut; Go Digit's also exempts
+consumables, implants and diagnostics. Haq reads each wording and gets all 10 case–wording pairs right: c1 is ₹11,495
+under Digit and ₹5,795 under SBI.
 
 ### The pieces, measured one at a time
 

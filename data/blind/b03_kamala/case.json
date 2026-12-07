@@ -1,0 +1,165 @@
+{
+ "id": "b03_kamala",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Srinivas Reddy (son)",
+  "language": "te"
+ },
+ "patient": {
+  "name": "Kamala Reddy",
+  "age": 67,
+  "sex": "F"
+ },
+ "hospital": {
+  "name": "Sri Lakshmi Narasimha Hospital, Warangal (fictional)",
+  "differential_billing": true,
+  "room_label": "General ward (Rs 1,800/day)",
+  "bill_note": "Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Deccan Shield General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 100000,
+  "policy_no": "AS/2026/300157"
+ },
+ "admission": {
+  "admitted": "2026-09-02",
+  "discharged": "2026-09-07",
+  "days": 5,
+  "department": "General Medicine",
+  "diagnosis": "Community-acquired pneumonia (right lower lobe)",
+  "procedure": "Medical management (IV antibiotics, nebulisation, oxygen)",
+  "history": "Fever with productive cough and breathlessness for 5 days; SpO2 91% on room air at presentation.",
+  "course": "Treated with IV antibiotics, nebulisation and intermittent oxygen. Afebrile from day 3, weaned off oxygen, discharged on oral antibiotics.",
+  "doctor": "Dr. K. Raghavendra (fictional), MD · Reg. No. TSMC-40518"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - General ward (5 days @ 1,800)",
+   "head": "room",
+   "amount": 9000,
+   "days": 5
+  },
+  {
+   "id": "p",
+   "description": "Consultant physician visit charges",
+   "head": "professional",
+   "amount": 6000
+  },
+  {
+   "id": "d",
+   "description": "Investigations (CBC, CRP, blood culture, chest X-ray, sputum C/S)",
+   "head": "diagnostics",
+   "amount": 7400
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy - medicines, nebulisation and oxygen",
+   "head": "pharmacy",
+   "amount": 8460
+  },
+  {
+   "id": "c",
+   "description": "Ward consumables (IV cannula, IV sets, extension line, sterile gloves)",
+   "head": "consumables",
+   "amount": 1800
+  },
+  {
+   "id": "n1",
+   "description": "Food and beverages for attendant",
+   "head": "non_medical",
+   "amount": 2100
+  },
+  {
+   "id": "n2",
+   "description": "Registration and file opening charges",
+   "head": "non_medical",
+   "amount": 500
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Amoxicillin-Clavulanate 1.2 g",
+   "qty": 15,
+   "rate": 128,
+   "amount": 1920
+  },
+  {
+   "description": "Inj Azithromycin 500 mg",
+   "qty": 5,
+   "rate": 165,
+   "amount": 825
+  },
+  {
+   "description": "Budesonide respules 0.5 mg",
+   "qty": 10,
+   "rate": 38,
+   "amount": 380
+  },
+  {
+   "description": "Levosalbutamol + Ipratropium respules",
+   "qty": 10,
+   "rate": 22,
+   "amount": 220
+  },
+  {
+   "description": "Medical oxygen (per hour)",
+   "qty": 36,
+   "rate": 60,
+   "amount": 2160
+  },
+  {
+   "description": "Tab Paracetamol 650 mg",
+   "qty": 15,
+   "rate": 2,
+   "amount": 30
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 2925,
+   "amount": 2925
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-09-18",
+  "paid": {
+   "r": 9000,
+   "p": 6000,
+   "d": 7400,
+   "ph": 8460,
+   "c": 1800,
+   "n1": 0,
+   "n2": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent within eligibility of Rs 2,000/day. Attendant food (List I item 9) and registration/file opening charges (List IV item 1, List II item 34) not payable. 5% co-payment deducted as per policy."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/798002",
+ "ip_no": "IP-26-70044",
+ "bill_no": "IPB/26/89231",
+ "expected": {
+  "short_paid": 0,
+  "policy_payable": 31027,
+  "recoverable": 0,
+  "wrong_lines": {},
+  "correct_lines": [
+   "r",
+   "p",
+   "d",
+   "ph",
+   "c",
+   "n1",
+   "n2"
+  ],
+  "working": "SI Rs 1,00,000 -> room limit = min(2% x 1,00,000 = 2,000, cap 5,000) = Rs 2,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room'). General ward Rs 1,800/day is within the limit, so no cap and no proportionate deduction. All medical lines (r, p, d, ph, c) are payable in full and the insurer paid them in full. n1 attendant food is not payable (Annexure A List I item 9, 'Food charges other than patient's diet'); n2 registration / file opening is not payable (List IV item 1, List II item 34). Insurer's 5% co-pay on the admissible total is right per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). INSURER COMPLETELY RIGHT. Totals: policy-admissible before co-pay Rs 32,660; 5% co-pay Rs 1,633; policy_payable Rs 31,027. Insurer admitted Rs 32,660 before co-pay, co-pay Rs 1,633, net paid Rs 31,027. short_paid Rs 0; recoverable = short_paid less 5% co-pay share = 0 - 0 = Rs 0 (co-pay share rounded half-up to the nearest rupee). Nothing to claim back."
+ }
+}

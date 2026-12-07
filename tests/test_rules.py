@@ -105,3 +105,11 @@ def test_pipe_tables_without_outer_pipes():
 def test_bill_total(md, want):
     from haq.pipeline import bill_total
     assert bill_total(md) == want
+
+
+@pytest.mark.parametrize("line", ["Investigations (CBC, RFT, ECG, USG inguinal)", "Lab tests", "X-rays (2 views)", "Diagnostics"])
+def test_plural_diagnostic_lines_are_diagnostics(line):
+    # found by the blind held-out set: "Investigations" did not match "investigation\b" and went to the IRDAI matcher
+    from haq.heads import KEYWORDS
+    from haq.rules import Head
+    assert next(h for h, pat in KEYWORDS if pat.search(line)) == Head.DIAGNOSTICS

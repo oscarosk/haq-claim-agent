@@ -1,0 +1,166 @@
+{
+ "id": "b05_farida",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Imran Shaikh (son)",
+  "language": "en"
+ },
+ "patient": {
+  "name": "Farida Shaikh",
+  "age": 64,
+  "sex": "F"
+ },
+ "hospital": {
+  "name": "Al-Noor Orthopaedic and Trauma Hospital, Hyderabad (fictional)",
+  "differential_billing": true,
+  "room_label": "Deluxe single room (Rs 8,000/day)",
+  "bill_note": "Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Golconda General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 1000000,
+  "policy_no": "AS/2026/907316"
+ },
+ "admission": {
+  "admitted": "2026-07-20",
+  "discharged": "2026-07-24",
+  "days": 4,
+  "department": "Orthopaedics",
+  "diagnosis": "Closed displaced fracture distal radius, right (fall at home)",
+  "procedure": "Open reduction and internal fixation with volar locking plate",
+  "history": "Slipped in bathroom, fall on outstretched hand; deformity and pain of right wrist.",
+  "course": "ORIF with volar locking plate on 21-07-2026 under brachial block. Post-op X-ray satisfactory, discharged with below-elbow slab.",
+  "doctor": "Dr. Arif Hussain (fictional), MS (Ortho) · Reg. No. TSMC-52390"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Deluxe single room (4 days @ 8,000)",
+   "head": "room",
+   "amount": 32000,
+   "days": 4
+  },
+  {
+   "id": "p",
+   "description": "Orthopaedic surgeon, anaesthetist and physician fees",
+   "head": "professional",
+   "amount": 48000
+  },
+  {
+   "id": "ot",
+   "description": "Operation theatre and C-arm charges",
+   "head": "ot",
+   "amount": 24000
+  },
+  {
+   "id": "im",
+   "description": "Implant - titanium volar distal radius locking plate with screws (sticker attached)",
+   "head": "implants",
+   "amount": 36000
+  },
+  {
+   "id": "d",
+   "description": "Investigations (X-ray wrist, CT wrist, pre-op bloods, ECG)",
+   "head": "diagnostics",
+   "amount": 9600
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy - medicines",
+   "head": "pharmacy",
+   "amount": 14400
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables (sutures, closed suction drain, suction tubing, IV sets)",
+   "head": "consumables",
+   "amount": 7200
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Cefazolin 1 g",
+   "qty": 8,
+   "rate": 95,
+   "amount": 760
+  },
+  {
+   "description": "Inj Ropivacaine 0.5% 20 ml",
+   "qty": 2,
+   "rate": 480,
+   "amount": 960
+  },
+  {
+   "description": "Inj Paracetamol 1 g/100 ml IV",
+   "qty": 8,
+   "rate": 145,
+   "amount": 1160
+  },
+  {
+   "description": "Inj Enoxaparin 40 mg",
+   "qty": 3,
+   "rate": 410,
+   "amount": 1230
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 8,
+   "rate": 62,
+   "amount": 496
+  },
+  {
+   "description": "Tab Calcium + Vitamin D3",
+   "qty": 30,
+   "rate": 8,
+   "amount": 240
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 9554,
+   "amount": 9554
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-08-05",
+  "paid": {
+   "r": 20000,
+   "p": 30000,
+   "ot": 15000,
+   "im": 22500,
+   "d": 9600,
+   "ph": 14400,
+   "c": 7200
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent eligibility Rs 5,000/day (maximum limit). Actual room Rs 8,000/day. Proportionate deduction of 62.5% applied to all associated charges other than pharmacy, consumables and diagnostics. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/785520",
+ "ip_no": "IP-26-68117",
+ "bill_no": "IPB/26/88010",
+ "expected": {
+  "short_paid": 13500,
+  "policy_payable": 125590,
+  "recoverable": 12825,
+  "wrong_lines": {
+   "im": 13500
+  },
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "d",
+   "ph",
+   "c"
+  ],
+  "working": "SI Rs 10,00,000 -> 2% would be 20,000 but the wording caps it at Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Room r: 4 x 5,000 = 20,000 (right). Ratio 5,000/8,000 = 0.625 under Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics'): p 48,000 x 0.625 = 30,000 (right), ot 24,000 x 0.625 = 15,000 (right). Implant im is EXEMPT under Note 2 (b) 'cost of implants and medical devices' and payable in full 36,000; insurer paid 22,500, short 13,500. d, ph, c paid in full (right). Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 132,200; 5% co-pay Rs 6,610; policy_payable Rs 125,590. Insurer admitted Rs 118,700 before co-pay, co-pay Rs 5,935, net paid Rs 112,765. short_paid Rs 13,500; recoverable = short_paid less 5% co-pay share = 13,500 - 675 = Rs 12,825 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

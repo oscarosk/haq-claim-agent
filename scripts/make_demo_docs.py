@@ -134,7 +134,8 @@ def as_photo(png: Path, jpg: Path, seed: int) -> None:
 
 
 def main(case_id: str) -> None:
-    case_dir = ROOT / "data" / "cases" / case_id
+    case_dir = Path(case_id) if Path(case_id).is_dir() else ROOT / "data" / "cases" / case_id
+    case_id = case_dir.name
     c = json.loads((case_dir / "case.json").read_text())
     out = case_dir / "inputs"
     out.mkdir(exist_ok=True)

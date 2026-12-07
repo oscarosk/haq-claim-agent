@@ -1,0 +1,166 @@
+{
+ "id": "b10_vikram",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Kavita Singh (wife)",
+  "language": "hi"
+ },
+ "patient": {
+  "name": "Vikram Singh",
+  "age": 50,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Rajputana Heart and General Hospital, Jaipur (fictional)",
+  "differential_billing": true,
+  "room_label": "Single room (Rs 6,000/day)",
+  "bill_note": "Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Aravali General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 750000,
+  "policy_no": "AS/2026/750093"
+ },
+ "admission": {
+  "admitted": "2026-03-09",
+  "discharged": "2026-03-13",
+  "days": 4,
+  "department": "General Surgery",
+  "diagnosis": "Perianal abscess with low fistula-in-ano",
+  "procedure": "Incision and drainage with fistulotomy",
+  "history": "Painful perianal swelling with fever for 5 days; diabetic on oral agents.",
+  "course": "I&D with fistulotomy on 09-03-2026 under spinal anaesthesia. Daily dressings and sitz baths, IV antibiotics for 72 hours, sugar controlled, discharged on day 4.",
+  "doctor": "Dr. Rajendra Shekhawat (fictional), MS · Reg. No. RMC-29561"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Single room (4 days @ 6,000)",
+   "head": "room",
+   "amount": 24000,
+   "days": 4
+  },
+  {
+   "id": "p",
+   "description": "Surgeon, anaesthetist and diabetologist fees",
+   "head": "professional",
+   "amount": 27000
+  },
+  {
+   "id": "ot",
+   "description": "Operation theatre charges",
+   "head": "ot",
+   "amount": 21000
+  },
+  {
+   "id": "d",
+   "description": "Investigations (CBC, HbA1c, blood sugar series, pus C/S, MRI fistulogram)",
+   "head": "diagnostics",
+   "amount": 8800
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy - medicines and insulin",
+   "head": "pharmacy",
+   "amount": 12620
+  },
+  {
+   "id": "c",
+   "description": "Consumables (IV cannula, IV sets, sterile gloves, seton and suture material)",
+   "head": "consumables",
+   "amount": 4900
+  },
+  {
+   "id": "n",
+   "description": "Attendant food and toiletries",
+   "head": "non_medical",
+   "amount": 1800
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Piperacillin-Tazobactam 4.5 g",
+   "qty": 9,
+   "rate": 520,
+   "amount": 4680
+  },
+  {
+   "description": "Inj Metronidazole 500 mg/100 ml",
+   "qty": 9,
+   "rate": 38,
+   "amount": 342
+  },
+  {
+   "description": "Inj Human Actrapid 40 IU/ml 10 ml",
+   "qty": 1,
+   "rate": 175,
+   "amount": 175
+  },
+  {
+   "description": "Inj Bupivacaine Heavy 0.5% 4 ml",
+   "qty": 1,
+   "rate": 95,
+   "amount": 95
+  },
+  {
+   "description": "Inj Paracetamol 1 g/100 ml IV",
+   "qty": 8,
+   "rate": 145,
+   "amount": 1160
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 8,
+   "rate": 62,
+   "amount": 496
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 5672,
+   "amount": 5672
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-03-25",
+  "paid": {
+   "r": 15000,
+   "p": 22500,
+   "ot": 17500,
+   "d": 8800,
+   "ph": 12620,
+   "c": 4900,
+   "n": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent eligibility Rs 5,000/day. Room rent admitted for 3 days (day of discharge not payable). Proportionate deduction of 83.33% applied to professional and OT charges. Pharmacy, consumables and diagnostics paid in full. Attendant food and toiletries not payable. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/736650",
+ "ip_no": "IP-26-61288",
+ "bill_no": "IPB/26/82731",
+ "expected": {
+  "short_paid": 5000,
+  "policy_payable": 82004,
+  "recoverable": 4750,
+  "wrong_lines": {
+   "r": 5000
+  },
+  "correct_lines": [
+   "p",
+   "ot",
+   "d",
+   "ph",
+   "c",
+   "n"
+  ],
+  "working": "SI Rs 7,50,000 -> 2% = 15,000 but capped at Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Admitted 09-03 and discharged 13-03 = 4 days billed. Room r admissible 4 x 5,000 = 20,000. The insurer admitted only 3 days (15,000) on the ground that the 'day of discharge is not payable' - no such exclusion exists in the wording; the limit is 'per day' of hospitalisation and the hospital billed 4 days. Short 5,000. Ratio 5,000/6,000 = 5/6 under Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics'): p 27,000 x 5/6 = 22,500 (right), ot 21,000 x 5/6 = 17,500 (right). d, ph, c exempt and paid in full (right). n not payable (Annexure A List I item 9, List II items 12-13). Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 86,320; 5% co-pay Rs 4,316; policy_payable Rs 82,004. Insurer admitted Rs 81,320 before co-pay, co-pay Rs 4,066, net paid Rs 77,254. short_paid Rs 5,000; recoverable = short_paid less 5% co-pay share = 5,000 - 250 = Rs 4,750 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

@@ -1,0 +1,165 @@
+{
+ "id": "b07_joseph",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Ancy Joseph (daughter)",
+  "language": "ml"
+ },
+ "patient": {
+  "name": "Joseph Varghese",
+  "age": 63,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "St. Gregory Mission Hospital, Kottayam (fictional)",
+  "differential_billing": true,
+  "room_label": "Single room (Rs 5,000/day)",
+  "bill_note": "Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Periyar General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 200000,
+  "policy_no": "AS/2026/233619"
+ },
+ "admission": {
+  "admitted": "2026-05-04",
+  "discharged": "2026-05-08",
+  "days": 4,
+  "department": "Urology",
+  "diagnosis": "Left lower ureteric calculus (9 mm) with hydroureteronephrosis",
+  "procedure": "Left ureteroscopic lithotripsy (URSL) with DJ stenting (stent billed within OT charges)",
+  "history": "Left colicky flank pain with vomiting for 3 days; CT KUB showed 9 mm lower ureteric calculus.",
+  "course": "URSL with laser lithotripsy and DJ stenting on 05-05-2026 under spinal anaesthesia. Catheter removed day 2, discharged pain-free.",
+  "doctor": "Dr. Thomas Kurian (fictional), MCh (Urology) · Reg. No. TCMC-38821"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Single room (4 days @ 5,000)",
+   "head": "room",
+   "amount": 20000,
+   "days": 4
+  },
+  {
+   "id": "p",
+   "description": "Urologist, anaesthetist and consultant fees",
+   "head": "professional",
+   "amount": 25000
+  },
+  {
+   "id": "ot",
+   "description": "Operation theatre and laser charges",
+   "head": "ot",
+   "amount": 14000
+  },
+  {
+   "id": "d",
+   "description": "Investigations (CT KUB, urine C/S, RFT, X-ray KUB)",
+   "head": "diagnostics",
+   "amount": 6500
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy - medicines",
+   "head": "pharmacy",
+   "amount": 8920
+  },
+  {
+   "id": "c",
+   "description": "Urology consumables (guide wire, ureteric access sheath, Foley catheter, laser fibre)",
+   "head": "consumables",
+   "amount": 4300
+  },
+  {
+   "id": "n",
+   "description": "Admission kit, toiletries and attendant meals",
+   "head": "non_medical",
+   "amount": 1750
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Ceftriaxone 1 g",
+   "qty": 8,
+   "rate": 185,
+   "amount": 1480
+  },
+  {
+   "description": "Inj Amikacin 500 mg",
+   "qty": 4,
+   "rate": 62,
+   "amount": 248
+  },
+  {
+   "description": "Inj Drotaverine 40 mg",
+   "qty": 6,
+   "rate": 32,
+   "amount": 192
+  },
+  {
+   "description": "Inj Paracetamol 1 g/100 ml IV",
+   "qty": 6,
+   "rate": 145,
+   "amount": 870
+  },
+  {
+   "description": "Tab Tamsulosin 0.4 mg",
+   "qty": 10,
+   "rate": 14,
+   "amount": 140
+  },
+  {
+   "description": "Sodium Chloride 0.9% 500 ml",
+   "qty": 8,
+   "rate": 48,
+   "amount": 384
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 5606,
+   "amount": 5606
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-05-19",
+  "paid": {
+   "r": 16000,
+   "p": 20000,
+   "ot": 11200,
+   "d": 6500,
+   "ph": 8920,
+   "c": 4300,
+   "n": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent eligibility Rs 4,000/day (2% of SI). Actual Rs 5,000/day. Proportionate deduction of 80% applied to professional and OT charges as per policy; pharmacy, consumables and diagnostics paid in full. Non-medical items not payable. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/760318",
+ "ip_no": "IP-26-65023",
+ "bill_no": "IPB/26/85107",
+ "expected": {
+  "short_paid": 0,
+  "policy_payable": 63574,
+  "recoverable": 0,
+  "wrong_lines": {},
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "d",
+   "ph",
+   "c",
+   "n"
+  ],
+  "working": "SI Rs 2,00,000 -> room limit = min(4,000, 5,000) = Rs 4,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Actual Rs 5,000/day with differential billing, so Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics') applies with ratio 0.8. r 4 x 4,000 = 16,000; p 25,000 x 0.8 = 20,000; ot 14,000 x 0.8 = 11,200 - all as paid. d, ph, c are exempt and were paid in full. n (admission kit, toiletries, attendant meals) not payable under Annexure A List II item 27 / List I item 9. Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). INSURER COMPLETELY RIGHT, even though the proportionate deduction looks large. Totals: policy-admissible before co-pay Rs 66,920; 5% co-pay Rs 3,346; policy_payable Rs 63,574. Insurer admitted Rs 66,920 before co-pay, co-pay Rs 3,346, net paid Rs 63,574. short_paid Rs 0; recoverable = short_paid less 5% co-pay share = 0 - 0 = Rs 0 (co-pay share rounded half-up to the nearest rupee). Nothing to claim back."
+ }
+}

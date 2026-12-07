@@ -1,0 +1,166 @@
+{
+ "id": "b04_suresh",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Pooja Patil (wife)",
+  "language": "mr"
+ },
+ "patient": {
+  "name": "Suresh Patil",
+  "age": 48,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Godavari Nursing Home, Nashik (fictional)",
+  "differential_billing": false,
+  "room_label": "Single room (Rs 5,000/day)",
+  "bill_note": "Paid in full by patient. Hospital certificate attached: surgeon, OT and all other charges are the same for every room category (no differential billing)."
+ },
+ "insurer": {
+  "name": "Narmada General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 200000,
+  "policy_no": "AS/2026/219944"
+ },
+ "admission": {
+  "admitted": "2026-08-11",
+  "discharged": "2026-08-14",
+  "days": 3,
+  "department": "General Surgery",
+  "diagnosis": "Left inguinal hernia (reducible, symptomatic)",
+  "procedure": "Open mesh hernioplasty (Lichtenstein repair) - mesh billed within OT package",
+  "history": "Painful groin swelling for 8 months, increasing on straining.",
+  "course": "Lichtenstein repair on 12-08-2026 under spinal anaesthesia. Uneventful recovery, discharged ambulant.",
+  "doctor": "Dr. Nitin Deshmukh (fictional), MS · Reg. No. MMC-2011-30417"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Single room (3 days @ 5,000)",
+   "head": "room",
+   "amount": 15000,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "Surgeon and anaesthetist fees",
+   "head": "professional",
+   "amount": 20000
+  },
+  {
+   "id": "ot",
+   "description": "Operation theatre charges (including mesh)",
+   "head": "ot",
+   "amount": 12000
+  },
+  {
+   "id": "d",
+   "description": "Pre-operative investigations (CBC, RFT, ECG, X-ray chest, USG groin)",
+   "head": "diagnostics",
+   "amount": 4500
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy - medicines",
+   "head": "pharmacy",
+   "amount": 6800
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables (sutures, spinal needle, IV sets, sterile gloves)",
+   "head": "consumables",
+   "amount": 3100
+  },
+  {
+   "id": "n",
+   "description": "Food for attendant",
+   "head": "non_medical",
+   "amount": 1200
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Cefuroxime 1.5 g",
+   "qty": 4,
+   "rate": 210,
+   "amount": 840
+  },
+  {
+   "description": "Inj Bupivacaine Heavy 0.5% 4 ml",
+   "qty": 1,
+   "rate": 95,
+   "amount": 95
+  },
+  {
+   "description": "Inj Diclofenac 75 mg",
+   "qty": 6,
+   "rate": 18,
+   "amount": 108
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 6,
+   "rate": 62,
+   "amount": 372
+  },
+  {
+   "description": "Ringer Lactate 500 ml",
+   "qty": 6,
+   "rate": 55,
+   "amount": 330
+  },
+  {
+   "description": "Tab Aceclofenac + Paracetamol",
+   "qty": 10,
+   "rate": 9,
+   "amount": 90
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 4965,
+   "amount": 4965
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-08-26",
+  "paid": {
+   "r": 12000,
+   "p": 16000,
+   "ot": 9600,
+   "d": 4500,
+   "ph": 6800,
+   "c": 3100,
+   "n": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent eligibility Rs 4,000/day (2% of SI). Room restricted to Rs 12,000; proportionate deduction of 80% applied to surgeon and OT charges (pharmacy, consumables and diagnostics exempt). Attendant food not payable. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/790377",
+ "ip_no": "IP-26-69812",
+ "bill_no": "IPB/26/88705",
+ "expected": {
+  "short_paid": 6400,
+  "policy_payable": 55480,
+  "recoverable": 6080,
+  "wrong_lines": {
+   "p": 4000,
+   "ot": 2400
+  },
+  "correct_lines": [
+   "r",
+   "d",
+   "ph",
+   "c",
+   "n"
+  ],
+  "working": "SI Rs 2,00,000 -> room limit = min(4,000, 5,000) = Rs 4,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room'); room r capped at 3 x 4,000 = 12,000 (insurer right). BUT the hospital does not follow differential billing (certificate on file), so under Section C.I.1 Note 3 ('Proportionate deductions will not apply in respect of the hospitals which do not follow differential billing') NO proportionate deduction applies to other heads. p is payable in full 20,000 (insurer 16,000, short 4,000); ot payable in full 12,000 (insurer 9,600, short 2,400). d, ph, c paid in full (right). n attendant food not payable (Annexure A List I item 9) - 0 is right. Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 58,400; 5% co-pay Rs 2,920; policy_payable Rs 55,480. Insurer admitted Rs 52,000 before co-pay, co-pay Rs 2,600, net paid Rs 49,400. short_paid Rs 6,400; recoverable = short_paid less 5% co-pay share = 6,400 - 320 = Rs 6,080 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

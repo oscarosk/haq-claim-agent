@@ -422,11 +422,11 @@ function md(src){
 }
 function proof(){
   const E = D.evals || {};
-  const order = [["eval/cases/RESULTS.md","The same claims, done three ways"],["eval/reading/RESULTS.md","Reading the documents"],["eval/matching/RESULTS.md","Bill lines to the IRDAI non-payable list"],
+  const order = [["eval/blind/RESULTS.md","Ten blind claims we did not write"],["eval/wordings/RESULTS.md","Same bills, two real policy wordings"],["eval/cases/RESULTS.md","The same claims, done three ways"],["eval/reading/RESULTS.md","Reading the documents"],["eval/matching/RESULTS.md","Bill lines to the IRDAI non-payable list"],
     ["eval/bakeoff/RESULTS.md","Which model for each step"],["eval/redteam/RESULTS.md","Red-team of outgoing messages"],["eval/ombudsman/RESULTS.md","118 real Insurance Ombudsman awards"]];
   $("#app").innerHTML = `<div class="proof"><h1>How we know it works</h1>
     <p class="lede">Every figure on this page is measured and copied from the results files in the repository. Where something did not work, the page says so.</p>
-    <div class="headline"><div><b>5 of 5</b><span>claims exact to the rupee</span></div><div><b>201 of 201</b><span>document fields read correctly</span></div>
+    <div class="headline"><div><b>8 of 10</b><span>blind claims, written without seeing our code, exact to the rupee</span></div><div><b>201 of 201</b><span>document fields read correctly</span></div>
       <div><b>6 of 6</b><span>harmful drafts held before sending</span></div><div><b>25 credits</b><span>to read a bill photo, a fifth of the first choice</span></div></div>
     <div class="md"><video controls preload="none" poster="video/poster.jpg" style="width:100%;border-radius:4px" src="video/haq_demo.mp4"></video><p>The demo video, 4 minutes 49 seconds. The narration and the family’s voice notes are synthetic voices.</p></div>
     ${order.filter(([k])=>E[k]).map(([k,n],i)=>`<details class="md" ${i<2?"open":""}><summary>${n}</summary>${md(E[k]).replace(/^<h1>.*?<\/h1>/,"")}</details>`).join("")}</div>`;

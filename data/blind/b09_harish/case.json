@@ -1,0 +1,174 @@
+{
+ "id": "b09_harish",
+ "synthetic": true,
+ "note": "Blind held-out case written from the policy wording only.",
+ "family": {
+  "contact": "Nidhi Mehta (daughter)",
+  "language": "gu"
+ },
+ "patient": {
+  "name": "Harish Mehta",
+  "age": 56,
+  "sex": "M"
+ },
+ "hospital": {
+  "name": "Sabarmati Lifeline Hospital, Ahmedabad (fictional)",
+  "differential_billing": true,
+  "room_label": "Single room (Rs 4,000/day)",
+  "bill_note": "Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Kutch General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 500000,
+  "policy_no": "AS/2026/540772"
+ },
+ "admission": {
+  "admitted": "2026-04-13",
+  "discharged": "2026-04-16",
+  "days": 3,
+  "department": "ENT",
+  "diagnosis": "Chronic rhinosinusitis with nasal polyposis and deviated nasal septum",
+  "procedure": "Functional endoscopic sinus surgery (FESS) with septoplasty",
+  "history": "Nasal obstruction, anosmia and recurrent sinusitis for 3 years not responding to medical therapy.",
+  "course": "FESS with septoplasty on 14-04-2026 under GA. Nasal packs removed day 2, discharged on nasal douching and oral antibiotics.",
+  "doctor": "Dr. Kalpesh Shah (fictional), MS (ENT) · Reg. No. GMC-G-27714"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Single room (3 days @ 4,000)",
+   "head": "room",
+   "amount": 12000,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "ENT surgeon and anaesthetist fees",
+   "head": "professional",
+   "amount": 22000
+  },
+  {
+   "id": "ot",
+   "description": "Operation theatre and endoscopy equipment charges",
+   "head": "ot",
+   "amount": 16000
+  },
+  {
+   "id": "d",
+   "description": "Investigations (CT PNS, CBC, coagulation profile, ECG)",
+   "head": "diagnostics",
+   "amount": 5400
+  },
+  {
+   "id": "ph",
+   "description": "Pharmacy - medicines",
+   "head": "pharmacy",
+   "amount": 9780
+  },
+  {
+   "id": "c",
+   "description": "Surgical consumables (nasal packs, sutures, sterile gloves, suction catheters, IV sets)",
+   "head": "consumables",
+   "amount": 6800
+  },
+  {
+   "id": "n1",
+   "description": "Toiletries kit (toothbrush, toothpaste, comb, slippers)",
+   "head": "non_medical",
+   "amount": 650
+  },
+  {
+   "id": "n2",
+   "description": "Attendant food charges",
+   "head": "non_medical",
+   "amount": 1950
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Amoxicillin-Clavulanate 1.2 g",
+   "qty": 6,
+   "rate": 128,
+   "amount": 768
+  },
+  {
+   "description": "Inj Tranexamic acid 500 mg",
+   "qty": 6,
+   "rate": 48,
+   "amount": 288
+  },
+  {
+   "description": "Inj Dexamethasone 8 mg",
+   "qty": 3,
+   "rate": 22,
+   "amount": 66
+  },
+  {
+   "description": "Inj Propofol 1% 20 ml",
+   "qty": 2,
+   "rate": 390,
+   "amount": 780
+  },
+  {
+   "description": "Inj Fentanyl 50 mcg/ml 2 ml",
+   "qty": 2,
+   "rate": 64,
+   "amount": 128
+  },
+  {
+   "description": "Xylometazoline 0.1% nasal spray",
+   "qty": 1,
+   "rate": 98,
+   "amount": 98
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 7652,
+   "amount": 7652
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-04-27",
+  "paid": {
+   "r": 12000,
+   "p": 22000,
+   "ot": 16000,
+   "d": 5400,
+   "ph": 9780,
+   "c": 0,
+   "n1": 0,
+   "n2": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent within eligibility. Consumables disallowed as items to be subsumed into procedure charges (Annexure A List III). Toiletries and attendant food not payable. 5% co-payment deducted."
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "claim_no": "CLM/26/HL/748809",
+ "ip_no": "IP-26-63117",
+ "bill_no": "IPB/26/83992",
+ "expected": {
+  "short_paid": 6800,
+  "policy_payable": 68381,
+  "recoverable": 6460,
+  "wrong_lines": {
+   "c": 6800
+  },
+  "correct_lines": [
+   "r",
+   "p",
+   "ot",
+   "d",
+   "ph",
+   "n1",
+   "n2"
+  ],
+  "working": "SI Rs 5,00,000 -> room limit Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')); room Rs 4,000/day is within it, no proportionate deduction. r, p, ot, d, ph paid in full (right). Consumables c: the wording covers 'surgical appliances, medicines and drugs ... and such similar other expenses' (C.I.1(iv)) and Note 2 treats 'pharmacy and consumables' as a payable head; none of the billed items (nasal packs, sutures, sterile gloves - List I item 56 says sterilized gloves payable - suction catheters, IV sets) appears as 'Not Payable' in Annexure A Lists I-IV; List III does not exclude a consumables line as a whole. The insurer's blanket disallowance is wrong: 6,800 short. n1 toiletries not payable (List II items 6, 10, 12, 13); n2 attendant food not payable (List I item 9). Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 71,980; 5% co-pay Rs 3,599; policy_payable Rs 68,381. Insurer admitted Rs 65,180 before co-pay, co-pay Rs 3,259, net paid Rs 61,921. short_paid Rs 6,800; recoverable = short_paid less 5% co-pay share = 6,800 - 340 = Rs 6,460 (co-pay share rounded half-up to the nearest rupee)."
+ }
+}

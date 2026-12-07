@@ -1,0 +1,1539 @@
+[
+ {
+  "case": "b01_anita",
+  "expected": {
+   "short_paid": 5100,
+   "policy_payable": 70322,
+   "recoverable": 4845,
+   "wrong_lines": {
+    "d": 1800,
+    "ph": 2100,
+    "c": 1200
+   },
+   "correct_lines": [
+    "r",
+    "p",
+    "ot"
+   ],
+   "working": "SI Rs 3,00,000 -> room limit = min(2% x 3,00,000 = 6,000, cap 5,000) = Rs 5,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room'). Actual Rs 6,500/day and the hospital follows differential billing, so Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics') applies with ratio 5,000/6,500 = 10/13. Room r: 3 x 5,000 = 15,000 (insurer right). Professional p: 30,000 x 10/13 = 23,076.92 -> 23,077 (right). OT: 18,000 x 10/13 = 13,846.15 -> 13,846 (right). Diagnostics d (7,800), pharmacy ph (9,100) and consumables c (5,200) are EXEMPT from the proportionate cut under Note 2 (a) and (c), so payable in full; the insurer cut each by 10/13 (d 6,000, ph 7,000, c 4,000), short by 1,800 + 2,100 + 1,200 = 5,100. Co-pay 5% on the admissible amount per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 74,023; 5% co-pay Rs 3,701; policy_payable Rs 70,322. Insurer admitted Rs 68,923 before co-pay, co-pay Rs 3,446, net paid Rs 65,477. short_paid Rs 5,100; recoverable = short_paid less 5% co-pay share = 5,100 - 255 = Rs 4,845 (co-pay share rounded half-up to the nearest rupee)."
+  },
+  "haq": {
+   "recoverable": 3705,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Single room (3 days @ 6,500)",
+     "billed": 19500,
+     "insurer_paid": 15000,
+     "policy_payable": 15000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Room billed ₹6,500/day for 3 days; policy allows ₹5,000/day, so ₹15,000 is payable"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Surgeon, anaesthetist and consultant fees",
+     "billed": 30000,
+     "insurer_paid": 23077,
+     "policy_payable": 23077,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.7692 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre charges (laparoscopy suite)",
+     "billed": 18000,
+     "insurer_paid": 13846,
+     "policy_payable": 13846,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.7692 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L4",
+     "description": "Laboratory and radiology (LFT, CBC, USG abdomen, HPE)",
+     "billed": 7800,
+     "insurer_paid": 6000,
+     "policy_payable": 7800,
+     "verdict": "wrong",
+     "at_stake": 1800,
+     "reasons": [
+      "Not reduced: diagnostics is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L5",
+     "description": "Pharmacy - medicines and drugs",
+     "billed": 9100,
+     "insurer_paid": 7000,
+     "policy_payable": 9100,
+     "verdict": "wrong",
+     "at_stake": 2100,
+     "reasons": [
+      "Not reduced: pharmacy is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L6",
+     "description": "Surgical consumables (trocar, clip applicator clips, sutures, IV sets)",
+     "billed": 5200,
+     "insurer_paid": 4000,
+     "policy_payable": 0,
+     "verdict": "overpaid",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'ARTHROSCOPY AND ENDOSCOPY INSTRUMENTS'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 300000,
+    "room_limit_per_day": 5000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 89600,
+     "total": 89600,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 9100,
+     "total": 9100,
+     "ok": true
+    }
+   }
+  }
+ },
+ {
+  "case": "b02_ramesh",
+  "expected": {
+   "short_paid": 19000,
+   "policy_payable": 70813,
+   "recoverable": 18050,
+   "wrong_lines": {
+    "r": 6000,
+    "p": 8000,
+    "ot": 5000
+   },
+   "correct_lines": [
+    "d",
+    "ph",
+    "n"
+   ],
+   "working": "SI Rs 5,00,000 -> room limit = min(2% x 5,00,000 = 10,000, cap 5,000) = Rs 5,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room'). The insurer used '1% of SI = 3,000', which is not in the wording. Actual room Rs 4,500/day is WITHIN the limit, so no room cap and no proportionate deduction (Note 2 only applies 'at rates exceeding the aforesaid limits'). Admissible: r 18,000 (insurer 12,000, short 6,000), p 24,000 (insurer 16,000, short 8,000), ot 15,000 (insurer 10,000, short 5,000). Diagnostics and pharmacy paid in full (right). Admission kit / toiletries line n is not payable (Annexure A List II items 6, 10, 13, 27) so 0 is right. Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 74,540; 5% co-pay Rs 3,727; policy_payable Rs 70,813. Insurer admitted Rs 55,540 before co-pay, co-pay Rs 2,777, net paid Rs 52,763. short_paid Rs 19,000; recoverable = short_paid less 5% co-pay share = 19,000 - 950 = Rs 18,050 (co-pay share rounded half-up to the nearest rupee)."
+  },
+  "haq": {
+   "recoverable": 18050,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Single room (4 days @ 4,500)",
+     "billed": 18000,
+     "insurer_paid": 12000,
+     "policy_payable": 18000,
+     "verdict": "wrong",
+     "at_stake": 6000,
+     "reasons": [
+      "Room billed ₹4,500/day is within the policy limit of ₹5,000/day"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Surgeon, anaesthetist and consultant visit fees",
+     "billed": 24000,
+     "insurer_paid": 16000,
+     "policy_payable": 24000,
+     "verdict": "wrong",
+     "at_stake": 8000,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre and anaesthesia equipment charges",
+     "billed": 15000,
+     "insurer_paid": 10000,
+     "policy_payable": 15000,
+     "verdict": "wrong",
+     "at_stake": 5000,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L4",
+     "description": "Investigations (CBC, CRP, CECT abdomen, HPE)",
+     "billed": 6200,
+     "insurer_paid": 6200,
+     "policy_payable": 6200,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L5",
+     "description": "Pharmacy - medicines and IV fluids",
+     "billed": 11340,
+     "insurer_paid": 11340,
+     "policy_payable": 11340,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L6",
+     "description": "Admission kit and toiletries (comb, toothbrush, slippers)",
+     "billed": 1450,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'ADMISSION KIT'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 500000,
+    "room_limit_per_day": 5000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 75990,
+     "total": 75990,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 11340,
+     "total": 11340,
+     "ok": true
+    }
+   }
+  }
+ },
+ {
+  "case": "b03_kamala",
+  "expected": {
+   "short_paid": 0,
+   "policy_payable": 31027,
+   "recoverable": 0,
+   "wrong_lines": {},
+   "correct_lines": [
+    "r",
+    "p",
+    "d",
+    "ph",
+    "c",
+    "n1",
+    "n2"
+   ],
+   "working": "SI Rs 1,00,000 -> room limit = min(2% x 1,00,000 = 2,000, cap 5,000) = Rs 2,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room'). General ward Rs 1,800/day is within the limit, so no cap and no proportionate deduction. All medical lines (r, p, d, ph, c) are payable in full and the insurer paid them in full. n1 attendant food is not payable (Annexure A List I item 9, 'Food charges other than patient's diet'); n2 registration / file opening is not payable (List IV item 1, List II item 34). Insurer's 5% co-pay on the admissible total is right per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). INSURER COMPLETELY RIGHT. Totals: policy-admissible before co-pay Rs 32,660; 5% co-pay Rs 1,633; policy_payable Rs 31,027. Insurer admitted Rs 32,660 before co-pay, co-pay Rs 1,633, net paid Rs 31,027. short_paid Rs 0; recoverable = short_paid less 5% co-pay share = 0 - 0 = Rs 0 (co-pay share rounded half-up to the nearest rupee). Nothing to claim back."
+  },
+  "haq": {
+   "recoverable": 0,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - General ward (5 days @ 1,800)",
+     "billed": 9000,
+     "insurer_paid": 9000,
+     "policy_payable": 9000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Room billed ₹1,800/day is within the policy limit of ₹2,000/day"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Consultant physician visit charges",
+     "billed": 6000,
+     "insurer_paid": 6000,
+     "policy_payable": 6000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L3",
+     "description": "Investigations (CBC, CRP, blood culture, chest X-ray, sputum C/S)",
+     "billed": 7400,
+     "insurer_paid": 7400,
+     "policy_payable": 7400,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L4",
+     "description": "Pharmacy - medicines, nebulisation and oxygen",
+     "billed": 8460,
+     "insurer_paid": 8460,
+     "policy_payable": 8460,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L5",
+     "description": "Ward consumables (IV cannula, IV sets, extension line, sterile gloves)",
+     "billed": 1800,
+     "insurer_paid": 1800,
+     "policy_payable": 1800,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L6",
+     "description": "Food and beverages for attendant",
+     "billed": 2100,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'ATTENDANT CHARGES'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    },
+    {
+     "line_id": "L7",
+     "description": "Registration and file opening charges",
+     "billed": 500,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'FILE OPENING CHARGES'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 100000,
+    "room_limit_per_day": 2000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 35260,
+     "total": 35260,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 8460,
+     "total": 8460,
+     "ok": true
+    }
+   }
+  }
+ },
+ {
+  "case": "b04_suresh",
+  "expected": {
+   "short_paid": 6400,
+   "policy_payable": 55480,
+   "recoverable": 6080,
+   "wrong_lines": {
+    "p": 4000,
+    "ot": 2400
+   },
+   "correct_lines": [
+    "r",
+    "d",
+    "ph",
+    "c",
+    "n"
+   ],
+   "working": "SI Rs 2,00,000 -> room limit = min(4,000, 5,000) = Rs 4,000/day under Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room'); room r capped at 3 x 4,000 = 12,000 (insurer right). BUT the hospital does not follow differential billing (certificate on file), so under Section C.I.1 Note 3 ('Proportionate deductions will not apply in respect of the hospitals which do not follow differential billing') NO proportionate deduction applies to other heads. p is payable in full 20,000 (insurer 16,000, short 4,000); ot payable in full 12,000 (insurer 9,600, short 2,400). d, ph, c paid in full (right). n attendant food not payable (Annexure A List I item 9) - 0 is right. Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 58,400; 5% co-pay Rs 2,920; policy_payable Rs 55,480. Insurer admitted Rs 52,000 before co-pay, co-pay Rs 2,600, net paid Rs 49,400. short_paid Rs 6,400; recoverable = short_paid less 5% co-pay share = 6,400 - 320 = Rs 6,080 (co-pay share rounded half-up to the nearest rupee)."
+  },
+  "haq": {
+   "recoverable": 0,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Single room (3 days @ 5,000)",
+     "billed": 15000,
+     "insurer_paid": 12000,
+     "policy_payable": 12000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Room billed ₹5,000/day for 3 days; policy allows ₹4,000/day, so ₹12,000 is payable"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Surgeon and anaesthetist fees",
+     "billed": 20000,
+     "insurer_paid": 16000,
+     "policy_payable": 16000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8000 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre charges (including mesh)",
+     "billed": 12000,
+     "insurer_paid": 9600,
+     "policy_payable": 9600,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8000 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L4",
+     "description": "Pre-operative investigations (CBC, RFT, ECG, X-ray chest, USG groin)",
+     "billed": 4500,
+     "insurer_paid": 4500,
+     "policy_payable": 4500,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: diagnostics is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L5",
+     "description": "Pharmacy - medicines",
+     "billed": 6800,
+     "insurer_paid": 6800,
+     "policy_payable": 6800,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: pharmacy is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L6",
+     "description": "Surgical consumables (sutures, spinal needle, IV sets, sterile gloves)",
+     "billed": 3100,
+     "insurer_paid": 3100,
+     "policy_payable": 3100,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: consumables is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L7",
+     "description": "Food for attendant",
+     "billed": 1200,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 200000,
+    "room_limit_per_day": 4000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 62600,
+     "total": 62600,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 6800,
+     "total": 6800,
+     "ok": true
+    }
+   }
+  }
+ },
+ {
+  "case": "b05_farida",
+  "expected": {
+   "short_paid": 13500,
+   "policy_payable": 125590,
+   "recoverable": 12825,
+   "wrong_lines": {
+    "im": 13500
+   },
+   "correct_lines": [
+    "r",
+    "p",
+    "ot",
+    "d",
+    "ph",
+    "c"
+   ],
+   "working": "SI Rs 10,00,000 -> 2% would be 20,000 but the wording caps it at Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Room r: 4 x 5,000 = 20,000 (right). Ratio 5,000/8,000 = 0.625 under Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics'): p 48,000 x 0.625 = 30,000 (right), ot 24,000 x 0.625 = 15,000 (right). Implant im is EXEMPT under Note 2 (b) 'cost of implants and medical devices' and payable in full 36,000; insurer paid 22,500, short 13,500. d, ph, c paid in full (right). Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 132,200; 5% co-pay Rs 6,610; policy_payable Rs 125,590. Insurer admitted Rs 118,700 before co-pay, co-pay Rs 5,935, net paid Rs 112,765. short_paid Rs 13,500; recoverable = short_paid less 5% co-pay share = 13,500 - 675 = Rs 12,825 (co-pay share rounded half-up to the nearest rupee)."
+  },
+  "haq": {
+   "recoverable": 12825,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Deluxe single room (4 days @ 8,000)",
+     "billed": 32000,
+     "insurer_paid": 20000,
+     "policy_payable": 20000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Room billed ₹8,000/day for 4 days; policy allows ₹5,000/day, so ₹20,000 is payable"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Orthopaedic surgeon, anaesthetist and physician fees",
+     "billed": 48000,
+     "insurer_paid": 30000,
+     "policy_payable": 30000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.6250 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre and C-arm charges",
+     "billed": 24000,
+     "insurer_paid": 15000,
+     "policy_payable": 15000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.6250 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L4",
+     "description": "Implant - titanium volar distal radius locking plate with screws (sticker attached)",
+     "billed": 36000,
+     "insurer_paid": 22500,
+     "policy_payable": 36000,
+     "verdict": "wrong",
+     "at_stake": 13500,
+     "reasons": [
+      "Not reduced: implants is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L5",
+     "description": "Investigations (X-ray wrist, CT wrist, pre-op bloods, ECG)",
+     "billed": 9600,
+     "insurer_paid": 9600,
+     "policy_payable": 9600,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: diagnostics is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L6",
+     "description": "Pharmacy - medicines",
+     "billed": 14400,
+     "insurer_paid": 14400,
+     "policy_payable": 14400,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: pharmacy is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L7",
+     "description": "Surgical consumables (sutures, closed suction drain, suction tubing, IV sets)",
+     "billed": 7200,
+     "insurer_paid": 7200,
+     "policy_payable": 7200,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: consumables is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 1000000,
+    "room_limit_per_day": 5000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 171200,
+     "total": 171200,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 14400,
+     "total": null,
+     "ok": true,
+     "fallback": "lightonai/LightOnOCR-3-4B",
+     "fallback_ok": false,
+     "fallback_rows_sum": 14400,
+     "checked_against_bill_line": 14400
+    }
+   }
+  }
+ },
+ {
+  "case": "b06_gopal",
+  "expected": {
+   "short_paid": 1600,
+   "policy_payable": 56278,
+   "recoverable": 1520,
+   "wrong_lines": {
+    "d": 1600
+   },
+   "correct_lines": [
+    "r",
+    "p",
+    "ot",
+    "im",
+    "ph"
+   ],
+   "working": "SI Rs 2,50,000 -> room limit = min(2% x 2,50,000 = 5,000, cap 5,000) = Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Room r 2 x 5,000 = 10,000 (right). Ratio 5,000/6,000 = 5/6 under Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics'): p 18,000 x 5/6 = 15,000 (right), ot 15,000 x 5/6 = 12,500 (right). Implant im and pharmacy ph exempt, paid in full (right). Diagnostics d is EXEMPT (Note 2 (c)) so 9,600 payable; insurer cut it by 5/6 to 8,000, short 1,600. Attendant diet n is NOT payable (Annexure A List I item 9, 'Food charges other than patient's diet provided by hospital') yet the insurer admitted 600 - an overpayment. Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 59,240; 5% co-pay Rs 2,962; policy_payable Rs 56,278. Insurer admitted Rs 58,240 before co-pay, co-pay Rs 2,912, net paid Rs 55,328. short_paid Rs 1,600; recoverable = short_paid less 5% co-pay share = 1,600 - 80 = Rs 1,520 (co-pay share rounded half-up to the nearest rupee). Overpaid line(s) NOT offset against short-paid lines: n overpaid by Rs 600. Net of everything the family is actually Rs 950 away from the policy-correct payout, but per the rules the recoverable figure is shown without offset."
+  },
+  "haq": {
+   "recoverable": 1520,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Single room (2 days @ 6,000)",
+     "billed": 12000,
+     "insurer_paid": 10000,
+     "policy_payable": 10000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Room billed ₹6,000/day for 2 days; policy allows ₹5,000/day, so ₹10,000 is payable"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Surgeon, assistant surgeon and anaesthetist fees",
+     "billed": 18000,
+     "insurer_paid": 15000,
+     "policy_payable": 15000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8333 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre charges (laparoscopy)",
+     "billed": 15000,
+     "insurer_paid": 12500,
+     "policy_payable": 12500,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8333 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L4",
+     "description": "Implant - polypropylene mesh 15 x 15 cm",
+     "billed": 6500,
+     "insurer_paid": 6500,
+     "policy_payable": 6500,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: implants is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L5",
+     "description": "Investigations (CBC, RFT, ECG, USG inguinal, 2D echo)",
+     "billed": 9600,
+     "insurer_paid": 8000,
+     "policy_payable": 9600,
+     "verdict": "wrong",
+     "at_stake": 1600,
+     "reasons": [
+      "Not reduced: diagnostics is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L6",
+     "description": "Pharmacy - medicines",
+     "billed": 5640,
+     "insurer_paid": 5640,
+     "policy_payable": 5640,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: pharmacy is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L7",
+     "description": "Attendant diet charges",
+     "billed": 600,
+     "insurer_paid": 600,
+     "policy_payable": 0,
+     "verdict": "overpaid",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 250000,
+    "room_limit_per_day": 5000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 67340,
+     "total": 67340,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 5640,
+     "total": 5640,
+     "ok": true
+    }
+   }
+  }
+ },
+ {
+  "case": "b07_joseph",
+  "expected": {
+   "short_paid": 0,
+   "policy_payable": 63574,
+   "recoverable": 0,
+   "wrong_lines": {},
+   "correct_lines": [
+    "r",
+    "p",
+    "ot",
+    "d",
+    "ph",
+    "c",
+    "n"
+   ],
+   "working": "SI Rs 2,00,000 -> room limit = min(4,000, 5,000) = Rs 4,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Actual Rs 5,000/day with differential billing, so Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics') applies with ratio 0.8. r 4 x 4,000 = 16,000; p 25,000 x 0.8 = 20,000; ot 14,000 x 0.8 = 11,200 - all as paid. d, ph, c are exempt and were paid in full. n (admission kit, toiletries, attendant meals) not payable under Annexure A List II item 27 / List I item 9. Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). INSURER COMPLETELY RIGHT, even though the proportionate deduction looks large. Totals: policy-admissible before co-pay Rs 66,920; 5% co-pay Rs 3,346; policy_payable Rs 63,574. Insurer admitted Rs 66,920 before co-pay, co-pay Rs 3,346, net paid Rs 63,574. short_paid Rs 0; recoverable = short_paid less 5% co-pay share = 0 - 0 = Rs 0 (co-pay share rounded half-up to the nearest rupee). Nothing to claim back."
+  },
+  "haq": {
+   "recoverable": 0,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Single room (4 days @ 5,000)",
+     "billed": 20000,
+     "insurer_paid": 16000,
+     "policy_payable": 16000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Room billed ₹5,000/day for 4 days; policy allows ₹4,000/day, so ₹16,000 is payable"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Urologist, anaesthetist and consultant fees",
+     "billed": 25000,
+     "insurer_paid": 20000,
+     "policy_payable": 20000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8000 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre and laser charges",
+     "billed": 14000,
+     "insurer_paid": 11200,
+     "policy_payable": 11200,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8000 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L4",
+     "description": "Investigations (CT KUB, urine C/S, RFT, X-ray KUB)",
+     "billed": 6500,
+     "insurer_paid": 6500,
+     "policy_payable": 6500,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: diagnostics is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L5",
+     "description": "Pharmacy - medicines",
+     "billed": 8920,
+     "insurer_paid": 8920,
+     "policy_payable": 8920,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: pharmacy is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L6",
+     "description": "Urology consumables (guide wire, ureteric access sheath, Foley catheter, laser fibre)",
+     "billed": 4300,
+     "insurer_paid": 4300,
+     "policy_payable": 4300,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: consumables is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L7",
+     "description": "Admission kit, toiletries and attendant meals",
+     "billed": 1750,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'ADMISSION KIT'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 200000,
+    "room_limit_per_day": 4000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 80470,
+     "total": 80470,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 8920,
+     "total": null,
+     "ok": true,
+     "fallback": "lightonai/LightOnOCR-3-4B",
+     "fallback_ok": false,
+     "fallback_rows_sum": 8920,
+     "checked_against_bill_line": 8920
+    }
+   }
+  }
+ },
+ {
+  "case": "b08_meera",
+  "expected": {
+   "short_paid": 2000,
+   "policy_payable": 33155,
+   "recoverable": 1900,
+   "wrong_lines": {
+    "r": 2000
+   },
+   "correct_lines": [
+    "p",
+    "d",
+    "ph",
+    "c",
+    "n"
+   ],
+   "working": "SI Rs 1,00,000 -> room limit = min(2,000, 5,000) = Rs 2,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). General ward at Rs 2,500/day exceeds it (a general ward can still exceed the limit at low SI). Room r: capped at 5 x 2,000 = 10,000. The insurer capped it at 10,000 and then ALSO applied the 80% proportionate ratio to the capped room (10,000 x 0.8 = 8,000) - a double deduction; Note 2 applies the ratio to 'all other expenses', not again to the room line. Short on r = 2,000. p 12,000 x 0.8 = 9,600 (right, Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics')). d, ph, c exempt, paid in full (right). n registration/file charges not payable (Annexure A List IV item 1, List II item 34). Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 34,900; 5% co-pay Rs 1,745; policy_payable Rs 33,155. Insurer admitted Rs 32,900 before co-pay, co-pay Rs 1,645, net paid Rs 31,255. short_paid Rs 2,000; recoverable = short_paid less 5% co-pay share = 2,000 - 100 = Rs 1,900 (co-pay share rounded half-up to the nearest rupee)."
+  },
+  "haq": {
+   "recoverable": 1900,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - General ward (5 days @ 2,500)",
+     "billed": 12500,
+     "insurer_paid": 8000,
+     "policy_payable": 10000,
+     "verdict": "wrong",
+     "at_stake": 2000,
+     "reasons": [
+      "Room billed ₹2,500/day for 5 days; policy allows ₹2,000/day, so ₹10,000 is payable"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Consultant physician visit charges",
+     "billed": 12000,
+     "insurer_paid": 9600,
+     "policy_payable": 9600,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8000 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L3",
+     "description": "Investigations (daily CBC/platelets, NS1, LFT, USG abdomen)",
+     "billed": 5600,
+     "insurer_paid": 5600,
+     "policy_payable": 5600,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: diagnostics is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L4",
+     "description": "Pharmacy - medicines and IV fluids",
+     "billed": 7460,
+     "insurer_paid": 7460,
+     "policy_payable": 7460,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: pharmacy is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L5",
+     "description": "Ward consumables (IV cannula, IV sets, sterile gloves)",
+     "billed": 2240,
+     "insurer_paid": 2240,
+     "policy_payable": 2240,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: consumables is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L6",
+     "description": "Registration and file charges",
+     "billed": 800,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'FILE OPENING CHARGES'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 100000,
+    "room_limit_per_day": 2000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 40600,
+     "total": 40600,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 7460,
+     "total": 7460,
+     "ok": true
+    }
+   }
+  }
+ },
+ {
+  "case": "b09_harish",
+  "expected": {
+   "short_paid": 6800,
+   "policy_payable": 68381,
+   "recoverable": 6460,
+   "wrong_lines": {
+    "c": 6800
+   },
+   "correct_lines": [
+    "r",
+    "p",
+    "ot",
+    "d",
+    "ph",
+    "n1",
+    "n2"
+   ],
+   "working": "SI Rs 5,00,000 -> room limit Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')); room Rs 4,000/day is within it, no proportionate deduction. r, p, ot, d, ph paid in full (right). Consumables c: the wording covers 'surgical appliances, medicines and drugs ... and such similar other expenses' (C.I.1(iv)) and Note 2 treats 'pharmacy and consumables' as a payable head; none of the billed items (nasal packs, sutures, sterile gloves - List I item 56 says sterilized gloves payable - suction catheters, IV sets) appears as 'Not Payable' in Annexure A Lists I-IV; List III does not exclude a consumables line as a whole. The insurer's blanket disallowance is wrong: 6,800 short. n1 toiletries not payable (List II items 6, 10, 12, 13); n2 attendant food not payable (List I item 9). Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 71,980; 5% co-pay Rs 3,599; policy_payable Rs 68,381. Insurer admitted Rs 65,180 before co-pay, co-pay Rs 3,259, net paid Rs 61,921. short_paid Rs 6,800; recoverable = short_paid less 5% co-pay share = 6,800 - 340 = Rs 6,460 (co-pay share rounded half-up to the nearest rupee)."
+  },
+  "haq": {
+   "recoverable": 6460,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Single room (3 days @ 4,000)",
+     "billed": 12000,
+     "insurer_paid": 12000,
+     "policy_payable": 12000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Room billed ₹4,000/day is within the policy limit of ₹5,000/day"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "ENT surgeon and anaesthetist fees",
+     "billed": 22000,
+     "insurer_paid": 22000,
+     "policy_payable": 22000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre and endoscopy equipment charges",
+     "billed": 16000,
+     "insurer_paid": 16000,
+     "policy_payable": 16000,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L4",
+     "description": "Investigations (CT PNS, CBC, coagulation profile, ECG)",
+     "billed": 5400,
+     "insurer_paid": 5400,
+     "policy_payable": 5400,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L5",
+     "description": "Pharmacy - medicines",
+     "billed": 9780,
+     "insurer_paid": 9780,
+     "policy_payable": 9780,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L6",
+     "description": "Surgical consumables (nasal packs, sutures, sterile gloves, suction catheters, IV sets)",
+     "billed": 6800,
+     "insurer_paid": 0,
+     "policy_payable": 6800,
+     "verdict": "wrong",
+     "at_stake": 6800,
+     "reasons": [
+      "Payable in full"
+     ],
+     "clauses": []
+    },
+    {
+     "line_id": "L7",
+     "description": "Toiletries kit (toothbrush, toothpaste, comb, slippers)",
+     "billed": 650,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'TOOTH BRUSH'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    },
+    {
+     "line_id": "L8",
+     "description": "Attendant food charges",
+     "billed": 1950,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 500000,
+    "room_limit_per_day": 5000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 74580,
+     "total": 74580,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 9780,
+     "total": 9780,
+     "ok": true
+    }
+   }
+  }
+ },
+ {
+  "case": "b10_vikram",
+  "expected": {
+   "short_paid": 5000,
+   "policy_payable": 82004,
+   "recoverable": 4750,
+   "wrong_lines": {
+    "r": 5000
+   },
+   "correct_lines": [
+    "p",
+    "ot",
+    "d",
+    "ph",
+    "c",
+    "n"
+   ],
+   "working": "SI Rs 7,50,000 -> 2% = 15,000 but capped at Rs 5,000/day (Section C.I.1(i) 'Room Rent, Boarding, Nursing Expenses ... up to 2% of the sum insured subject to maximum of Rs.5000/- per day' (also Table of Benefits 'Sublimit for room')). Admitted 09-03 and discharged 13-03 = 4 days billed. Room r admissible 4 x 5,000 = 20,000. The insurer admitted only 3 days (15,000) on the ground that the 'day of discharge is not payable' - no such exclusion exists in the wording; the limit is 'per day' of hospitalisation and the hospital billed 4 days. Short 5,000. Ratio 5,000/6,000 = 5/6 under Section C.I.1 Note 2 (proportionate deduction on all other hospital expenses 'with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics'): p 27,000 x 5/6 = 22,500 (right), ot 21,000 x 5/6 = 17,500 (right). d, ph, c exempt and paid in full (right). n not payable (Annexure A List I item 9, List II items 12-13). Co-pay per Claims clause 'c. Co-payment' ('Each and every claim ... subject to a Co-payment of 5% applicable to claim amount admissible and payable ... amount payable shall be after deduction of the co-payment'; Table of Benefits 'Co Pay: 5% co pay on all claims'). Totals: policy-admissible before co-pay Rs 86,320; 5% co-pay Rs 4,316; policy_payable Rs 82,004. Insurer admitted Rs 81,320 before co-pay, co-pay Rs 4,066, net paid Rs 77,254. short_paid Rs 5,000; recoverable = short_paid less 5% co-pay share = 5,000 - 250 = Rs 4,750 (co-pay share rounded half-up to the nearest rupee)."
+  },
+  "haq": {
+   "recoverable": 4750,
+   "lines": [
+    {
+     "line_id": "L1",
+     "description": "Room rent - Single room (4 days @ 6,000)",
+     "billed": 24000,
+     "insurer_paid": 15000,
+     "policy_payable": 20000,
+     "verdict": "wrong",
+     "at_stake": 5000,
+     "reasons": [
+      "Room billed ₹6,000/day for 4 days; policy allows ₹5,000/day, so ₹20,000 is payable"
+     ],
+     "clauses": [
+      "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+     ]
+    },
+    {
+     "line_id": "L2",
+     "description": "Surgeon, anaesthetist and diabetologist fees",
+     "billed": 27000,
+     "insurer_paid": 22500,
+     "policy_payable": 22500,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8333 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L3",
+     "description": "Operation theatre charges",
+     "billed": 21000,
+     "insurer_paid": 17500,
+     "policy_payable": 17500,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Proportionate deduction at 0.8333 because the room cap was exceeded"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L4",
+     "description": "Investigations (CBC, HbA1c, blood sugar series, pus C/S, MRI fistulogram)",
+     "billed": 8800,
+     "insurer_paid": 8800,
+     "policy_payable": 8800,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: diagnostics is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L5",
+     "description": "Pharmacy - medicines and insulin",
+     "billed": 12620,
+     "insurer_paid": 12620,
+     "policy_payable": 12620,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: pharmacy is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L6",
+     "description": "Consumables (IV cannula, IV sets, sterile gloves, seton and suture material)",
+     "billed": 4900,
+     "insurer_paid": 4900,
+     "policy_payable": 4900,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Not reduced: consumables is excluded from proportionate deduction"
+     ],
+     "clauses": [
+      "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+     ]
+    },
+    {
+     "line_id": "L7",
+     "description": "Attendant food and toiletries",
+     "billed": 1800,
+     "insurer_paid": 0,
+     "policy_payable": 0,
+     "verdict": "correct",
+     "at_stake": 0,
+     "reasons": [
+      "Non-payable: matches IRDAI item 'ATTENDANT CHARGES'"
+     ],
+     "clauses": [
+      "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+     ]
+    }
+   ],
+   "questions": [],
+   "policy": {
+    "uin": "GODHLIP24179V022324",
+    "sum_insured": 750000,
+    "room_limit_per_day": 5000,
+    "proportionate_excluded": [
+     "pharmacy",
+     "consumables",
+     "implants",
+     "diagnostics"
+    ],
+    "copay_pct": 5.0,
+    "quotes_verified_in_wording": true,
+    "notes": []
+   },
+   "ocr_route": {
+    "hospital_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 100120,
+     "total": 100120,
+     "ok": true
+    },
+    "pharmacy_bill_photo.jpg": {
+     "first": "zai-org/GLM-OCR",
+     "rows_sum": 12620,
+     "total": 12620,
+     "ok": true
+    }
+   }
+  }
+ }
+]

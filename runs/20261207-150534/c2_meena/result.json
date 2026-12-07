@@ -378,22 +378,22 @@
  },
  "sie": {
   "total_calls": 113,
-  "cached_calls": 109,
+  "cached_calls": 113,
   "credits_if_uncached": 4209.0,
-  "total_credits": 130.0,
+  "total_credits": 0,
   "by_model": {
    "docling": {
     "calls": 4,
-    "cached": 2,
-    "credits": 80.0,
-    "seconds": 2.3,
+    "cached": 4,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "zai-org/GLM-OCR": {
     "calls": 4,
-    "cached": 2,
-    "credits": 50.0,
-    "seconds": 2.08,
+    "cached": 4,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "openai/whisper-large-v3-turbo": {
@@ -433,5 +433,5 @@
    }
   }
  },
- "seconds": 4.6
+ "seconds": 0.1
 }
