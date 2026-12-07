@@ -1,0 +1,178 @@
+{
+ "id": "c5_rohan",
+ "synthetic": true,
+ "note": "Synthetic demo case. People, hospital and insurer are fictional; policy terms follow the Arogya Sanjeevani standard wording.",
+ "family": {
+  "contact": "Rohan Das (son)",
+  "language": "en"
+ },
+ "patient": {
+  "name": "Anjali Das",
+  "age": 66,
+  "sex": "F"
+ },
+ "hospital": {
+  "name": "Riverside Hospital, Kolkata (fictional)",
+  "differential_billing": true,
+  "room_label": "Single room (Rs 7,500/day)",
+  "bill_note": "Amount in words: Rupees Eighty Three Thousand Four Hundred only. Paid in full by patient."
+ },
+ "insurer": {
+  "name": "Hooghly Mutual General Insurance Co. Ltd. (fictional)"
+ },
+ "policy": {
+  "product": "Arogya Sanjeevani",
+  "sum_insured": 400000,
+  "policy_no": "AS/2026/507733"
+ },
+ "admission": {
+  "admitted": "2026-11-14",
+  "discharged": "2026-11-17",
+  "days": 3,
+  "department": "Urology",
+  "diagnosis": "Right ureteric calculus with hydronephrosis",
+  "procedure": "Ureteroscopic lithotripsy with DJ stenting",
+  "history": "Colicky right flank pain for 2 days with vomiting. CT KUB showed a 9 mm right lower ureteric calculus.",
+  "course": "Uneventful. IV antibiotics and analgesics. DJ stent to be removed after 3 weeks.",
+  "doctor": "Dr. P. Banerjee, MCh (Urology) · Reg. No. WBMC 2010/6618"
+ },
+ "bill": [
+  {
+   "id": "r",
+   "description": "Room rent - Single room (3 days @ 7,500)",
+   "head": "room",
+   "amount": 22500,
+   "days": 3
+  },
+  {
+   "id": "p",
+   "description": "Surgeon, anaesthetist and consultant fees",
+   "head": "professional",
+   "amount": 24000
+  },
+  {
+   "id": "o",
+   "description": "Operation theatre charges",
+   "head": "ot",
+   "amount": 15000
+  },
+  {
+   "id": "d",
+   "description": "Laboratory and radiology",
+   "head": "diagnostics",
+   "amount": 7000
+  },
+  {
+   "id": "m",
+   "description": "Pharmacy (see itemised pharmacy bill)",
+   "head": "pharmacy",
+   "amount": 9000
+  },
+  {
+   "id": "c",
+   "description": "Medical consumables",
+   "head": "consumables",
+   "amount": 6000
+  },
+  {
+   "id": "f",
+   "description": "Attendant food (3 days)",
+   "head": "non_medical",
+   "amount": 900
+  }
+ ],
+ "pharmacy_items": [
+  {
+   "description": "Inj Ceftriaxone 1 g",
+   "qty": 6,
+   "rate": 185,
+   "amount": 1110
+  },
+  {
+   "description": "Inj Pantoprazole 40 mg",
+   "qty": 6,
+   "rate": 95,
+   "amount": 570
+  },
+  {
+   "description": "Tab Paracetamol 650 mg",
+   "qty": 20,
+   "rate": 2,
+   "amount": 40
+  },
+  {
+   "description": "Other medicines (as per itemised list)",
+   "qty": 1,
+   "rate": 7280,
+   "amount": 7280
+  }
+ ],
+ "insurer_settlement": {
+  "letter_date": "2026-11-24",
+  "paid": {
+   "r": 15000,
+   "p": 16000,
+   "o": 10000,
+   "d": 4667,
+   "m": null,
+   "c": null,
+   "f": 0
+  },
+  "copay_pct": 5,
+  "reason_given": "Room rent exceeds eligible limit of Rs 5,000 per day. Proportionate deduction applied. Non-payable items deducted.",
+  "settlement_rows": [
+   {
+    "description": "Room rent - Single room (3 days @ 7,500)",
+    "claimed": 22500,
+    "paid": 15000
+   },
+   {
+    "description": "Surgeon, anaesthetist and consultant fees",
+    "claimed": 24000,
+    "paid": 16000
+   },
+   {
+    "description": "Operation theatre charges",
+    "claimed": 15000,
+    "paid": 10000
+   },
+   {
+    "description": "Laboratory and radiology",
+    "claimed": 7000,
+    "paid": 4667
+   },
+   {
+    "description": "Pharmacy and consumables",
+    "claimed": 15000,
+    "paid": 10000
+   },
+   {
+    "description": "Attendant food (3 days)",
+    "claimed": 900,
+    "paid": 0
+   }
+  ]
+ },
+ "grievance": {
+  "sent_to_insurer": null,
+  "reply_received": false
+ },
+ "expected": {
+  "short_paid": 2333,
+  "policy_payable": 59850,
+  "recoverable": 2216,
+  "wrong_lines": {
+   "d": 2333
+  },
+  "unverifiable_lines": [
+   "m",
+   "c"
+  ],
+  "correct_lines": [
+   "r",
+   "p",
+   "o",
+   "f"
+  ]
+ }
+}

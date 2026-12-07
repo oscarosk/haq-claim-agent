@@ -39,7 +39,7 @@ from haq.read import read_any  # noqa: E402
 
 HERE = Path(__file__).parent
 CASES = ["c1_kavita", "c2_meena", "c3_suresh", "c4_farida"]
-WORDING = ROOT / "data" / "raw" / "reference" / "digit.txt"
+WORDING = ROOT / "data" / "reference" / "policy_wordings" / "digit_arogya_sanjeevani_GODHLIP24179V022324.txt"
 TODAY = date(2026, 12, 7)
 DOCS = ["hospital_bill_photo.jpg", "pharmacy_bill_photo.jpg", "discharge_summary.pdf", "settlement_letter.pdf"]
 

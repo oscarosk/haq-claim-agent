@@ -71,7 +71,10 @@ def _form(s: str) -> str | None:
     return None
 
 
-def check(description: str, qty: float, rate: float, allowance: float = 1.25) -> PriceCheck:
+def check(description: str, qty: float, rate: float, allowance: float | None = None) -> PriceCheck:
+    if allowance is None:
+        from haq.config import rules
+        allowance = rules()["nppa"]["allowance"]
     text = description.lower()
     names = sorted({p["medicine"] for p in _prices()}, key=len, reverse=True)
     med = next((n for n in names if re.search(rf"\b{re.escape(n.lower())}\b", text)), None)

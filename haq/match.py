@@ -6,7 +6,7 @@ Two SIE steps, as in Superlinked's own retrieval recipes:
 
 The decision is Python: accept only when the reranker's top score clears a floor AND
 beats the runner-up by a margin; otherwise the line goes to "ask". Thresholds live in
-rules.yaml and are set from labelled examples, not guessed.
+rules.yaml; they were set by hand on case 1 and then checked unchanged on cases 2-4.
 """
 
 from __future__ import annotations
@@ -24,8 +24,11 @@ from haq import sie
 ROOT = Path(__file__).resolve().parents[1]
 ITEMS_PATH = ROOT / "data" / "reference" / "irdai_items.json"
 
-EMBED = "BAAI/bge-m3"
-RERANK = "Qwen/Qwen3-Reranker-4B"
+from haq.config import rules as _rules
+
+EMBED = _rules()["models"]["embed"]
+RERANK = _rules()["models"]["rerank"]
+_M = _rules()["matching"]
 INSTRUCTION = (
     "A line from an Indian hospital bill (it may be in English, Hindi or Hinglish, abbreviated or misspelled). "
     "Decide whether the IRDAI item describes the same thing that was billed."
@@ -73,8 +76,8 @@ def _embed_query(text: str) -> np.ndarray:
     return v / np.linalg.norm(v)
 
 
-def match_line(line: str, *, top_k: int = 8, accept: float = 0.5, margin: float = 0.15,
-               none_below: float = 0.1) -> Match:
+def match_line(line: str, *, top_k: int = 8, accept: float = _M["accept"], margin: float = _M["margin"],
+               none_below: float = _M["none_below"]) -> Match:
     sims = _item_vectors() @ _embed_query(line)
     idx = list(np.argsort(-sims)[:top_k])
     its = items()

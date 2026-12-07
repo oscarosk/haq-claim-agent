@@ -98,12 +98,14 @@ def discharge_html(c: dict) -> str:
 def settlement_html(c: dict) -> str:
     s = c["insurer_settlement"]
     rows = []
-    for b in c["bill"]:
-        paid = s["paid"].get(b["id"])
-        rows.append(f"<tr><td>{b['description']}</td><td class='n'>{inr(b['amount'])}</td>"
-                    f"<td class='n'>{inr(b['amount'] - paid)}</td><td class='n'>{inr(paid)}</td></tr>")
+    # A letter may merge heads ("Pharmacy and consumables"): settlement_rows overrides the per-line table.
+    srows = s.get("settlement_rows") or [{"description": b["description"], "claimed": b["amount"], "paid": s["paid"][b["id"]]}
+                                         for b in c["bill"]]
+    for r in srows:
+        rows.append(f"<tr><td>{r['description']}</td><td class='n'>{inr(r['claimed'])}</td>"
+                    f"<td class='n'>{inr(r['claimed'] - r['paid'])}</td><td class='n'>{inr(r['paid'])}</td></tr>")
     total_b = sum(b["amount"] for b in c["bill"])
-    total_p = sum(s["paid"].values())
+    total_p = sum(r["paid"] for r in srows)
     pct = s.get("copay_pct", 0)
     copay = round(total_p * pct / 100)
     net = total_p - copay

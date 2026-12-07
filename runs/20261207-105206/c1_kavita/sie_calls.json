@@ -152,71 +152,71 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 127.81,
-  "credits": 219.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 219.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 2.29,
-  "credits": 119.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 119.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.28,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.25,
-  "credits": 4.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 4.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.9,
-  "credits": 73.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 73.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 0.89,
-  "credits": 41.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 41.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.18,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
@@ -272,42 +272,42 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 3.37,
-  "credits": 131.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 131.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.33,
-  "credits": 68.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 68.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.14,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.26,
-  "credits": 4.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 4.0
  },
  {
   "model": "openai/whisper-large-v3-turbo",
@@ -352,42 +352,42 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 4.36,
-  "credits": 171.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 171.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 2.01,
-  "credits": 101.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 101.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.13,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.22,
-  "credits": 5.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 5.0
  },
  {
   "model": "openai/whisper-large-v3-turbo",
@@ -422,42 +422,42 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 3.17,
-  "credits": 123.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 123.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.52,
-  "credits": 74.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 74.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.12,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.26,
-  "credits": 4.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 4.0
  },
  {
   "model": "openai/whisper-large-v3-turbo",
@@ -502,42 +502,42 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 5.24,
-  "credits": 206.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 206.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.65,
-  "credits": 94.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 94.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.15,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.27,
-  "credits": 5.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 5.0
  },
  {
   "model": "openai/whisper-large-v3-turbo",
@@ -572,42 +572,42 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 3.39,
-  "credits": 134.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 134.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.45,
-  "credits": 72.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 72.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.14,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.22,
-  "credits": 4.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 4.0
  },
  {
   "model": "openai/whisper-large-v3-turbo",
@@ -642,31 +642,31 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.43,
-  "credits": 55.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 55.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 0.7,
-  "credits": 31.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 31.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.14,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {

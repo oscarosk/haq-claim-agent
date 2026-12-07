@@ -2,6 +2,7 @@
 
     python -m haq.demo
 
+Also runs the evaluation cases c2-c4 (documents only) into the same runs/<timestamp>/ folder.
 Writes runs/<timestamp>/c1_kavita/: result.json, thread.json, thread.md, grievance_draft.md, sie_calls.json.
 Uses the SIE cache, so a rerun of the same inputs costs no credits.
 """
@@ -21,9 +22,10 @@ from haq.messages import inr
 from haq.read import read_voice
 
 TODAY = date(2026, 12, 7)
-VOICE = ROOT / "data" / "raw" / "voice"
+VOICE = ROOT / "data" / "voice"
+OTHER_CASES = ["c2_meena", "c3_suresh", "c4_farida", "c5_rohan"]
 CASE = ROOT / "data" / "cases" / "c1_kavita"
-WORDING = ROOT / "data" / "raw" / "reference" / "digit.txt"
+WORDING = ROOT / "data" / "reference" / "policy_wordings" / "digit_arogya_sanjeevani_GODHLIP24179V022324.txt"
 THREAD = [
     ("vn2_elevenlabs_ravi.mp3", "Unclear reference: the agent must ask, not guess"),
     ("vn4_elevenlabs_pooja.mp3", "Messy references: 'अटेंडेंट खाना', 'किट'"),
@@ -51,6 +53,14 @@ def main() -> Path:
     (out / "sie_calls.json").write_text(json.dumps([asdict(c) for c in sie.LEDGER.calls], indent=1))
     (out / "thread.md").write_text(render(result, turns, time.time() - t0))
     print(f"wrote {out}")
+    for cid in OTHER_CASES:
+        c = json.loads((ROOT / "data" / "cases" / cid / "case.json").read_text())
+        r = run_case(ROOT / "data" / "cases" / cid, WORDING, TODAY, family_lang=c["family"]["language"])
+        o = save(r, out.parent)
+        a = r["audit"]
+        ok = (a["recoverable_from_insurer"], a["policy_payable"]) == (c["expected"]["recoverable"], c["expected"]["policy_payable"])
+        print(f"wrote {o}  recoverable Rs {inr(a['recoverable_from_insurer'])} (expected Rs {inr(c['expected']['recoverable'])})"
+              f" {'OK' if ok else 'MISMATCH'}")
     return out
 
 

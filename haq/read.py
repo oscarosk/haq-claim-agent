@@ -16,9 +16,11 @@ from sie_sdk.types import Item
 
 from haq import sie
 
-OCR = "lightonai/LightOnOCR-3-4B"
-PDF = "docling"
-SPEECH = "openai/whisper-large-v3-turbo"
+from haq.config import rules as _rules
+
+OCR = _rules()["models"]["ocr"]
+PDF = _rules()["models"]["pdf"]
+SPEECH = _rules()["models"]["speech"]
 MAX_EDGE = 2048  # LightOnOCR's recommended longest edge
 
 

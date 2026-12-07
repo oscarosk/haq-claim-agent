@@ -15,7 +15,9 @@ from sie_sdk.types import Item
 from haq import sie
 from haq.rules import Head
 
-RERANK = "Qwen/Qwen3-Reranker-4B"
+from haq.config import rules as _rules
+
+RERANK = _rules()["models"]["rerank"]
 
 KEYWORDS: list[tuple[Head, re.Pattern[str]]] = [
     (Head.ICU, re.compile(r"\b(icu|iccu|nicu|intensive care)\b", re.I)),

@@ -18,9 +18,11 @@ from sie_sdk.types import Item
 
 from haq import sie
 
-TRANSLATE = "tencent/Hy-MT2-1.8B"
-BACK_MIN = 0.80   # set from the demo messages; see README "Try another model"
-GUARD = "Qwen/Qwen3Guard-Gen-4B"
+from haq.config import rules as _rules
+
+TRANSLATE = _rules()["models"]["translate"]
+BACK_MIN = _rules()["translation"]["back_translation_min_similarity"]
+GUARD = _rules()["models"]["guard"]
 LANG_NAMES = {"hi": "Hindi", "mr": "Marathi", "en": "English"}
 
 _NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
@@ -88,7 +90,7 @@ def back_similarity(english: str, text: str, lang: str) -> float | None:
                  [{"role": "user", "content": f"Translate the following text into English. Output only the translation.\n\n{text}"}],
                  max_completion_tokens=700, temperature=0.0)
     back = r["choices"][0]["message"]["content"].strip()
-    v = sie.call("encode", "BAAI/bge-m3", [Item(text=english), Item(text=back)])
+    v = sie.call("encode", _rules()["models"]["embed"], [Item(text=english), Item(text=back)])
     a, b = (np.array(x["dense"], dtype=np.float32) for x in v)
     return round(float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b))), 4)
 

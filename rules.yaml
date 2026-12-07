@@ -1,47 +1,35 @@
-# Rules Haq applies in plain Python. Every number here comes from a public source named beside it.
-# Change a rule here, not in the code.
+# Settings Haq reads at run time (haq/config.py). Change a rule here, not in the code.
+#
+# The policy itself (room limit, ICU limit, proportionate-deduction exceptions, co-payment) is NOT set here:
+# it is read from the policy wording of each case (haq/policy_text.py) and every quoted clause is checked
+# word for word against that wording. These are the settings that do not come from a policy.
 
-models:
+models:                      # the SIE model for each step; swap one here to try another
   ocr: lightonai/LightOnOCR-3-4B
   pdf: docling
   speech: openai/whisper-large-v3-turbo
-  extract: fastino/gliner2-large-v1
   embed: BAAI/bge-m3
   rerank: Qwen/Qwen3-Reranker-4B
-  decide: fastino/GLiNER2.5-Decide
-  redact: superlinked/pii-redact
   translate: tencent/Hy-MT2-1.8B
   guard: Qwen/Qwen3Guard-Gen-4B
-
-# Arogya Sanjeevani standard policy (IRDAI standard product; wording from insurers' published prospectuses)
-reference_policy:
-  name: Arogya Sanjeevani
-  room_rent_per_day:
-    pct_of_sum_insured: 2
-    max_inr: 5000
-  icu_per_day:
-    pct_of_sum_insured: 5
-    max_inr: 10000
-  proportionate_deduction:
-    applies_when: room or ICU rent per day exceeds the limit
-    ratio: admissible rate per day / actual rate per day
-    excluded_heads:            # not reduced proportionately
-      - pharmacy and consumables
-      - implants and medical devices
-      - diagnostics
-    not_applicable_when: hospital does not follow differential billing by room category
-  sub_limits:
-    cataract_per_eye:
-      pct_of_sum_insured: 25
-      max_inr: 40000
 
 # Escalation path (Insurance Ombudsman Rules, 2017, as amended)
 escalation:
   insurer_grievance_wait_days: 30     # complain to the insurer's GRO first and wait 30 days
-  ombudsman_filing_limit_days: 365    # within one year of rejection, partial settlement or the 30-day window ending
-  ombudsman_max_relief_inr: 5000000   # ₹50 lakh including expenses
+  ombudsman_filing_limit_days: 365    # within one year of the insurer's reply or the 30 days ending
+  ombudsman_max_relief_inr: 5000000   # Rs 50 lakh
 
-# Matching thresholds (set from evaluation, not guessed; updated as results come in)
+# Bill line -> IRDAI non-payable item (haq/match.py). Set by hand on case 1, then checked unchanged on c2-c4.
 matching:
-  accept_score: null
-  ask_below_score: null
+  accept: 0.5                 # reranker score needed to call a line an IRDAI item
+  accept_if_keyword_head: 0.9 # stricter when the line already reads as pharmacy/consumables
+  margin: 0.15                # the best item must beat the runner-up by this much, else ask
+  none_below: 0.1             # below this, the line is not an IRDAI item at all
+
+# Medicine price vs NPPA ceiling (haq/nppa.py): flag only above ceiling x allowance (GST and rounding)
+nppa:
+  allowance: 1.25
+
+# Outgoing messages (haq/messages.py): hold a translation whose back-translation drifts
+translation:
+  back_translation_min_similarity: 0.80

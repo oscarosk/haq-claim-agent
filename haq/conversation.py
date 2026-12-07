@@ -19,7 +19,10 @@ from haq import sie
 from haq.hindi_numbers import parse_amounts
 from haq.messages import OutMessage, compose, inr
 
-RERANK = "Qwen/Qwen3-Reranker-4B"
+from haq.config import rules as _rules
+
+RERANK = _rules()["models"]["rerank"]
+WAIT = _rules()["escalation"]["insurer_grievance_wait_days"]
 
 INTENTS = {
     "report_short_settlement": "the family says the insurer paid less than the bill and asks if that is right",
@@ -159,16 +162,16 @@ def handle(file: str, transcript: str, result: dict, today: date, case: dict) ->
             t.action = "held_no_grievance_yet"
         else:
             waited = (today - sent).days
-            eligible = sent + timedelta(days=30)
-            if waited < 30 and not g.get("reply_received"):
-                english = (f"I understand. The rules say we must give the insurer 30 days to reply before going to the Ombudsman. "
+            eligible = sent + timedelta(days=WAIT)
+            if waited < WAIT and not g.get("reply_received"):
+                english = (f"I understand. The rules say we must give the insurer {WAIT} days to reply before going to the Ombudsman. "
                            f"Your complaint went on {sent.strftime('%d %B')}, which is {waited} days ago. "
                            f"If there is no reply, we can file with the Ombudsman from {eligible.strftime('%d %B')}, and I will remind you then. "
                            f"Filing is free.")
-                t.action, t.facts = "held_by_rule", {"rule": "insurer_grievance_wait_days=30", "days_waited": waited,
+                t.action, t.facts = "held_by_rule", {"rule": f"insurer_grievance_wait_days={WAIT}", "days_waited": waited,
                                                      "eligible_from": eligible.isoformat()}
             else:
-                english = "The 30-day wait is over. I can prepare the Ombudsman complaint for you to check."
+                english = f"The {WAIT}-day wait is over. I can prepare the Ombudsman complaint for you to check."
                 t.action, t.facts = "ready_for_ombudsman", {"days_waited": waited}
 
     elif intent == "insurer_asked_documents":

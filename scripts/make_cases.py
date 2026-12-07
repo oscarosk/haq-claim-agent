@@ -104,6 +104,37 @@ c4 = case(
     {"short_paid": 19875, "policy_payable": 112100, "recoverable": 18881, "wrong_lines": {"d": 5250, "m": 6000, "c": 1875, "i": 6750},
      "correct_lines": ["r", "p", "o", "f"]})
 
+# c5: the letter merges pharmacy and consumables into one row, so those two lines cannot be checked. Haq must
+# ask the insurer for the line-wise computation instead of guessing. Room 7,500/day vs cap 5,000 (SI 4L): ratio 2/3.
+# Payable 63,000 x 0.95 = 59,850. Laboratory was cut by 2/3 although diagnostics are exempt: 2,333 short, x 0.95 = 2,216 recoverable on what can be checked.
+c5 = case(
+    "c5_rohan", {"contact": "Rohan Das (son)", "language": "en"}, {"name": "Anjali Das", "age": 66, "sex": "F"},
+    {"name": "Riverside Hospital, Kolkata (fictional)", "differential_billing": True, "room_label": "Single room (Rs 7,500/day)",
+     "bill_note": "Amount in words: Rupees Eighty Three Thousand Four Hundred only. Paid in full by patient."},
+    "Hooghly Mutual General Insurance Co. Ltd. (fictional)", 400000, "AS/2026/507733",
+    {"admitted": "2026-11-14", "discharged": "2026-11-17", "days": 3, "department": "Urology",
+     "diagnosis": "Right ureteric calculus with hydronephrosis", "procedure": "Ureteroscopic lithotripsy with DJ stenting",
+     "history": "Colicky right flank pain for 2 days with vomiting. CT KUB showed a 9 mm right lower ureteric calculus.",
+     "course": "Uneventful. IV antibiotics and analgesics. DJ stent to be removed after 3 weeks.",
+     "doctor": "Dr. P. Banerjee, MCh (Urology) · Reg. No. WBMC 2010/6618"},
+    [B("r", "Room rent - Single room (3 days @ 7,500)", "room", 22500, 3), B("p", "Surgeon, anaesthetist and consultant fees", "professional", 24000),
+     B("o", "Operation theatre charges", "ot", 15000), B("d", "Laboratory and radiology", "diagnostics", 7000),
+     B("m", "Pharmacy (see itemised pharmacy bill)", "pharmacy", 9000), B("c", "Medical consumables", "consumables", 6000),
+     B("f", "Attendant food (3 days)", "non_medical", 900)],
+    [P("Inj Ceftriaxone 1 g", 6, 185), P("Inj Pantoprazole 40 mg", 6, 95), P("Tab Paracetamol 650 mg", 20, 2),
+     P("Other medicines (as per itemised list)", 1, 7280)],
+    {"r": 15000, "p": 16000, "o": 10000, "d": 4667, "m": None, "c": None, "f": 0}, "2026-11-24",
+    "Room rent exceeds eligible limit of Rs 5,000 per day. Proportionate deduction applied. Non-payable items deducted.",
+    {"short_paid": 2333, "policy_payable": 59850, "recoverable": 2216, "wrong_lines": {"d": 2333},
+     "unverifiable_lines": ["m", "c"], "correct_lines": ["r", "p", "o", "f"]})
+c5["insurer_settlement"]["settlement_rows"] = [
+    {"description": "Room rent - Single room (3 days @ 7,500)", "claimed": 22500, "paid": 15000},
+    {"description": "Surgeon, anaesthetist and consultant fees", "claimed": 24000, "paid": 16000},
+    {"description": "Operation theatre charges", "claimed": 15000, "paid": 10000},
+    {"description": "Laboratory and radiology", "claimed": 7000, "paid": 4667},
+    {"description": "Pharmacy and consumables", "claimed": 15000, "paid": 10000},
+    {"description": "Attendant food (3 days)", "claimed": 900, "paid": 0}]
+
 
 def update_c1() -> None:
     p = ROOT / "data" / "cases" / "c1_kavita" / "case.json"
@@ -118,13 +149,14 @@ def main() -> None:
     update_c1()
     from haq.rules import BillLine, Head, Policy, audit_deductions
 
-    for c in (c2, c3, c4):
+    for c in (c2, c3, c4, c5):
         pharm = next(b["amount"] for b in c["bill"] if b["head"] == "pharmacy")
         assert sum(p["amount"] for p in c["pharmacy_items"]) == pharm, c["id"]
         bill = [BillLine(b["id"], b["description"], Head(b["head"]), b["amount"], days=b.get("days")) for b in c["bill"]]
         pol = Policy.arogya_sanjeevani(c["policy"]["sum_insured"])
         pol.copay_pct = 5
         a = audit_deductions(bill, pol, c["insurer_settlement"]["paid"])
+        assert len(a.questions) == len(c["expected"].get("unverifiable_lines", [])), (c["id"], a.questions)
         assert (a.settlement.total_payable, a.recoverable) == (c["expected"]["policy_payable"], c["expected"]["recoverable"]), \
             (c["id"], a.settlement.total_payable, a.recoverable)
         d = ROOT / "data" / "cases" / c["id"]

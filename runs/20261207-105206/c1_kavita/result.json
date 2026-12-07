@@ -164,8 +164,8 @@
  ],
  "audit": {
   "billed": 158000,
-  "insurer_admitted": 112000,
-  "insurer_paid": 106400,
+  "insurer_admitted": 112000.0,
+  "insurer_paid": 106400.0,
   "policy_payable": 117895,
   "short_paid_before_copay": 12100,
   "copay": {
@@ -475,7 +475,7 @@
    "hold_reasons": []
   }
  ],
- "grievance_draft": "To: The Grievance Redressal Officer\nSubject: Short settlement of claim, policy GODHLIP24179V022324: request to pay Rs 11,495\n\nDear Sir/Madam,\n\nMy claim was settled for Rs 106,400 against a bill of Rs 158,000. I accept the room-rent limit of Rs 4,000 per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:\n\n| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Laboratory and radiology | 12,000 | 8,000 | 12,000 | 4,000 |\n| Pharmacy (see itemised pharmacy bill) | 18,300 | 12,200 | 18,300 | 6,100 |\n| Medical consumables | 6,000 | 4,000 | 6,000 | 2,000 |\n\nThe policy wording states: \"In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges.\"\n\nThe short payment is Rs 12,100; after the 5% co-payment under the policy, the balance due is Rs 11,495.\n\nI request payment of the balance of Rs 11,495 within the time allowed for grievances.\n\nYours faithfully,\n[Policyholder name and signature]\n\n(Draft prepared by Haq. Not sent until the policyholder approves it.)",
+ "grievance_draft": "To: The Grievance Redressal Officer\nSubject: Short settlement of claim, policy GODHLIP24179V022324: request to pay Rs 11,495\n\nDear Sir/Madam,\n\nMy claim was settled for Rs 106,400.0 against a bill of Rs 158,000. I accept the room-rent limit of Rs 4,000 per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:\n\n| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Laboratory and radiology | 12,000 | 8,000 | 12,000 | 4,000 |\n| Pharmacy (see itemised pharmacy bill) | 18,300 | 12,200 | 18,300 | 6,100 |\n| Medical consumables | 6,000 | 4,000 | 6,000 | 2,000 |\n\nThe policy wording states: \"In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges.\"\n\nThe short payment is Rs 12,100; after the 5% co-payment under the policy, the balance due is Rs 11,495.\n\nI request payment of the balance of Rs 11,495 within the time allowed for grievances.\n\nYours faithfully,\n[Policyholder name and signature]\n\n(Draft prepared by Haq. Not sent until the policyholder approves it.)",
  "approval": {
   "status": "waiting_for_family",
   "items": [
@@ -486,9 +486,9 @@
  },
  "sie": {
   "total_calls": 23,
-  "cached_calls": 16,
+  "cached_calls": 23,
   "credits_if_uncached": 1065.0,
-  "total_credits": 456.0,
+  "total_credits": 0,
   "by_model": {
    "docling": {
     "calls": 2,
@@ -513,9 +513,9 @@
    },
    "BAAI/bge-m3": {
     "calls": 7,
-    "cached": 5,
+    "cached": 7,
     "credits": 0.0,
-    "seconds": 0.46,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3-Reranker-4B": {
@@ -527,19 +527,19 @@
    },
    "tencent/Hy-MT2-1.8B": {
     "calls": 4,
-    "cached": 0,
-    "credits": 452.0,
-    "seconds": 132.89,
+    "cached": 4,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
     "calls": 2,
-    "cached": 1,
-    "credits": 4.0,
-    "seconds": 0.25,
+    "cached": 2,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    }
   }
  },
- "seconds": 133.9
+ "seconds": 0.2
 }

@@ -85,7 +85,7 @@ def test_copay_clause_is_read_from_the_wording():
     from pathlib import Path
     import pytest
     from haq.policy_text import read_policy, verify_quote
-    w = Path(__file__).resolve().parents[1] / "data" / "raw" / "reference" / "digit.txt"
+    w = Path(__file__).resolve().parents[1] / "data" / "reference" / "policy_wordings" / "digit_arogya_sanjeevani_GODHLIP24179V022324.txt"
     if not w.exists():
         pytest.skip("policy wording not downloaded")
     f = read_policy(w.read_text())

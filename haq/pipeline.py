@@ -23,6 +23,7 @@ from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 
+from haq.config import rules
 from haq import heads, match, nppa, sie
 from haq.hindi_numbers import parse_amounts
 from haq.messages import compose, inr
@@ -108,22 +109,39 @@ def sum_insured(md: str) -> int | None:
 
 
 def _pair(bill: list[dict], settlement: list[dict]) -> dict[int, dict]:
-    """Pair settlement rows to bill rows: same amount and the closest description."""
+    """Pair settlement rows to bill rows. The claimed amount must equal the billed amount; among those, the
+    closest description wins. A row whose amount matches no bill line is never paired by name alone:
+    "Pharmacy and consumables" (Rs 15,000) is not "Medical consumables" (Rs 6,000)."""
     out, used = {}, set()
     for bi, b in enumerate(bill):
         best, score = None, 0.0
         for si, s in enumerate(settlement):
-            if si in used:
+            if si in used or s["claimed"] is None or abs(s["claimed"] - b["amount"]) > 1:
                 continue
             sc = SequenceMatcher(None, b["description"].lower(), s["description"].lower()).ratio()
-            if s["claimed"] == b["amount"]:
-                sc += 0.5
             if sc > score:
                 best, score = si, sc
-        if best is not None and score >= 0.6:
+        if best is not None and score >= 0.4:
             out[bi] = settlement[best]
             used.add(best)
     return out
+
+
+def merged_rows(bill: list[dict], settlement: list[dict], pairs: dict[int, dict]) -> list[str]:
+    """Settlement rows that add up two or more unpaired bill lines: the insurer merged heads."""
+    paired = {id(v) for v in pairs.values()}
+    free = [i for i in range(len(bill)) if i not in pairs]
+    notes = []
+    for s in settlement:
+        if id(s) in paired or s["claimed"] is None:
+            continue
+        for a in free:
+            for b in free:
+                if a < b and abs(bill[a]["amount"] + bill[b]["amount"] - s["claimed"]) <= 1:
+                    notes.append(f"The letter merges '{bill[a]['description']}' and '{bill[b]['description']}' into one row "
+                                 f"'{s['description']}' (Rs {inr(s['claimed'])} claimed, Rs {inr(s['approved'] or 0)} approved), "
+                                 f"so the deduction on each cannot be checked. Ask the insurer for the line-wise computation.")
+    return notes
 
 
 # --- run -----------------------------------------------------------------------------------
@@ -155,7 +173,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
             head, how = kw, "keyword"
         else:
             # Pharmacy, consumables and unlabelled lines: an IRDAI match must be strong.
-            m = match.match_line(row["description"], accept=0.9 if kw else 0.5)
+            m = match.match_line(row["description"], accept=rules()["matching"]["accept_if_keyword_head"] if kw else rules()["matching"]["accept"])
             if m.decision == "match":
                 head, how = Head.NON_MEDICAL, f"IRDAI {m.best.key}: {m.best.item}"
             else:
@@ -186,13 +204,19 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     insurer_paid = {f"L{i + 1}": (int(pairs[i]["approved"]) if i in pairs and pairs[i]["approved"] is not None else None)
                     for i in range(len(bill_rows))}
     audit = audit_deductions(lines, policy, insurer_paid)
+    merged = merged_rows(bill_rows, settle_rows, pairs)
+    if merged:
+        covered = [bill_rows[i]["description"] for i in range(len(bill_rows)) if i not in pairs and any(bill_rows[i]["description"] in m for m in merged)]
+        rest = [q for q in audit.questions if not any(f"'{d}'" in q for d in covered)]
+        audit.questions[:] = merged + rest
     copay_seen = insurer_copay(readings["settlement_letter.pdf"].text)
-    copay_expected = round(audit.insurer_total * policy.copay_pct / 100)
+    admitted = sum(r["approved"] for r in settle_rows if r["approved"] is not None)   # every row, merged ones too
+    copay_expected = round(admitted * policy.copay_pct / 100)
     copay_check = {"policy_pct": policy.copay_pct, "insurer_deducted": copay_seen, "expected_on_insurer_admitted": copay_expected,
                    "ok": copay_seen is None and not policy.copay_pct or (copay_seen is not None and abs(copay_seen - copay_expected) <= 1)}
     if policy.copay_pct and copay_seen is None:
         audit.questions.append("The settlement letter does not show the co-payment amount; ask the insurer for the computation")
-    net_paid = audit.insurer_total - (copay_seen or 0)
+    net_paid = admitted - (copay_seen or 0)
 
     prices = [nppa.check(p["description"], p["qty"] or 0, p["rate"] or 0) for p in pharmacy_rows if p["rate"]]
     overcharge = round(sum(p.excess or 0 for p in prices), 2)
@@ -207,7 +231,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         voice.append({"file": name, "transcript": r.text, "variants": r.variants,
                       "amounts": [{"text": a.text, "value": a.value, "low": a.low, "high": a.high, "range": a.is_range} for a in amts],
                       "matches_documents": {"billed_total": billed_total in [a.value for a in amts],
-                                            "paid_total": bool({paid_total, audit.insurer_total} & {a.value for a in amts})}})
+                                            "paid_total": bool({paid_total, admitted} & {a.value for a in amts})}})
 
     wrong = [l for l in audit.lines if l.verdict == Verdict.WRONG]
     result = {
@@ -217,7 +241,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
                    "proportionate_excluded": [h.value for h in facts.proportionate_excluded],
                    "copay_pct": facts.copay_pct, "quotes_verified_in_wording": quotes_ok, "notes": facts.notes},
         "classification": classification,
-        "audit": {"billed": billed_total, "insurer_admitted": audit.insurer_total, "insurer_paid": paid_total,
+        "audit": {"billed": billed_total, "insurer_admitted": admitted, "insurer_paid": paid_total,
                   "policy_payable": audit.settlement.total_payable, "short_paid_before_copay": audit.short_paid,
                   "copay": copay_check, "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
                   "lines": _jsonable(audit.lines), "questions": audit.questions},
@@ -229,6 +253,12 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     msgs = []
     if wrong:
         english = family_summary(wrong, policy, paid_total, billed_total, audit.recoverable)
+        if audit.questions:
+            english += (" Some lines could not be checked because the insurer's letter does not show them separately; "
+                        "the letter also asks the insurer for its line-wise computation.")
+    elif audit.questions:
+        english = (f"The insurer paid Rs {inr(paid_total)} of Rs {inr(billed_total)}. I cannot check every deduction yet because the "
+                   f"letter does not show some lines separately. I have drafted a request to the insurer for the line-wise computation.")
     else:
         english = f"The insurer paid Rs {inr(paid_total)} of Rs {inr(billed_total)}, and every deduction follows your policy. There is nothing to claim back."
     asked = next((r.text for r in readings.values() if r.kind == "voice"), "Please check my health insurance claim.")
@@ -286,6 +316,11 @@ def draft_grievance(result: dict, facts, policy: Policy) -> str:
         clause = facts.proportionate_quote
     copay = (f"\n\nThe short payment is Rs {a['short_paid_before_copay']:,}; after the {policy.copay_pct:g}% co-payment under the policy, "
              f"the balance due is Rs {a['recoverable_from_insurer']:,}." if policy.copay_pct else "")
+    ask = ("\n\nYour letter does not show every head separately, so I cannot check those deductions. "
+           "Please send the line-wise computation and the reason for each deduction. Specifically: "
+           + "; ".join(q.replace("The letter merges", "your letter merges").replace(" Ask the insurer for the line-wise computation.", "")
+                     .replace("The settlement letter does not show", "your letter does not show") for q in a["questions"])
+           if a["questions"] else "")
     return f"""To: The Grievance Redressal Officer
 Subject: Short settlement of claim, policy {facts.uin}: request to pay Rs {a['recoverable_from_insurer']:,}
 
@@ -297,7 +332,7 @@ My claim was settled for Rs {a['insurer_paid']:,} against a bill of Rs {a['bille
 |---|---|---|---|---|
 {rows}
 
-The policy wording states: "{clause}"{copay}
+The policy wording states: "{clause}"{copay}{ask}
 
 I request payment of the balance of Rs {a['recoverable_from_insurer']:,} within the time allowed for grievances.
 
