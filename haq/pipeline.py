@@ -15,6 +15,7 @@ Outputs go to runs/<timestamp>/<case>/ and every message waits for approval.
 from __future__ import annotations
 
 import json
+import logging
 import re
 from dataclasses import replace
 import time
@@ -33,6 +34,7 @@ from haq.read import OCR_FALLBACK, Reading, read_any, read_photo
 from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions
 from haq.tables import amount, find_header, tables
 
+log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -361,6 +363,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
                                        f"by about Rs {inr(overcharge)} in total. This is a question for the hospital, not the insurer."),
                             family_lang, context=asked))
     result["messages"] = _jsonable(msgs)
+    result["precedents"] = precedents(wrong) if wrong else None
     result["grievance_draft"] = draft_grievance(result, facts, policy) if wrong else None
     cj = case_dir / "case.json"
     g = (json.loads(cj.read_text()).get("grievance") or {}) if cj.exists() else {}
@@ -395,6 +398,38 @@ def family_summary(wrong, policy: Policy, paid: int, billed: int, recoverable: i
     return (f"The insurer paid Rs {inr(paid)} of the Rs {inr(billed)} bill. Most deductions follow your policy, but it also cut "
             f"{parts} using the room-rent rule. Your policy says these are not reduced that way, so you can ask for "
             f"Rs {inr(recoverable)} back.{copay} I have prepared a letter to the insurer for you to check before anything is sent.")
+
+
+DISPUTE = {
+    "excluded_heads": ("The room rent was over the policy limit, so the insurer applied a proportionate deduction to all expenses, "
+                       "including pharmacy, consumables and diagnostics, which the policy exempts from proportionate deduction."),
+    "room_limit": ("The room rent was within the policy limit, but the insurer applied a lower room rent limit and "
+                   "proportionately reduced every bill head."),
+}
+
+
+def precedents(wrong) -> dict | None:
+    """Published Ombudsman awards where the family won on the same issue, found with SIE. None if retrieval fails."""
+    from haq import precedent
+    kind = _why(wrong)
+    try:
+        return {"kind": kind, "stats": precedent.stats(kind), "awards": precedent.find(kind, DISPUTE[kind])}
+    except Exception as e:  # the letters stand without precedents
+        log.warning("precedent lookup failed: %s", e)
+        return None
+
+
+def _cite(result: dict, with_stats: bool) -> str:
+    p = result.get("precedents") or {}
+    if not p.get("awards"):
+        return ""
+    cites = "; ".join(f'Complaint No. {x["complaint_no"]}' + (f', award dated {x["award_date"]}' if x["award_date"] else "")
+                      + f': "{x["outcome"]}"' for x in p["awards"])
+    s = p["stats"]
+    stat = (f" In the {s['decided']} decided room-rent and proportionate-deduction awards in the Council for Insurance Ombudsmen's "
+            f"published mediclaim compilations that were reviewed, the Ombudsman directed the insurer to pay in {s['family_got_money']}."
+            if with_stats and s.get("decided") else "")
+    return f"\n\nThe Insurance Ombudsman has directed insurers to pay in disputes over proportionate deductions linked to room rent ({cites}).{stat}"
 
 
 def draft_grievance(result: dict, facts, policy: Policy) -> str:
@@ -433,7 +468,7 @@ My claim was settled for Rs {inr(a['insurer_paid'])} against a bill of Rs {inr(a
 |---|---|---|---|---|
 {rows}
 
-The policy wording states: "{clause}"{copay}{ask}
+The policy wording states: "{clause}"{copay}{ask}{_cite(result, False)}
 
 I request payment of the balance of Rs {inr(a['recoverable_from_insurer'])} within the time allowed for grievances.
 
@@ -471,6 +506,8 @@ File at the Ombudsman office for the policyholder's area, or online through the 
 | Head | Billed (Rs) | Admitted (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
 |---|---|---|---|---|
 {rows}
+
+{_cite(result, True).strip()}
 
 6. Nature and extent of loss: Rs {inr(a['short_paid_before_copay'])} short paid; Rs {inr(a['recoverable_from_insurer'])} after the {policy.copay_pct:g}% co-payment.
 7. Relief sought: direct the insurer to pay Rs {inr(a['recoverable_from_insurer'])}, with interest as the regulations allow for delay.

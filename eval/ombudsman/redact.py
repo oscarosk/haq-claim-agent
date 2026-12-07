@@ -11,12 +11,15 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-HON = r"(?:Shri|Smt|Sri|Smt\.|Mr|Mrs|Ms|Miss|Dr|Kum|Master|Late|Mast)\.?"
-NAME = re.compile(rf"\b({HON})\s+(?:[A-Z][A-Za-z]*\.?\s*){{1,4}}")
+HON = r"(?:Shri|Smt|Sri|Smt\.|Mr|Mrs|Ms|Miss|Dr|Kum|Master|Late|Mast|SHRI|SMT|SRI|MR|MRS|MS|MISS|DR|KUM)\.?"
+NAME = re.compile(rf"\b({HON})\s+(?!\[name\])(?:(?!V/?[Ss]\b)[A-Z][A-Za-z]*\.?\s*){{1,4}}")
+CASE_OF = re.compile(r"(Case of\s+)(?!\[name\])[A-Z][A-Za-z.\s]{2,60}?(\s+V/?[Ss]\.?\s)")
 VS = re.compile(r"^(\s*)([A-Z][A-Za-z.\s]{2,60}?)(\s+V[Ss]\.?\s)", re.M)
 
 
 def redact(t: str) -> str:
+    t = re.sub(r"\[name\]\s+/([Ss])\b", r"[name] V/\1", t)   # an earlier pattern swallowed the V of "V/s"
+    t = CASE_OF.sub(lambda m: m.group(1) + "[name]" + m.group(2), t)
     t = NAME.sub(lambda m: m.group(1) + " [name] ", t)
     return VS.sub(lambda m: m.group(1) + "[name]" + m.group(3), t)
 
@@ -35,7 +38,7 @@ def main() -> None:
             if r.get(k):
                 r[k] = redact(r[k])
     (HERE / "labels.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in labs))
-    left = sum(1 for r in rows if re.search(rf"\b{HON}\s+[A-Z][a-z]{{2,}}", r["text"]))
+    left = sum(1 for r in rows if re.search(rf"\b{HON}\s+(?!\[name\])[A-Z][A-Za-z]{{2,}}", r["text"]))
     print(f"redacted {len(rows)} awards; honorific + name left in {left}")
 
 

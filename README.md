@@ -46,6 +46,8 @@ Kavita's father was in hospital for 5 days in a ₹6,000/day room. The policy al
 
 Short-paid ₹12,100; after the policy's 5% co-payment, **₹11,495 recoverable**. Separately, medicines priced above the NPPA ceiling come to about ₹2,338 in total; that is a question for the hospital, not the insurer, and Haq says so.
 
+The grievance letter cites two real Ombudsman awards where the insurer was directed to pay in a proportionate-deduction dispute (Complaint No. BNG-G-051-1617-0796 and AHD-G-049-1617-1080), quoting their outcomes word for word.
+
 The reply goes out in Hindi only after three checks: every number must survive translation, a back-translation must match the English (bge-m3 similarity ≥ 0.80), and the guard model must mark it Safe.
 
 ## Why this matters
@@ -127,6 +129,8 @@ We segmented 6,079 awards from the Council for Insurance Ombudsmen's published m
 | Always "yes" | 81% | – | – |
 
 This is a negative result, and we report it as one. Predicting the Ombudsman from the facts does not beat the base rate, and the small model's self-reported confidence is not a signal you can use. So Haq never shows a "chance of winning". It shows the rupee gap and the clause. Precedent retrieval on SIE does help a frontier model (+4 points) and is kept as context for complaints.
+
+**What we kept: real precedents in the family's letters.** Haq predicts nothing, but it does cite. For every wrong deduction it finds published awards where the Ombudsman directed the insurer to pay in a proportionate-deduction dispute (bge-m3 retrieval, then Qwen3-Reranker-4B, over 109 unique verified awards; [`haq/precedent.py`](haq/precedent.py)). The grievance letter and the Ombudsman complaint quote each award's outcome sentence word for word, with its complaint number and award date. A test checks every quote against the award text. The complaint also gives the statistic: in 48 of the 55 decided room-rent and proportionate-deduction awards reviewed, the insurer was told to pay. Names in the award texts are redacted ([`redact.py`](eval/ombudsman/redact.py)).
 
 ## SIE models used (and where)
 
