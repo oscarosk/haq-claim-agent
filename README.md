@@ -156,6 +156,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 ## Closest products
 
 - **Insurance Samadhan** (and its Polifyx app) is the closest. It is a grievance-redressal service that takes up complaints, including 3,744 short-settlement or deduction complaints in its health register as of 24 November 2026 ([Mediainfoline](https://www.mediainfoline.com/health/health-insurance-made-up-64-5-of-complaints-at-insurance-samadhan-court-route-takes-close-to-3-years)). It is human-led and service-priced. Haq does the line-by-line audit and the first letter in minutes, in the family's language, for an advisor or the family to send.
+- In this hackathon, **ClaimSathi** (Mohak-Singhal/claimsathi) helps prepare a health claim *before* it is filed: documents, amounts, missing information. Haq starts where that ends, *after* the insurer has paid less: it audits each deduction against the wording, works out what is owed, and drafts the grievance and escalation.
 - Policy-comparison and claim-assistance desks at brokers (for example Policybazaar's claim assistance) help with the insurer relationship, but they do not audit each deduction against the wording.
 
 ## Limitations (honest)
