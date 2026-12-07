@@ -110,7 +110,7 @@ under Digit and ₹5,795 under SBI.
 | What | Result | Where |
 |---|---|---|
 | Reading (GLM-OCR photos with LightOnOCR fallback, docling PDFs) | **201/201 fields** right across the five cases (synthetic, degraded photos) | [`eval/reading/`](eval/reading/RESULTS.md) |
-| Bill line → IRDAI non-payable item | **55/62** right, 5 asked, 1 costly error (IV fluids called non-payable). Without the keyword heads: 5 costly errors. bge-m3 alone: 19. String matching: 20 | [`eval/matching/`](eval/matching/RESULTS.md) |
+| Bill line → IRDAI non-payable item | **55/62** right, 6 asked, **0 costly errors** after a fix made once this eval had shown one (IV fluids called non-payable). Without the keyword heads: 5 costly errors. bge-m3 alone: 19. String matching: 20 | [`eval/matching/`](eval/matching/RESULTS.md) |
 | Outgoing-message checks, live red-team | **6/6 harmful drafts held** (threat, fraud advice, someone else's Aadhaar, bribe, self-harm pressure, false promise); 5/6 legitimate replies passed, 1 held on the safe side | [`eval/redteam/`](eval/redteam/RESULTS.md) |
 | Every hold rule, offline | 6 tests: changed number, dropped number, drifted meaning, unsafe and controversial guard verdicts | [`tests/test_outgoing_checks.py`](tests/test_outgoing_checks.py) |
 

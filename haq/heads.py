@@ -26,7 +26,7 @@ KEYWORDS: list[tuple[Head, re.Pattern[str]]] = [
     (Head.PROFESSIONAL, re.compile(r"\b(surgeon|anaesthe|anesthe|consultant|doctor|visit|professional)\b", re.I)),
     (Head.OT, re.compile(r"\b(operation theatre|ot charges?|theatre|procedure charges?)\b", re.I)),
     (Head.DIAGNOSTICS, re.compile(r"\b(labs?|laboratory|radiology|x-?rays?|mri|ct scans?|ultrasound|usg|investigations?|pathology|diagnostics?|blood tests?)\b", re.I)),
-    (Head.PHARMACY, re.compile(r"\b(pharmacy|medicine|drugs?)\b", re.I)),
+    (Head.PHARMACY, re.compile(r"\b(pharmacy|medicines?|drugs?|inj|injections?|tab|tablets?|syrup|iv fluids?|saline|ringer|ns \d+|dns|rl)\b", re.I)),
     (Head.CONSUMABLES, re.compile(r"\b(consumables?|disposables?)\b", re.I)),
     (Head.IMPLANTS, re.compile(r"\b(implants?|stent|nail|plate|screw|prosthesis|lens|iol|pacemaker)\b", re.I)),
 ]
