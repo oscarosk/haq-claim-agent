@@ -1,0 +1,6 @@
+sie-sdk>=0.11.6
+python-dotenv>=1.0
+pyyaml>=6.0
+numpy>=1.26
+pillow>=10
+gradio==6.33.0

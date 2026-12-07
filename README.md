@@ -47,6 +47,13 @@ Short-paid ₹12,100; after the policy's 5% co-payment, **₹11,495 recoverable*
 
 The reply goes out in Hindi only after three checks: every number must survive translation, a back-translation must match the English (bge-m3 similarity ≥ 0.80), and the guard model must mark it Safe.
 
+## Why this matters
+
+- In 2024–25, health insurers **disallowed ₹18,521 crore** of claims "under policy terms", on top of ₹11,412 crore repudiated outright ([Outlook Money, on IRDAI's annual report](https://www.outlookmoney.com/personal-finance/health-insurance-makes-up-645-per-cent-of-insurance-samadhan-complaints-court-cases-take-nearly-three-years)). Disallowed amounts are the deductions Haq checks.
+- IRDAI's chairman has said that while the number of health claims settled is high, the amount settled is sometimes lower than expected, and that the regulator is watching it closely ([Business Standard](https://www.business-standard.com/amp/industry/news/irdai-flags-gaps-in-health-insurance-claim-settlement-ajay-seth-125111101040_1.html)).
+- 53,102 complaints reached the Insurance Ombudsman in 2024–25 ([Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/3015516/1/AS20_AaaDVE.pdf)), and health insurance rose from 39% to 61% of all insurance complaints between FY20 and FY25 ([Business Standard](https://bsppd.business-standard.com/finance/insurance/datanomics-insurance-plaints-double-in-six-years-driven-by-health-126060900002_1.html)).
+- The Ombudsman is free and binding, but a family has to know which clause was misapplied, by how much, and when it is allowed to go there. That is the work Haq does.
+
 ## The five cases (demo requirements)
 
 | Case | Input formats | Language | What it tests | Result |

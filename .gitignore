@@ -9,3 +9,4 @@ data/raw/
 runs/*/raw/
 .DS_Store
 .cache/
+_space/
