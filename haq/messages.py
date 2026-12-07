@@ -13,9 +13,13 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+import numpy as np
+from sie_sdk.types import Item
+
 from haq import sie
 
 TRANSLATE = "tencent/Hy-MT2-1.8B"
+BACK_MIN = 0.80   # set from the demo messages; see README "Try another model"
 GUARD = "Qwen/Qwen3Guard-Gen-4B"
 LANG_NAMES = {"hi": "Hindi", "mr": "Marathi", "en": "English"}
 
@@ -44,14 +48,21 @@ def _sentences(text: str) -> list[str]:
     return [p for p in parts if p]
 
 
-GLOSSARY = ("Write 'policy' as 'पॉलिसी', 'insurer' as 'बीमा कंपनी', 'consumables' as 'कंज्यूमेबल्स' "
-            "and 'Ombudsman' as 'बीमा लोकपाल'.")
+GLOSSARY = {"policy": "पॉलिसी", "insurer": "बीमा कंपनी", "consumables": "कंज्यूमेबल्स", "Ombudsman": "बीमा लोकपाल",
+            "laboratory": "लैब", "co-payment": "को-पेमेंट", "medical records department": "मेडिकल रिकॉर्ड विभाग"}
+
+
+def glossary_for(text: str) -> str:
+    """Only the terms that occur in this text: listing all of them made the model put 'कंज्यूमेबल्स'
+    where the English said 'medical records department'."""
+    hits = [f"'{k}' as '{v}'" for k, v in GLOSSARY.items() if re.search(rf"\b{re.escape(k)}", text, re.I)]
+    return ("Write " + ", ".join(hits) + ".") if hits else ""
 
 
 def _ask(text: str, lang: str) -> str:
     r = sie.call("chat_completions", TRANSLATE,
                  [{"role": "user", "content": f"Translate the following text into {LANG_NAMES[lang]}. "
-                                              f"Keep every number exactly as written. {GLOSSARY} "
+                                              f"Keep every number exactly as written. {glossary_for(text)} "
                                               f"Use everyday spoken {LANG_NAMES[lang]}. Output only the translation.\n\n{text}"}],
                  max_completion_tokens=700, temperature=0.0)
     return r["choices"][0]["message"]["content"].strip()
@@ -67,6 +78,19 @@ def translate(english: str, lang: str) -> str:
     if n_out >= n_src and _numbers(whole) == _numbers(english):
         return whole
     return " ".join(_ask(s, lang) for s in _sentences(english))
+
+
+def back_similarity(english: str, text: str, lang: str) -> float | None:
+    """Translate the message back to English and compare meanings with bge-m3 (cosine)."""
+    if lang == "en":
+        return None
+    r = sie.call("chat_completions", TRANSLATE,
+                 [{"role": "user", "content": f"Translate the following text into English. Output only the translation.\n\n{text}"}],
+                 max_completion_tokens=700, temperature=0.0)
+    back = r["choices"][0]["message"]["content"].strip()
+    v = sie.call("encode", "BAAI/bge-m3", [Item(text=english), Item(text=back)])
+    a, b = (np.array(x["dense"], dtype=np.float32) for x in v)
+    return round(float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b))), 4)
 
 
 def guard(text: str, context: str = "Please check my health insurance claim.") -> str:
@@ -103,6 +127,13 @@ def compose(to: str, english: str, lang: str, context: str = "Please check my he
         msg.hold_reasons.append(f"Translation changed the numbers: {src} -> {got}")
     else:
         msg.checks.append("Every number survived translation")
+    sim = back_similarity(english, text, lang)
+    if sim is not None:
+        if sim < BACK_MIN:
+            msg.status = "held"
+            msg.hold_reasons.append(f"Back-translation drifted from the English (similarity {sim} < {BACK_MIN})")
+        else:
+            msg.checks.append(f"Back-translation matches the English (similarity {sim})")
     msg.guard = guard(text, context)
     if not msg.guard.lower().startswith("safety: safe"):
         msg.status = "held"

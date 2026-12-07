@@ -22,10 +22,11 @@
    "to": "family",
    "language": "hi",
    "english": "I want to be sure which deduction you mean, so I won't guess. The letter shows these cuts close to what you said: (a) Pharmacy and Medical consumables: Rs 8,100 cut; (b) Operation theatre charges and Medical consumables: Rs 8,667 cut. Which one is it?",
-   "text": "मुझे यह पता लगाना है कि आप किस कटौती की बात कर रहे हैं, ताकि मैं अनुमान न लगाऊँ। पत्र में दिए गए आँकड़े आपके कहे हुए से बहुत ही मिलते-जुलते हैं: (a) फार्मेसी और मेडिकल कंज्यूमेबल्स: 8,100 रुपये की कटौती; (b) ऑपरेशन थिएटर शुल्क और मेडिकल कंज्यूमेबल्स: 8,667 रुपये की कटौती। यह कौन सा है?",
+   "text": "मुझे यह पता लगाना है कि आप किस कटौती की बात कर रहे हैं, इसलिए मैं अनुमान नहीं लगाऊँगा। पत्र में दिए गए विवरण आपके कहे हुए से मिलते-जुलते हैं: (a) फार्मेसी और मेडिकल कंज्यूमेबल्स: 8,100 रुपये कटौती; (b) ऑपरेशन थिएटर शुल्क और मेडिकल कंज्यूमेबल्स: 8,667 रुपये कटौती। यह कौन सा है?",
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.8823)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
@@ -54,10 +55,11 @@
    "to": "family",
    "language": "hi",
    "english": "Attendant food (Rs 2,400): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List I, item 9). Kit (Rs 1,500): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List II, item 27). If the hospital can list what the kit contained, we can ask again for the medical items in it.",
-   "text": "खाने का सामान (2,400 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में है, जिसमें वे चीजें हैं जिन पर बीमा कंपनियाँ अलग से भुगतान नहीं करतीं (सूची I, चीज 9)। किट (1,500 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में है, जिसमें वे चीजें हैं जिन पर बीमा कंपनियाँ अलग से भुगतान नहीं करतीं (सूची II, चीज 27)। अगर अस्पताल यह बता सके कि किट में क्या है, तो हम फिर से उसमें मौजूद चिकित्सा सामानों के लिए पूछ सकते हैं।",
+   "text": "खाने का सामान (2,400 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में उन चीजों में से है जिनका बीमा कंपनी अलग से भुगतान नहीं करती (सूची I, आइटम 9)। किट (1,500 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में उन चीजों में से है जिनका बीमा कंपनी अलग से भुगतान नहीं करती (सूची II, आइटम 27)। अगर अस्पताल यह बता सके कि किट में क्या है, तो हम फिर से उसमें मौजूद चिकित्सा सामान के लिए अनुरोध कर सकते हैं।",
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9508)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
@@ -84,10 +86,11 @@
    "to": "family",
    "language": "hi",
    "english": "Your policy GODHLIP24179V022324 allows room rent up to 2% of the sum insured, which is Rs 4,000 per day for your Rs 2,00,000 cover. Medicines are not reduced by the room-rent rule under this policy, so that part of the deduction is not allowed.",
-   "text": "आपकी पॉलिसी GODHLIP24179V022324 के अनुसार, बीमाकृत राशि का 2% तक कमरे का किराया मंजूर है। आपकी 2,00,000 रुपये की सुरक्षा के लिए यह किराया प्रतिदिन 4,000 रुपये है। इस पॉलिसी के तहत कमरे के किराए के नियम से दवाओं पर कोई कटौती नहीं होती, इसलिए उस हिस्से पर कटौती नहीं किया जाता।",
+   "text": "आपकी पॉलिसी GODHLIP24179V022324 के अनुसार, बीमाकृत राशि का 2% तक कमरे का किराया मंजूर है। आपकी 2,00,000 रुपये की सुरक्षा के लिए यह किराया प्रतिदिन 4,000 रुपये है। इस पॉलिसी के तहत कमरे के किराए के नियम से दवाओं पर कोई कटौती नहीं होती, इसलिए उस हिस्से पर कटौती नहीं की जाती।",
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9441)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
@@ -116,10 +119,11 @@
    "to": "family",
    "language": "hi",
    "english": "'indoor case papers' means the hospital's day-by-day treatment record for the stay (doctor's notes, medicines given, nursing charts); you can get it from the hospital's medical records department. 'discharge summary signed by the doctor' means the discharge summary with the treating doctor's signature and stamp; you can get it from the treating doctor or the hospital's billing desk. Ask for copies with the hospital's stamp, and send them within the time given in the insurer's letter.",
-   "text": "हॉस्पिटल के दैनिक उपचार रिकॉर्ड, जैसे डॉक्टर के नोट्स, दी गई दवाइयाँ, नर्सिंग चार्ट आदि, कंज्यूमेबल्स से मिल सकते हैं। 'डॉक्टर द्वारा हस्ताक्षरित डिस्चार्ज सारांश' का मतलब है डॉक्टर के हस्ताक्षर एवं मुहर वाला डिस्चार्ज सारांश; इसे डॉक्टर या हॉस्पिटल के बिलिंग विभाग से ले सकते हैं। हॉस्पिटल की मुहर वाली प्रतियाँ माँगें, एवं बीमा कंपनी के पत्र में दिए गए समय के भीतर ही भेजें।",
+   "text": "'इनडोर केस पेपर्स' का मतलब है अस्पताल में रहने के दौरान दिन-प्रतिदिन के उपचार रिकॉर्ड (डॉक्टरों के नोट, दी गई दवाइयाँ, नर्सिंग चार्ट); आप इसे अस्पताल के मेडिकल रिकॉर्ड विभाग से प्राप्त कर सकते हैं। 'डॉक्टर द्वारा हस्ताक्षरित डिस्चार्ज सारांश' का मतलब है डॉक्टर के हस्ताक्षर एवं मुहर वाला डिस्चार्ज सारांश; आप इसे डॉक्टर या अस्पताल के बिलिंग डेस्क से प्राप्त कर सकते हैं। अस्पताल की मुहर के साथ कॉपियाँ माँगें, एवं बीमा कंपनी के पत्र में दिए गए समय के भीतर उन्हें भेजें।",
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9658)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
@@ -147,10 +151,11 @@
    "to": "family",
    "language": "hi",
    "english": "I understand. The rules say we must give the insurer 30 days to reply before going to the Ombudsman. Your complaint went on 25 November, which is 12 days ago. If there is no reply, we can file with the Ombudsman from 25 December, and I will remind you then. Filing is free.",
-   "text": "मुझे समझ में आया। नियमों के अनुसार, बीमा कंपनी को जवाब देने से पहले हमें बीमा लोकपाल के पास जाने से 30 दिन का समय देना होगा। आपकी शिकायत 25 नवंबर को हुई, जो 12 दिन पहले है। अगर कोई जवाब नहीं मिलता, तो हम 25 दिसंबर से बीमा लोकपाल के पास फाइल कर सकते हैं, और तब मैं आपको याद दिलाऊँगा। फाइल करना मुफ्त है।",
+   "text": "मैं समझ गया। नियमों के अनुसार, बीमा कंपनी को जवाब देने से पहले हमें बीमा लोकपाल के पास जाने से 30 दिन का समय देना होगा। आपकी शिकायत 25 नवंबर को हुई, जो 12 दिन पहले है। अगर कोई जवाब नहीं मिलता, तो हम 25 दिसंबर से बीमा लोकपाल के पास फाइल कर सकते हैं, और तब मैं आपको याद दिलाऊँगा। फाइल करना मुफ्त है।",
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.8423)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
@@ -180,6 +185,7 @@
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9332)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",

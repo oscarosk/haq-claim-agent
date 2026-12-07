@@ -11,6 +11,7 @@
    "implants",
    "diagnostics"
   ],
+  "copay_pct": 5.0,
   "quotes_verified_in_wording": true,
   "notes": []
  },
@@ -163,9 +164,17 @@
  ],
  "audit": {
   "billed": 158000,
-  "insurer_paid": 112000,
-  "policy_payable": 124100,
-  "recoverable_from_insurer": 12100,
+  "insurer_admitted": 112000,
+  "insurer_paid": 106400,
+  "policy_payable": 117895,
+  "short_paid_before_copay": 12100,
+  "copay": {
+   "policy_pct": 5.0,
+   "insurer_deducted": 5600,
+   "expected_on_insurer_admitted": 5600,
+   "ok": true
+  },
+  "recoverable_from_insurer": 11495,
   "proportion": 0.6666666666666666,
   "lines": [
    {
@@ -440,11 +449,12 @@
   {
    "to": "family",
    "language": "hi",
-   "english": "The insurer paid Rs 1,12,000 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 12,100 back. I have prepared a letter to the insurer for you to check before anything is sent.",
-   "text": "बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,12,000 रुपये दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार होती हैं, लेकिन रूम-रेंट नियम के तहत प्रयोगशाला और रेडियोलॉजी पर 4,000 रुपये, फार्मेसी पर 6,100 रुपये, और मेडिकल कंज्यूमेबल्स पर 2,000 रुपये कट गए। आपकी पॉलिसी में कहा है कि ऐसे में कोई कटौती नहीं होगी, इसलिए आप 12,100 रुपये वापस माँग सकते हैं। मैंने बीमा कंपनी को एक पत्र तैयार किया है, जिसे कुछ भी भेजने से पहले आप देख सकते हैं।",
+   "english": "The insurer paid Rs 1,06,400 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 11,495 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+   "text": "बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,06,400 रुपये दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार होती हैं, लेकिन लैब और रेडियोलॉजी पर 4,000 रुपये, फार्मेसी पर 6,100 रुपये, और मेडिकल कंज्यूमेबल्स पर 2,000 रुपये कट गए। आपकी पॉलिसी में कहा है कि ऐसे में कोई कटौती नहीं होगी, इसलिए आप 11,495 रुपये वापस माँग सकते हैं। यह राशि 5% को-पेमेंट के बाद है, जिसकी आवश्यकता आपकी पॉलिसी में है। मैंने बीमा कंपनी को एक पत्र तैयार किया है, ताकि आपको कुछ भी भेजने से पहले उसे देख सकें।",
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9155)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
@@ -458,13 +468,14 @@
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9259)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
    "hold_reasons": []
   }
  ],
- "grievance_draft": "To: The Grievance Redressal Officer\nSubject: Short settlement of claim, policy GODHLIP24179V022324: request to pay Rs 12,100\n\nDear Sir/Madam,\n\nMy claim was settled for Rs 112,000 against a bill of Rs 158,000. I accept the room-rent limit of Rs 4,000 per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:\n\n| Head | Billed (Rs) | Paid (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Laboratory and radiology | 12,000 | 8,000 | 12,000 | 4,000 |\n| Pharmacy (see itemised pharmacy bill) | 18,300 | 12,200 | 18,300 | 6,100 |\n| Medical consumables | 6,000 | 4,000 | 6,000 | 2,000 |\n\nThe policy wording states: \"In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges.\"\n\nThese heads are therefore not subject to proportionate deduction. I request payment of the balance of Rs 12,100 within the time allowed for grievances.\n\nYours faithfully,\n[Policyholder name and signature]\n\n(Draft prepared by Haq. Not sent until the policyholder approves it.)",
+ "grievance_draft": "To: The Grievance Redressal Officer\nSubject: Short settlement of claim, policy GODHLIP24179V022324: request to pay Rs 11,495\n\nDear Sir/Madam,\n\nMy claim was settled for Rs 106,400 against a bill of Rs 158,000. I accept the room-rent limit of Rs 4,000 per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:\n\n| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Laboratory and radiology | 12,000 | 8,000 | 12,000 | 4,000 |\n| Pharmacy (see itemised pharmacy bill) | 18,300 | 12,200 | 18,300 | 6,100 |\n| Medical consumables | 6,000 | 4,000 | 6,000 | 2,000 |\n\nThe policy wording states: \"In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges.\"\n\nThe short payment is Rs 12,100; after the 5% co-payment under the policy, the balance due is Rs 11,495.\n\nI request payment of the balance of Rs 11,495 within the time allowed for grievances.\n\nYours faithfully,\n[Policyholder name and signature]\n\n(Draft prepared by Haq. Not sent until the policyholder approves it.)",
  "approval": {
   "status": "waiting_for_family",
   "items": [
@@ -474,10 +485,10 @@
   ]
  },
  "sie": {
-  "total_calls": 19,
-  "cached_calls": 19,
-  "credits_if_uncached": 890.0,
-  "total_credits": 0,
+  "total_calls": 23,
+  "cached_calls": 16,
+  "credits_if_uncached": 1065.0,
+  "total_credits": 456.0,
   "by_model": {
    "docling": {
     "calls": 2,
@@ -501,10 +512,10 @@
     "failed": 0
    },
    "BAAI/bge-m3": {
-    "calls": 5,
+    "calls": 7,
     "cached": 5,
     "credits": 0.0,
-    "seconds": 0.0,
+    "seconds": 0.46,
     "failed": 0
    },
    "Qwen/Qwen3-Reranker-4B": {
@@ -515,20 +526,20 @@
     "failed": 0
    },
    "tencent/Hy-MT2-1.8B": {
-    "calls": 2,
-    "cached": 2,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "calls": 4,
+    "cached": 0,
+    "credits": 452.0,
+    "seconds": 132.89,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
     "calls": 2,
-    "cached": 2,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "cached": 1,
+    "credits": 4.0,
+    "seconds": 0.25,
     "failed": 0
    }
   }
  },
- "seconds": 0.2
+ "seconds": 133.9
 }

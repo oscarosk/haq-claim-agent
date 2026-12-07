@@ -207,7 +207,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         voice.append({"file": name, "transcript": r.text, "variants": r.variants,
                       "amounts": [{"text": a.text, "value": a.value, "low": a.low, "high": a.high, "range": a.is_range} for a in amts],
                       "matches_documents": {"billed_total": billed_total in [a.value for a in amts],
-                                            "paid_total": paid_total in [a.value for a in amts]}})
+                                            "paid_total": bool({paid_total, audit.insurer_total} & {a.value for a in amts})}})
 
     wrong = [l for l in audit.lines if l.verdict == Verdict.WRONG]
     result = {
@@ -260,7 +260,7 @@ def _why(wrong) -> str:
 
 def family_summary(wrong, policy: Policy, paid: int, billed: int, recoverable: int) -> str:
     parts = ", ".join(f"{l.description.split('(')[0].split(' - ')[0].strip().lower()} by Rs {inr(l.at_stake)}" for l in wrong)
-    copay = (f" This already allows for the {policy.copay_pct:g}% co-payment your policy requires." if policy.copay_pct else "")
+    copay = (f" This amount is after the {policy.copay_pct:g}% co-payment that your policy requires." if policy.copay_pct else "")
     if _why(wrong) == "room_limit":
         return (f"The insurer paid Rs {inr(paid)} of the Rs {inr(billed)} bill. It treated your room as over the limit, but your policy "
                 f"allows Rs {inr(policy.room_limit_per_day)} a day for your sum insured and your room was within that. So nothing "

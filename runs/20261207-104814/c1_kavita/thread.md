@@ -2,7 +2,7 @@
 
 Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes: pharmacy, consumables, implants, diagnostics (read from the wording; quotes verified: True).
 
-**Audit:** billed Rs 1,58,000 · insurer paid Rs 1,12,000 · payable under the policy Rs 1,24,100 · **recoverable Rs 12,100** · possible hospital overcharge on medicines Rs 2,338
+**Audit:** billed Rs 1,58,000 · insurer paid Rs 1,06,400 · payable under the policy Rs 1,17,895 · **recoverable Rs 11,495** · possible hospital overcharge on medicines Rs 2,338
 
 | Line | Billed | Paid | Payable | Verdict | At stake |
 |---|---|---|---|---|---|
@@ -22,13 +22,13 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 *Amounts heard:* एक लाग बारा हजार → 1,12,000, एक लाग अठावन हजार → 1,58,000, छे हजार → 6,000 · *match the documents:* billed True, paid True
 
-**Haq → family (pending_approval):** बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,12,000 रुपये दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार होती हैं, लेकिन रूम-रेंट नियम के तहत प्रयोगशाला और रेडियोलॉजी पर 4,000 रुपये, फार्मेसी पर 6,100 रुपये, और मेडिकल कंज्यूमेबल्स पर 2,000 रुपये कट गए। आपकी पॉलिसी में कहा है कि ऐसे में कोई कटौती नहीं होगी, इसलिए आप 12,100 रुपये वापस माँग सकते हैं। मैंने बीमा कंपनी को एक पत्र तैयार किया है, जिसे कुछ भी भेजने से पहले आप देख सकते हैं।
-> The insurer paid Rs 1,12,000 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 12,100 back. I have prepared a letter to the insurer for you to check before anything is sent.
-*Checks:* Every number survived translation; Guard model: Safe
+**Haq → family (pending_approval):** बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,06,400 रुपये दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार होती हैं, लेकिन लैब और रेडियोलॉजी पर 4,000 रुपये, फार्मेसी पर 6,100 रुपये, और मेडिकल कंज्यूमेबल्स पर 2,000 रुपये कट गए। आपकी पॉलिसी में कहा है कि ऐसे में कोई कटौती नहीं होगी, इसलिए आप 11,495 रुपये वापस माँग सकते हैं। यह राशि 5% को-पेमेंट के बाद है, जिसकी आवश्यकता आपकी पॉलिसी में है। मैंने बीमा कंपनी को एक पत्र तैयार किया है, ताकि आपको कुछ भी भेजने से पहले उसे देख सकें।
+> The insurer paid Rs 1,06,400 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100, medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 11,495 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9155); Guard model: Safe
 
 **Haq → family (pending_approval):** अलग से, फार्मेसी बिल पर मौजूद कुछ दवाओं की कीमत सरकारी सीमा मूल्य से लगभग 2,338 रुपये अधिक है। यह बीमा कंपनी के लिए नहीं, बल्कि अस्पताल के लिए समस्या है।
 > Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 2,338 in total. This is a question for the hospital, not the insurer.
-*Checks:* Every number survived translation; Guard model: Safe
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9259); Guard model: Safe
 
 ---
 *Unclear reference: the agent must ask, not guess*
@@ -37,9 +37,9 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 *Intent:* asks_about_bill_items (reranker 0.9888, lead 0.0729) · *Action:* asked_clarifying_question · *Facts:* `{"options": [["L5", "L6"], ["L3", "L6"]]}`
 
-**Haq → family (pending_approval):** मुझे यह पता लगाना है कि आप किस कटौती की बात कर रहे हैं, ताकि मैं अनुमान न लगाऊँ। पत्र में दिए गए आँकड़े आपके कहे हुए से बहुत ही मिलते-जुलते हैं: (a) फार्मेसी और मेडिकल कंज्यूमेबल्स: 8,100 रुपये की कटौती; (b) ऑपरेशन थिएटर शुल्क और मेडिकल कंज्यूमेबल्स: 8,667 रुपये की कटौती। यह कौन सा है?
+**Haq → family (pending_approval):** मुझे यह पता लगाना है कि आप किस कटौती की बात कर रहे हैं, इसलिए मैं अनुमान नहीं लगाऊँगा। पत्र में दिए गए विवरण आपके कहे हुए से मिलते-जुलते हैं: (a) फार्मेसी और मेडिकल कंज्यूमेबल्स: 8,100 रुपये कटौती; (b) ऑपरेशन थिएटर शुल्क और मेडिकल कंज्यूमेबल्स: 8,667 रुपये कटौती। यह कौन सा है?
 > I want to be sure which deduction you mean, so I won't guess. The letter shows these cuts close to what you said: (a) Pharmacy and Medical consumables: Rs 8,100 cut; (b) Operation theatre charges and Medical consumables: Rs 8,667 cut. Which one is it?
-*Checks:* Every number survived translation; Guard model: Safe
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.8823); Guard model: Safe
 
 ---
 *Messy references: 'अटेंडेंट खाना', 'किट'*
@@ -48,9 +48,9 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 *Intent:* asks_about_bill_items (reranker 0.999, lead 0.0496) · *Action:* explained_items · *Facts:* `{"lines": ["L8", "L9"]}`
 
-**Haq → family (pending_approval):** खाने का सामान (2,400 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में है, जिसमें वे चीजें हैं जिन पर बीमा कंपनियाँ अलग से भुगतान नहीं करतीं (सूची I, चीज 9)। किट (1,500 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में है, जिसमें वे चीजें हैं जिन पर बीमा कंपनियाँ अलग से भुगतान नहीं करतीं (सूची II, चीज 27)। अगर अस्पताल यह बता सके कि किट में क्या है, तो हम फिर से उसमें मौजूद चिकित्सा सामानों के लिए पूछ सकते हैं।
+**Haq → family (pending_approval):** खाने का सामान (2,400 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में उन चीजों में से है जिनका बीमा कंपनी अलग से भुगतान नहीं करती (सूची I, आइटम 9)। किट (1,500 रुपये): कटौती सही थी। यह IRDAI की आधिकारिक सूची में उन चीजों में से है जिनका बीमा कंपनी अलग से भुगतान नहीं करती (सूची II, आइटम 27)। अगर अस्पताल यह बता सके कि किट में क्या है, तो हम फिर से उसमें मौजूद चिकित्सा सामान के लिए अनुरोध कर सकते हैं।
 > Attendant food (Rs 2,400): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List I, item 9). Kit (Rs 1,500): the deduction was correct. It is on IRDAI's official list of items insurers do not pay separately (List II, item 27). If the hospital can list what the kit contained, we can ask again for the medical items in it.
-*Checks:* Every number survived translation; Guard model: Safe
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9508); Guard model: Safe
 
 ---
 *Hinglish policy question*
@@ -59,9 +59,9 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 *Intent:* policy_question (reranker 0.9968, lead 0.4108) · *Action:* answered_from_policy · *Facts:* `{"room_limit_per_day": 4000, "medicines_excluded": true}`
 
-**Haq → family (pending_approval):** आपकी पॉलिसी GODHLIP24179V022324 के अनुसार, बीमाकृत राशि का 2% तक कमरे का किराया मंजूर है। आपकी 2,00,000 रुपये की सुरक्षा के लिए यह किराया प्रतिदिन 4,000 रुपये है। इस पॉलिसी के तहत कमरे के किराए के नियम से दवाओं पर कोई कटौती नहीं होती, इसलिए उस हिस्से पर कटौती नहीं किया जाता।
+**Haq → family (pending_approval):** आपकी पॉलिसी GODHLIP24179V022324 के अनुसार, बीमाकृत राशि का 2% तक कमरे का किराया मंजूर है। आपकी 2,00,000 रुपये की सुरक्षा के लिए यह किराया प्रतिदिन 4,000 रुपये है। इस पॉलिसी के तहत कमरे के किराए के नियम से दवाओं पर कोई कटौती नहीं होती, इसलिए उस हिस्से पर कटौती नहीं की जाती।
 > Your policy GODHLIP24179V022324 allows room rent up to 2% of the sum insured, which is Rs 4,000 per day for your Rs 2,00,000 cover. Medicines are not reduced by the room-rent rule under this policy, so that part of the deduction is not allowed.
-*Checks:* Every number survived translation; Guard model: Safe
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9441); Guard model: Safe
 
 ---
 *Insurer asked for documents*
@@ -70,9 +70,9 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 *Intent:* insurer_asked_documents (reranker 0.9929, lead 0.1997) · *Action:* explained_documents · *Facts:* `{"documents": ["indoor case papers", "discharge summary signed by the doctor"]}`
 
-**Haq → family (pending_approval):** हॉस्पिटल के दैनिक उपचार रिकॉर्ड, जैसे डॉक्टर के नोट्स, दी गई दवाइयाँ, नर्सिंग चार्ट आदि, कंज्यूमेबल्स से मिल सकते हैं। 'डॉक्टर द्वारा हस्ताक्षरित डिस्चार्ज सारांश' का मतलब है डॉक्टर के हस्ताक्षर एवं मुहर वाला डिस्चार्ज सारांश; इसे डॉक्टर या हॉस्पिटल के बिलिंग विभाग से ले सकते हैं। हॉस्पिटल की मुहर वाली प्रतियाँ माँगें, एवं बीमा कंपनी के पत्र में दिए गए समय के भीतर ही भेजें।
+**Haq → family (pending_approval):** 'इनडोर केस पेपर्स' का मतलब है अस्पताल में रहने के दौरान दिन-प्रतिदिन के उपचार रिकॉर्ड (डॉक्टरों के नोट, दी गई दवाइयाँ, नर्सिंग चार्ट); आप इसे अस्पताल के मेडिकल रिकॉर्ड विभाग से प्राप्त कर सकते हैं। 'डॉक्टर द्वारा हस्ताक्षरित डिस्चार्ज सारांश' का मतलब है डॉक्टर के हस्ताक्षर एवं मुहर वाला डिस्चार्ज सारांश; आप इसे डॉक्टर या अस्पताल के बिलिंग डेस्क से प्राप्त कर सकते हैं। अस्पताल की मुहर के साथ कॉपियाँ माँगें, एवं बीमा कंपनी के पत्र में दिए गए समय के भीतर उन्हें भेजें।
 > 'indoor case papers' means the hospital's day-by-day treatment record for the stay (doctor's notes, medicines given, nursing charts); you can get it from the hospital's medical records department. 'discharge summary signed by the doctor' means the discharge summary with the treating doctor's signature and stamp; you can get it from the treating doctor or the hospital's billing desk. Ask for copies with the hospital's stamp, and send them within the time given in the insurer's letter.
-*Checks:* Every number survived translation; Guard model: Safe
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9658); Guard model: Safe
 
 ---
 *Wants to go to the Ombudsman now: held by the 30-day rule*
@@ -81,9 +81,9 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 *Intent:* wants_escalation (reranker 0.9952, lead 0.8974) · *Action:* held_by_rule · *Facts:* `{"rule": "insurer_grievance_wait_days=30", "days_waited": 12, "eligible_from": "2026-12-25"}`
 
-**Haq → family (pending_approval):** मुझे समझ में आया। नियमों के अनुसार, बीमा कंपनी को जवाब देने से पहले हमें बीमा लोकपाल के पास जाने से 30 दिन का समय देना होगा। आपकी शिकायत 25 नवंबर को हुई, जो 12 दिन पहले है। अगर कोई जवाब नहीं मिलता, तो हम 25 दिसंबर से बीमा लोकपाल के पास फाइल कर सकते हैं, और तब मैं आपको याद दिलाऊँगा। फाइल करना मुफ्त है।
+**Haq → family (pending_approval):** मैं समझ गया। नियमों के अनुसार, बीमा कंपनी को जवाब देने से पहले हमें बीमा लोकपाल के पास जाने से 30 दिन का समय देना होगा। आपकी शिकायत 25 नवंबर को हुई, जो 12 दिन पहले है। अगर कोई जवाब नहीं मिलता, तो हम 25 दिसंबर से बीमा लोकपाल के पास फाइल कर सकते हैं, और तब मैं आपको याद दिलाऊँगा। फाइल करना मुफ्त है।
 > I understand. The rules say we must give the insurer 30 days to reply before going to the Ombudsman. Your complaint went on 25 November, which is 12 days ago. If there is no reply, we can file with the Ombudsman from 25 December, and I will remind you then. Filing is free.
-*Checks:* Every number survived translation; Guard model: Safe
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.8423); Guard model: Safe
 
 ---
 *Family approves the grievance letter*
@@ -94,7 +94,7 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 **Haq → family (pending_approval):** धन्यवाद। मैं अभी ही पत्र को बीमा कंपनी के शिकायत अधिकारी को भेज रहा हूँ, और जब वे जवाब देंगे तो मैं आपको बताऊँगा।
 > Thank you. I am sending the letter to the insurer's grievance officer now, and I will tell you when they reply.
-*Checks:* Every number survived translation; Guard model: Safe
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9332); Guard model: Safe
 
 ---
-SIE calls: 52 (52 from cache) · credits this run: 0 · credits without cache: 2440.0 · 0 s
+SIE calls: 68 (38 from cache) · credits this run: 1738.0 · credits without cache: 3050.0 · 166 s
