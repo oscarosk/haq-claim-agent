@@ -9,10 +9,12 @@ dependencies = [
     "sie-sdk>=0.11.6",
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
+    "numpy>=1.26",
 ]
 
 [project.optional-dependencies]
 llm = ["anthropic", "openai"]
+dev = ["pytest>=8"]
 
 [build-system]
 requires = ["setuptools>=68"]
