@@ -1,0 +1,273 @@
+"""The workflow for one claim: read everything, audit every deduction, draft what to send.
+
+Steps (SIE model in brackets; everything else is plain Python):
+ 1. read      bill photos [LightOnOCR-3-4B], letters and summaries [docling], voice [Whisper]
+ 2. parse     tables -> bill lines, insurer's approved amounts, pharmacy items
+ 3. classify  each line: IRDAI item [bge-m3 + Qwen3-Reranker-4B], else bill head (keywords / reranker)
+ 4. policy    room/ICU limits and the proportionate clause, read from the policy wording itself
+ 5. audit     every insurer deduction: correct / wrong / overpaid / unverifiable (haq.rules)
+ 6. prices    pharmacy lines vs NPPA ceiling prices (haq.nppa)
+ 7. voice     amounts the family mentions are checked against the documents (haq.hindi_numbers)
+ 8. draft     explanation in the family's language [Hy-MT2 + Qwen3Guard] and a grievance letter
+Outputs go to runs/<timestamp>/<case>/ and every message waits for approval.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+from dataclasses import asdict, is_dataclass
+from datetime import date
+from difflib import SequenceMatcher
+from pathlib import Path
+from typing import Any
+
+from haq import heads, match, nppa, sie
+from haq.hindi_numbers import parse_amounts
+from haq.messages import compose, inr
+from haq.policy_text import read_policy, verify_quote
+from haq.read import Reading, read_any
+from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions
+from haq.tables import amount, find_header, tables
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _jsonable(x: Any) -> Any:
+    if is_dataclass(x):
+        return {k: _jsonable(v) for k, v in asdict(x).items()}
+    if isinstance(x, dict):
+        return {k: _jsonable(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [_jsonable(v) for v in x]
+    if hasattr(x, "value") and not isinstance(x, (int, float, str)):
+        return x.value
+    return x
+
+
+# --- parse ---------------------------------------------------------------------------------
+
+def parse_bill(md: str) -> list[dict]:
+    for t in tables(md):
+        h = find_header(t, "particulars", "amount")
+        if not h:
+            continue
+        i, cols = h
+        rows = []
+        for r in t[i + 1:]:
+            desc = r[cols["particulars"]] if len(r) > cols["particulars"] else ""
+            amt = amount(r[cols["amount"]]) if len(r) > cols["amount"] else None
+            if not desc or desc.lower().startswith("total") or amt is None:
+                continue
+            days = re.search(r"(\d+)\s*days?", desc, re.I)
+            rows.append({"description": desc, "amount": int(amt), "days": int(days.group(1)) if days else None})
+        return rows
+    raise ValueError("No bill table with Particulars / Amount columns")
+
+
+def parse_settlement(md: str) -> list[dict]:
+    for t in tables(md):
+        h = find_header(t, "head", "claimed", "approved")
+        if not h:
+            continue
+        i, cols = h
+        out = []
+        for r in t[i + 1:]:
+            desc = r[cols["head"]]
+            if not desc or desc.lower().startswith("total"):
+                continue
+            out.append({"description": desc, "claimed": amount(r[cols["claimed"]]), "approved": amount(r[cols["approved"]])})
+        return out
+    raise ValueError("No settlement table with Head / Claimed / Approved columns")
+
+
+def parse_pharmacy(md: str) -> list[dict]:
+    for t in tables(md):
+        h = find_header(t, "item", "qty", "rate", "amount")
+        if not h:
+            continue
+        i, cols = h
+        out = []
+        for r in t[i + 1:]:
+            desc = r[cols["item"]]
+            if not desc or desc.lower().startswith("total"):
+                continue
+            out.append({"description": desc, "qty": amount(r[cols["qty"]]), "rate": amount(r[cols["rate"]]),
+                        "amount": amount(r[cols["amount"]])})
+        return out
+    return []
+
+
+def sum_insured(md: str) -> int | None:
+    m = re.search(r"Sum Insured\s*(?:Rs\.?|₹)?\s*([\d,]+)", md, re.I)
+    return int(m.group(1).replace(",", "")) if m else None
+
+
+def _pair(bill: list[dict], settlement: list[dict]) -> dict[int, dict]:
+    """Pair settlement rows to bill rows: same amount and the closest description."""
+    out, used = {}, set()
+    for bi, b in enumerate(bill):
+        best, score = None, 0.0
+        for si, s in enumerate(settlement):
+            if si in used:
+                continue
+            sc = SequenceMatcher(None, b["description"].lower(), s["description"].lower()).ratio()
+            if s["claimed"] == b["amount"]:
+                sc += 0.5
+            if sc > score:
+                best, score = si, sc
+        if best is not None and score >= 0.6:
+            out[bi] = settlement[best]
+            used.add(best)
+    return out
+
+
+# --- run -----------------------------------------------------------------------------------
+
+def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str = "hi",
+             voice_notes: list[Path] | None = None) -> dict:
+    t0 = time.time()
+    inputs = case_dir / "inputs"
+    readings: dict[str, Reading] = {}
+    for p in sorted(inputs.iterdir()):
+        readings[p.name] = read_any(p)
+    for v in voice_notes or []:
+        readings[v.name] = read_any(v)
+
+    bill_rows = parse_bill(readings["hospital_bill_photo.jpg"].text)
+    settle_rows = parse_settlement(readings["settlement_letter.pdf"].text)
+    pharmacy_rows = parse_pharmacy(readings["pharmacy_bill_photo.jpg"].text) if "pharmacy_bill_photo.jpg" in readings else []
+    si = sum_insured(readings["settlement_letter.pdf"].text)
+
+    # classify lines
+    lines: list[BillLine] = []
+    classification = []
+    clear_medical = {Head.ROOM, Head.ICU, Head.NURSING, Head.PROFESSIONAL, Head.OT, Head.DIAGNOSTICS, Head.IMPLANTS}
+    for k, row in enumerate(bill_rows):
+        kw = next((h for h, pat in heads.KEYWORDS if pat.search(row["description"])), None)
+        if kw in clear_medical:
+            # A clear medical head is never an IRDAI item ("Single AC" room rent is not "air conditioner charges").
+            m = match.Match(row["description"], None, None, [], "skipped", f"Clear {kw.value} line; not an IRDAI item")
+            head, how = kw, "keyword"
+        else:
+            # Pharmacy, consumables and unlabelled lines: an IRDAI match must be strong.
+            m = match.match_line(row["description"], accept=0.9 if kw else 0.5)
+            if m.decision == "match":
+                head, how = Head.NON_MEDICAL, f"IRDAI {m.best.key}: {m.best.item}"
+            else:
+                hc = heads.classify(row["description"])
+                head, how = hc.head, f"{hc.how}" + (f" ({hc.score})" if hc.score is not None else "")
+        lines.append(BillLine(f"L{k + 1}", row["description"], head, row["amount"], days=row["days"] if head in (Head.ROOM, Head.ICU) else None,
+                              irdai_item=m.best.item if m.decision == "match" else None,
+                              match_confidence=m.best.score if m.best else None))
+        classification.append({"line": f"L{k + 1}", "description": row["description"], "head": head.value, "how": how,
+                               "irdai_decision": m.decision, "irdai_reason": m.reason,
+                               "irdai_top": [{"key": c.key, "item": c.item, "score": c.score} for c in m.candidates[:3]]})
+
+    # policy from its own wording
+    wording = policy_wording.read_text()
+    facts = read_policy(wording)
+    policy = Policy(
+        name=f"Arogya Sanjeevani ({facts.uin})", sum_insured=si or 0,
+        room_limit_per_day=min(int(si * facts.room_pct / 100), facts.room_max) if si and facts.room_pct else None,
+        icu_limit_per_day=min(int(si * facts.icu_pct / 100), facts.icu_max) if si and facts.icu_pct else None,
+        proportionate_excluded=facts.proportionate_excluded,
+        clause_refs={"room_cap": facts.room_quote or "", "proportionate": facts.proportionate_quote or "",
+                     "non_medical": "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"},
+    )
+    quotes_ok = all(verify_quote(q, wording) for q in (facts.room_quote, facts.proportionate_quote) if q)
+
+    pairs = _pair(bill_rows, settle_rows)
+    insurer_paid = {f"L{i + 1}": (int(pairs[i]["approved"]) if i in pairs and pairs[i]["approved"] is not None else None)
+                    for i in range(len(bill_rows))}
+    audit = audit_deductions(lines, policy, insurer_paid)
+
+    prices = [nppa.check(p["description"], p["qty"] or 0, p["rate"] or 0) for p in pharmacy_rows if p["rate"]]
+    overcharge = round(sum(p.excess or 0 for p in prices), 2)
+
+    # voice: do the amounts the family mentions match the documents?
+    voice = []
+    billed_total, paid_total = sum(l.amount for l in lines), audit.insurer_total
+    for name, r in readings.items():
+        if r.kind != "voice":
+            continue
+        amts = [a for a in parse_amounts(r.text) if (a.value or a.high or 0) >= 1000]
+        voice.append({"file": name, "transcript": r.text, "variants": r.variants,
+                      "amounts": [{"text": a.text, "value": a.value, "low": a.low, "high": a.high, "range": a.is_range} for a in amts],
+                      "matches_documents": {"billed_total": billed_total in [a.value for a in amts],
+                                            "paid_total": paid_total in [a.value for a in amts]}})
+
+    wrong = [l for l in audit.lines if l.verdict == Verdict.WRONG]
+    result = {
+        "case": case_dir.name,
+        "today": today.isoformat(),
+        "policy": {"uin": facts.uin, "sum_insured": si, "room_limit_per_day": policy.room_limit_per_day,
+                   "proportionate_excluded": [h.value for h in facts.proportionate_excluded],
+                   "quotes_verified_in_wording": quotes_ok, "notes": facts.notes},
+        "classification": classification,
+        "audit": {"billed": billed_total, "insurer_paid": paid_total, "policy_payable": audit.settlement.total_payable,
+                  "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
+                  "lines": _jsonable(audit.lines), "questions": audit.questions},
+        "medicine_prices": {"possible_overcharge_by_hospital": overcharge, "lines": _jsonable(prices)},
+        "voice": voice,
+    }
+
+    # draft messages (facts from code, translated and guarded)
+    msgs = []
+    if wrong:
+        parts = ", ".join(f"{l.description.split('(')[0].strip().lower()} by Rs {inr(l.at_stake)}" for l in wrong)
+        english = (f"The insurer paid Rs {inr(paid_total)} of the Rs {inr(billed_total)} bill. "
+                   f"Most deductions follow your policy, but it also cut {parts} using the room-rent rule. "
+                   f"Your policy says these are not reduced that way, so you can ask for Rs {inr(audit.recoverable)} back. "
+                   f"I have prepared a letter to the insurer for you to check before anything is sent.")
+    else:
+        english = f"The insurer paid Rs {inr(paid_total)} of Rs {inr(billed_total)}, and every deduction follows your policy."
+    asked = next((r.text for r in readings.values() if r.kind == "voice"), "Please check my health insurance claim.")
+    msgs.append(compose("family", english, family_lang, context=asked))
+    if overcharge > 0:
+        msgs.append(compose("family", (f"Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, "
+                                       f"by about Rs {inr(overcharge)} in total. This is a question for the hospital, not the insurer."),
+                            family_lang, context=asked))
+    result["messages"] = _jsonable(msgs)
+    result["grievance_draft"] = draft_grievance(result, facts, policy) if wrong else None
+    result["approval"] = {"status": "waiting_for_family", "items": ["grievance_draft"] + [f"message_{i + 1}" for i in range(len(msgs))]}
+    result["sie"] = sie.LEDGER.summary()
+    result["seconds"] = round(time.time() - t0, 1)
+    return result
+
+
+def draft_grievance(result: dict, facts, policy: Policy) -> str:
+    a = result["audit"]
+    rows = "\n".join(
+        f"| {l['description']} | {l['billed']:,} | {l['insurer_paid']:,} | {l['policy_payable']:,} | {l['at_stake']:,} |"
+        for l in a["lines"] if l["verdict"] == "wrong")
+    return f"""To: The Grievance Redressal Officer
+Subject: Short settlement of claim, policy {facts.uin}: request to pay Rs {a['recoverable_from_insurer']:,}
+
+Dear Sir/Madam,
+
+My claim was settled for Rs {a['insurer_paid']:,} against a bill of Rs {a['billed']:,}. I accept the room-rent limit of Rs {policy.room_limit_per_day:,} per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:
+
+| Head | Billed (Rs) | Paid (Rs) | Payable under the policy (Rs) | Short paid (Rs) |
+|---|---|---|---|---|
+{rows}
+
+The policy wording states: "{facts.proportionate_quote}"
+
+These heads are therefore not subject to proportionate deduction. I request payment of the balance of Rs {a['recoverable_from_insurer']:,} within the time allowed for grievances.
+
+Yours faithfully,
+[Policyholder name and signature]
+
+(Draft prepared by Haq. Not sent until the policyholder approves it.)"""
+
+
+def save(result: dict, out_root: Path | None = None) -> Path:
+    out_root = out_root or ROOT / "runs" / time.strftime("%Y%m%d-%H%M%S")
+    d = out_root / result["case"]
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "result.json").write_text(json.dumps(result, indent=1, ensure_ascii=False))
+    if result.get("grievance_draft"):
+        (d / "grievance_draft.md").write_text(result["grievance_draft"])
+    return d

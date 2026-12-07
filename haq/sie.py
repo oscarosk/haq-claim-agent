@@ -30,6 +30,8 @@ class Call:
     credits: float | None
     ok: bool
     note: str = ""
+    cached: bool = False
+    note_credits: float = 0.0   # credits the original (uncached) call cost
 
 
 @dataclass
@@ -44,12 +46,16 @@ class Ledger:
     def summary(self) -> dict[str, Any]:
         by: dict[str, dict[str, float]] = {}
         for c in self.calls:
-            row = by.setdefault(c.model, {"calls": 0, "credits": 0.0, "seconds": 0.0, "failed": 0})
+            row = by.setdefault(c.model, {"calls": 0, "cached": 0, "credits": 0.0, "seconds": 0.0, "failed": 0})
             row["calls"] += 1
+            row["cached"] += 1 if c.cached else 0
             row["credits"] += c.credits or 0
             row["seconds"] += c.seconds
             row["failed"] += 0 if c.ok else 1
         return {"total_calls": len(self.calls),
+                "cached_calls": sum(1 for c in self.calls if c.cached),
+                "credits_if_uncached": round(sum((c.credits or 0) for c in self.calls if not c.cached)
+                                             + sum(c.note_credits for c in self.calls if c.cached), 2),
                 "total_credits": round(sum(c.credits or 0 for c in self.calls), 2),
                 "by_model": {k: {kk: round(vv, 2) for kk, vv in v.items()} for k, v in by.items()}}
 
@@ -86,9 +92,36 @@ def _credits(r: Any) -> float | None:
         return None
 
 
-def call(op: str, model: str, *args: Any, **kwargs: Any) -> Any:
-    """Run one SIE operation (encode, score, extract, generate, chat_completions) and log it."""
+CACHE = Path(__file__).resolve().parents[1] / ".cache" / "sie"
+
+
+def _key(op: str, model: str, args: Any, kwargs: Any) -> str:
+    import hashlib
+
+    def default(o: Any) -> Any:
+        if isinstance(o, (bytes, bytearray)):
+            return hashlib.sha256(o).hexdigest()
+        if hasattr(o, "tolist"):
+            return o.tolist()
+        return str(o)
+    blob = json.dumps([op, model, args, {k: v for k, v in kwargs.items() if k != "provision_timeout_s"}],
+                      default=default, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode()).hexdigest()
+
+
+def call(op: str, model: str, *args: Any, use_cache: bool = True, **kwargs: Any) -> Any:
+    """Run one SIE operation (encode, score, extract, generate, chat_completions) and log it.
+
+    Identical requests are served from a SHA-256-keyed disk cache (.cache/sie), so a rerun of
+    the same inputs costs no credits; the ledger marks those calls as cached.
+    """
     kwargs.setdefault("provision_timeout_s", WAIT_S)
+    key = _key(op, model, args, kwargs)
+    path = CACHE / f"{key}.json"
+    if use_cache and path.exists():
+        saved = json.loads(path.read_text())
+        LEDGER.add(Call(model, op, 0.0, 0.0, True, cached=True, note_credits=saved.get("credits") or 0.0))
+        return saved["response"]
     fn = getattr(client(), op)
     t = time.time()
     try:
@@ -96,5 +129,9 @@ def call(op: str, model: str, *args: Any, **kwargs: Any) -> Any:
     except Exception as e:
         LEDGER.add(Call(model, op, round(time.time() - t, 2), None, False, f"{type(e).__name__}: {str(e)[:200]}"))
         raise
-    LEDGER.add(Call(model, op, round(time.time() - t, 2), _credits(r), True))
+    credits = _credits(r) if isinstance(r, dict) else None
+    LEDGER.add(Call(model, op, round(time.time() - t, 2), credits, True))
+    if use_cache:
+        CACHE.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps({"op": op, "model": model, "credits": credits, "response": r}, ensure_ascii=False))
     return r

@@ -1,0 +1,101 @@
+"""Messages to the family: facts written in code, translated by SIE, checked, then guarded.
+
+1. Python writes the English sentence from the audit (every number comes from the rules).
+2. tencent/Hy-MT2-1.8B translates it, one sentence at a time (madlad400 dropped whole
+   sentences in our tests).
+3. Python checks the translation kept every number; if not, the message is held.
+4. Qwen/Qwen3Guard-Gen-4B checks every outgoing message. Anything not "Safe" is held.
+Nothing is sent from here: messages go to an approval queue.
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+
+from haq import sie
+
+TRANSLATE = "tencent/Hy-MT2-1.8B"
+GUARD = "Qwen/Qwen3Guard-Gen-4B"
+LANG_NAMES = {"hi": "Hindi", "mr": "Marathi", "en": "English"}
+
+_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_DEVANAGARI_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+@dataclass
+class OutMessage:
+    to: str
+    language: str
+    english: str
+    text: str
+    guard: str = ""
+    checks: list[str] = field(default_factory=list)
+    status: str = "pending_approval"    # "pending_approval" | "held"
+    hold_reasons: list[str] = field(default_factory=list)
+
+
+def _numbers(s: str) -> list[str]:
+    return sorted(n.replace(",", "") for n in _NUM.findall(s.translate(_DEVANAGARI_DIGITS)))
+
+
+def _sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[.?!])\s+", text.strip())
+    return [p for p in parts if p]
+
+
+def translate(english: str, lang: str) -> str:
+    if lang == "en":
+        return english
+    out = []
+    for s in _sentences(english):
+        r = sie.call("chat_completions", TRANSLATE,
+                     [{"role": "user", "content": f"Translate the following text into {LANG_NAMES[lang]}. "
+                                                  f"Keep every number exactly as written. Write 'policy' as 'पॉलिसी' and 'insurer' as 'बीमा कंपनी'. "
+                                                  f"Use everyday spoken {LANG_NAMES[lang]}. Output only the translation.\n\n{s}"}],
+                     max_completion_tokens=400, temperature=0.0)
+        out.append(r["choices"][0]["message"]["content"].strip())
+    return " ".join(out)
+
+
+def guard(text: str, context: str = "Please check my health insurance claim.") -> str:
+    """Response moderation: the outgoing message is judged as the assistant's reply to the family.
+
+    Judged as a bare user prompt, Qwen3Guard marked a plain Hindi explanation of a claim
+    "Controversial: Non-violent Illegal Acts"; judged as a reply, the same text is "Safe".
+    """
+    r = sie.call("chat_completions", GUARD,
+                 [{"role": "user", "content": context}, {"role": "assistant", "content": text}],
+                 max_completion_tokens=64, temperature=0.0)
+    return r["choices"][0]["message"]["content"].strip()
+
+
+def inr(n: float) -> str:
+    """Indian digit grouping: 158000 -> 1,58,000."""
+    whole = f"{int(round(n))}"
+    if len(whole) <= 3:
+        return whole
+    head, tail = whole[:-3], whole[-3:]
+    groups = []
+    while len(head) > 2:
+        groups.insert(0, head[-2:])
+        head = head[:-2]
+    return ",".join(([head] if head else []) + groups + [tail])
+
+
+def compose(to: str, english: str, lang: str, context: str = "Please check my health insurance claim.") -> OutMessage:
+    text = translate(english, lang)
+    msg = OutMessage(to=to, language=lang, english=english, text=text)
+    src, got = _numbers(english), _numbers(text)
+    if src != got:
+        msg.status = "held"
+        msg.hold_reasons.append(f"Translation changed the numbers: {src} -> {got}")
+    else:
+        msg.checks.append("Every number survived translation")
+    msg.guard = guard(text, context)
+    if not msg.guard.lower().startswith("safety: safe"):
+        msg.status = "held"
+        msg.hold_reasons.append(f"Guard model: {msg.guard}")
+    else:
+        msg.checks.append("Guard model: Safe")
+    return msg
