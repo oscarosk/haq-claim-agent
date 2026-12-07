@@ -1,6 +1,15 @@
 {
  "case": "c3_suresh",
  "today": "2026-12-07",
+ "claim": {
+  "policy_no": "AS/2026/318845",
+  "claim_no": "CLM/26/HL/774120",
+  "insured": "Suresh Nair",
+  "letter_date": "12/11/2026",
+  "insurer": "Konkan Health Insurance Co. Ltd. (fictional)",
+  "admitted": "02/11/2026",
+  "discharged": "05/11/2026"
+ },
  "policy": {
   "uin": "GODHLIP24179V022324",
   "sum_insured": 300000,
@@ -369,10 +378,10 @@
   ]
  },
  "sie": {
-  "total_calls": 100,
-  "cached_calls": 100,
-  "credits_if_uncached": 4332.0,
-  "total_credits": 0,
+  "total_calls": 127,
+  "cached_calls": 123,
+  "credits_if_uncached": 4983.0,
+  "total_credits": 151.0,
   "by_model": {
    "docling": {
     "calls": 6,
@@ -396,31 +405,31 @@
     "failed": 0
    },
    "BAAI/bge-m3": {
-    "calls": 22,
-    "cached": 22,
+    "calls": 26,
+    "cached": 25,
     "credits": 0.0,
-    "seconds": 0.0,
+    "seconds": 0.17,
     "failed": 0
    },
    "Qwen/Qwen3-Reranker-4B": {
-    "calls": 20,
-    "cached": 20,
+    "calls": 24,
+    "cached": 24,
     "credits": 0.0,
     "seconds": 0.0,
     "failed": 0
    },
    "tencent/Hy-MT2-1.8B": {
-    "calls": 20,
-    "cached": 20,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "calls": 35,
+    "cached": 33,
+    "credits": 147.0,
+    "seconds": 151.36,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
-    "calls": 12,
-    "cached": 12,
-    "credits": 0.0,
-    "seconds": 0.0,
+    "calls": 16,
+    "cached": 15,
+    "credits": 4.0,
+    "seconds": 0.3,
     "failed": 0
    }
   }

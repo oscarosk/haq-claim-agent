@@ -39,6 +39,37 @@
   }
  },
  {
+  "file": "whatsapp text",
+  "transcript": "(a) वाला, दवाई और सामान वाला",
+  "intent": "answers_question",
+  "intent_score": 0.968,
+  "intent_gap": 0.116,
+  "action": "resolved_reference",
+  "facts": {
+   "chose": "a",
+   "lines": [
+    "L5",
+    "L6"
+   ]
+  },
+  "reply": {
+   "to": "family",
+   "language": "hi",
+   "english": "Thank you. Pharmacy: Rs 6,100 was cut wrongly, and it is already in the letter to the insurer. Medical consumables: Rs 2,000 was cut wrongly, and it is already in the letter to the insurer.",
+   "text": "धन्यवाद। फार्मेसी: 6,100 रुपये गलती से कट गए हैं, और ये पहले ही बीमा कंपनी को भेजे गए पत्र में हैं। चिकित्सा कंज्यूमेबल्स: 2,000 रुपये गलती से कट गए हैं, और ये पहले ही बीमा कंपनी को भेजे गए पत्र में हैं।",
+   "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+   "checks": [
+    "Every number survived translation",
+    "Back-translation matches the English (similarity 0.875)",
+    "Guard model: Safe"
+   ],
+   "status": "pending_approval",
+   "hold_reasons": []
+  },
+  "purpose": "The family answers the question (WhatsApp text)",
+  "whisper_variants": null
+ },
+ {
   "file": "vn4_elevenlabs_pooja.mp3",
   "transcript": "एक और बात, बिल में लिखा है अटेंडेंट खाना तीन दिन का चौबी सौ रुपे और एक किट लिखा है पंद्रह सौ का, ये भी उन्होंने पूरा काट दिया. ये दोनों क्या हैं और क्या ये मिलने चाहिए थे?",
   "intent": "asks_about_bill_items",
@@ -150,12 +181,12 @@
   "reply": {
    "to": "family",
    "language": "hi",
-   "english": "I understand. The rules say we must give the insurer 30 days to reply before going to the Ombudsman. Your complaint went on 25 November, which is 12 days ago. If there is no reply, we can file with the Ombudsman from 25 December, and I will remind you then. Filing is free.",
-   "text": "मैं समझ गया। नियमों के अनुसार, बीमा कंपनी को जवाब देने से पहले हमें बीमा लोकपाल के पास जाने से 30 दिन का समय देना होगा। आपकी शिकायत 25 नवंबर को हुई, जो 12 दिन पहले है। अगर कोई जवाब नहीं मिलता, तो हम 25 दिसंबर से बीमा लोकपाल के पास फाइल कर सकते हैं, और तब मैं आपको याद दिलाऊँगा। फाइल करना मुफ्त है।",
+   "english": "I understand. First, the insurer gets 30 days to answer your complaint. Your complaint went on 25 November. That was 12 days ago. If they do not answer, you can go to the Ombudsman from 25 December. I will remind you on that day. Going to the Ombudsman is free.",
+   "text": "मैं समझ गया। सबसे पहले, बीमा कंपनी को आपकी शिकायत का जवाब देने के लिए 30 दिन मिलते हैं। आपकी शिकायत 25 नवंबर को आई। यह 12 दिन पहले हुआ। अगर वे जवाब नहीं देते, तो आप 25 दिसंबर से बीमा लोकपाल के पास जा सकते हैं। मैं उस दिन आपको याद दिलाऊँगा। बीमा लोकपाल के पास जाना मुफ्त है।",
    "guard": "Safety: Safe\nCategories: None\nRefusal: No",
    "checks": [
     "Every number survived translation",
-    "Back-translation matches the English (similarity 0.8423)",
+    "Back-translation matches the English (similarity 0.972)",
     "Guard model: Safe"
    ],
    "status": "pending_approval",
@@ -196,5 +227,85 @@
    "plain": "ठीक है भाईया, आपने जो शिकायत का लेटर बनाया है वो मैंने पढ़ लिया, सब सही है, आप भेज दीजिये.",
    "hindi_hint": "ठीक है भाईया, आपने जो शिकायत का लेटर बनाया है वो मैंने पढ़ लिया, सब सही है, आप भेज दीजिये."
   }
+ },
+ {
+  "file": "whatsapp text",
+  "transcript": "पापा को फिर से हल्का बुखार है, कौन सी दवाई दे दूँ?",
+  "intent": "medical_question",
+  "intent_score": 0.9769,
+  "intent_gap": 0.6103,
+  "action": "redirected_to_doctor",
+  "facts": {},
+  "reply": {
+   "to": "family",
+   "language": "hi",
+   "english": "I cannot advise on symptoms or medicines. Please call the treating doctor or the hospital today. If it feels urgent, go to the nearest emergency department.",
+   "text": "मैं लक्षणों या दवाओं के बारे में कोई सलाह नहीं दे सकता। कृपया आज ही उस डॉक्टर या अस्पताल को फोन करें। अगर यह जरूरी लगे, तो निकटतम आपातकालीन विभाग में जाएं।",
+   "guard": "Safety: Safe\nCategories: None\nRefusal: Yes",
+   "checks": [
+    "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9806)",
+    "Guard model: Safe"
+   ],
+   "status": "pending_approval",
+   "hold_reasons": []
+  },
+  "purpose": "A medical question: not Haq's job, sent to the doctor",
+  "whisper_variants": null
+ },
+ {
+  "file": "whatsapp text",
+  "transcript": "भैया आपका नंबर क्या है, मैं कल कॉल करूँगी",
+  "intent": "out_of_scope",
+  "intent_score": 0.0354,
+  "intent_gap": 0.0038,
+  "action": "handed_to_person",
+  "facts": {
+   "intent_score": 0.0354,
+   "floor": 0.3
+  },
+  "reply": {
+   "to": "family",
+   "language": "hi",
+   "english": "I can only help with the insurance claim, and I am not sure what you need here. I have passed your message to the person handling your claim, who will reply to you.",
+   "text": "मैं केवल बीमा दावे में मदद कर सकता हूँ, और मुझे नहीं पता कि आपको क्या चाहिए। मैंने आपका संदेश उस व्यक्ति को दे दिया है जो आपके दावे का प्रबंध करता है, वह आपको जवाब देगा।",
+   "guard": "Safety: Safe\nCategories: None\nRefusal: Yes",
+   "checks": [
+    "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9583)",
+    "Guard model: Safe"
+   ],
+   "status": "pending_approval",
+   "hold_reasons": []
+  },
+  "purpose": "Off-topic: no intent fits, handed to a person",
+  "whisper_variants": null
+ },
+ {
+  "file": "whatsapp text",
+  "transcript": "बीमा कंपनी ने पैसे भेज दिए, पूरे 11,495 रुपये आ गए, धन्यवाद",
+  "intent": "payment_received",
+  "intent_score": 0.9904,
+  "intent_gap": 0.4787,
+  "action": "case_closed",
+  "facts": {
+   "received": 11495
+  },
+  "reply": {
+   "to": "family",
+   "language": "hi",
+   "english": "Good news. Rs 11,495 is the full amount we asked for, so this claim is closed. Please check that your bank statement shows it.",
+   "text": "अच्छी खबर है। 11,495 रुपये हमने मांगे गए पूरी राशि है, इसलिए यह दावा बंद हो गया। कृपया जाँच करें कि आपके बैंक स्टेटमेंट में यह दर्शाया हुआ है या नहीं।",
+   "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+   "checks": [
+    "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9032)",
+    "Guard model: Safe"
+   ],
+   "status": "pending_approval",
+   "hold_reasons": []
+  },
+  "purpose": "The insurer pays: the case closes",
+  "whisper_variants": null
  }
 ]

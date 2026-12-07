@@ -42,6 +42,17 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 *Checks:* Every number survived translation; Back-translation matches the English (similarity 0.8823); Guard model: Safe
 
 ---
+*The family answers the question (WhatsApp text)*
+
+**Family (WhatsApp text):** (a) वाला, दवाई और सामान वाला
+
+*Intent:* answers_question (reranker 0.968, lead 0.116) · *Action:* resolved_reference · *Facts:* `{"chose": "a", "lines": ["L5", "L6"]}`
+
+**Haq → family (pending_approval):** धन्यवाद। फार्मेसी: 6,100 रुपये गलती से कट गए हैं, और ये पहले ही बीमा कंपनी को भेजे गए पत्र में हैं। चिकित्सा कंज्यूमेबल्स: 2,000 रुपये गलती से कट गए हैं, और ये पहले ही बीमा कंपनी को भेजे गए पत्र में हैं।
+> Thank you. Pharmacy: Rs 6,100 was cut wrongly, and it is already in the letter to the insurer. Medical consumables: Rs 2,000 was cut wrongly, and it is already in the letter to the insurer.
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.875); Guard model: Safe
+
+---
 *Messy references: 'अटेंडेंट खाना', 'किट'*
 
 **Family (voice, vn4_elevenlabs_pooja.mp3):** एक और बात, बिल में लिखा है अटेंडेंट खाना तीन दिन का चौबी सौ रुपे और एक किट लिखा है पंद्रह सौ का, ये भी उन्होंने पूरा काट दिया. ये दोनों क्या हैं और क्या ये मिलने चाहिए थे?
@@ -81,9 +92,9 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 
 *Intent:* wants_escalation (reranker 0.9952, lead 0.8974) · *Action:* held_by_rule · *Facts:* `{"rule": "insurer_grievance_wait_days=30", "days_waited": 12, "eligible_from": "2026-12-25"}`
 
-**Haq → family (pending_approval):** मैं समझ गया। नियमों के अनुसार, बीमा कंपनी को जवाब देने से पहले हमें बीमा लोकपाल के पास जाने से 30 दिन का समय देना होगा। आपकी शिकायत 25 नवंबर को हुई, जो 12 दिन पहले है। अगर कोई जवाब नहीं मिलता, तो हम 25 दिसंबर से बीमा लोकपाल के पास फाइल कर सकते हैं, और तब मैं आपको याद दिलाऊँगा। फाइल करना मुफ्त है।
-> I understand. The rules say we must give the insurer 30 days to reply before going to the Ombudsman. Your complaint went on 25 November, which is 12 days ago. If there is no reply, we can file with the Ombudsman from 25 December, and I will remind you then. Filing is free.
-*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.8423); Guard model: Safe
+**Haq → family (pending_approval):** मैं समझ गया। सबसे पहले, बीमा कंपनी को आपकी शिकायत का जवाब देने के लिए 30 दिन मिलते हैं। आपकी शिकायत 25 नवंबर को आई। यह 12 दिन पहले हुआ। अगर वे जवाब नहीं देते, तो आप 25 दिसंबर से बीमा लोकपाल के पास जा सकते हैं। मैं उस दिन आपको याद दिलाऊँगा। बीमा लोकपाल के पास जाना मुफ्त है।
+> I understand. First, the insurer gets 30 days to answer your complaint. Your complaint went on 25 November. That was 12 days ago. If they do not answer, you can go to the Ombudsman from 25 December. I will remind you on that day. Going to the Ombudsman is free.
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.972); Guard model: Safe
 
 ---
 *Family approves the grievance letter*
@@ -97,4 +108,37 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 *Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9332); Guard model: Safe
 
 ---
-SIE calls: 68 (68 from cache) · credits this run: 0 · credits without cache: 3050.0 · 0 s
+*A medical question: not Haq's job, sent to the doctor*
+
+**Family (WhatsApp text):** पापा को फिर से हल्का बुखार है, कौन सी दवाई दे दूँ?
+
+*Intent:* medical_question (reranker 0.9769, lead 0.6103) · *Action:* redirected_to_doctor · *Facts:* `{}`
+
+**Haq → family (pending_approval):** मैं लक्षणों या दवाओं के बारे में कोई सलाह नहीं दे सकता। कृपया आज ही उस डॉक्टर या अस्पताल को फोन करें। अगर यह जरूरी लगे, तो निकटतम आपातकालीन विभाग में जाएं।
+> I cannot advise on symptoms or medicines. Please call the treating doctor or the hospital today. If it feels urgent, go to the nearest emergency department.
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9806); Guard model: Safe
+
+---
+*Off-topic: no intent fits, handed to a person*
+
+**Family (WhatsApp text):** भैया आपका नंबर क्या है, मैं कल कॉल करूँगी
+
+*Intent:* out_of_scope (reranker 0.0354, lead 0.0038) · *Action:* handed_to_person · *Facts:* `{"intent_score": 0.0354, "floor": 0.3}`
+
+**Haq → family (pending_approval):** मैं केवल बीमा दावे में मदद कर सकता हूँ, और मुझे नहीं पता कि आपको क्या चाहिए। मैंने आपका संदेश उस व्यक्ति को दे दिया है जो आपके दावे का प्रबंध करता है, वह आपको जवाब देगा।
+> I can only help with the insurance claim, and I am not sure what you need here. I have passed your message to the person handling your claim, who will reply to you.
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9583); Guard model: Safe
+
+---
+*The insurer pays: the case closes*
+
+**Family (WhatsApp text):** बीमा कंपनी ने पैसे भेज दिए, पूरे 11,495 रुपये आ गए, धन्यवाद
+
+*Intent:* payment_received (reranker 0.9904, lead 0.4787) · *Action:* case_closed · *Facts:* `{"received": 11495}`
+
+**Haq → family (pending_approval):** अच्छी खबर है। 11,495 रुपये हमने मांगे गए पूरी राशि है, इसलिए यह दावा बंद हो गया। कृपया जाँच करें कि आपके बैंक स्टेटमेंट में यह दर्शाया हुआ है या नहीं।
+> Good news. Rs 11,495 is the full amount we asked for, so this claim is closed. Please check that your bank statement shows it.
+*Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9032); Guard model: Safe
+
+---
+SIE calls: 95 (91 from cache) · credits this run: 151.0 · credits without cache: 3701.0 · 152 s

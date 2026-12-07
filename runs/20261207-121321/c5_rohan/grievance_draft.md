@@ -1,5 +1,8 @@
-To: The Grievance Redressal Officer
-Subject: Short settlement of claim, policy GODHLIP24179V022324: request to pay Rs 2,216
+To: The Grievance Redressal Officer, Hooghly Mutual General Insurance Co. Ltd. (fictional)
+Subject: Short settlement of claim CLM/26/HL/774120, policy AS/2026/507733: request to pay Rs 2,216
+
+Insured / patient: Anjali Das · Hospitalisation: 14/11/2026 to 17/11/2026 · Your settlement letter dated 24/11/2026
+Policy wording: GODHLIP24179V022324
 
 Dear Sir/Madam,
 

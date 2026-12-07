@@ -1,5 +1,8 @@
-To: The Grievance Redressal Officer
-Subject: Short settlement of claim, policy GODHLIP24179V022324: request to pay Rs 11,495
+To: The Grievance Redressal Officer, Bharat Suraksha General Insurance Co. Ltd. (fictional)
+Subject: Short settlement of claim CLM/26/HL/774120, policy AS/2026/104857: request to pay Rs 11,495
+
+Insured / patient: Ramesh Sharma · Hospitalisation: 10/11/2026 to 15/11/2026 · Your settlement letter dated 20/11/2026
+Policy wording: GODHLIP24179V022324
 
 Dear Sir/Madam,
 

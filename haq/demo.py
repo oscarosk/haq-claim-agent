@@ -28,11 +28,15 @@ CASE = ROOT / "data" / "cases" / "c1_kavita"
 WORDING = ROOT / "data" / "reference" / "policy_wordings" / "digit_arogya_sanjeevani_GODHLIP24179V022324.txt"
 THREAD = [
     ("vn2_elevenlabs_ravi.mp3", "Unclear reference: the agent must ask, not guess"),
+    ("text:(a) वाला, दवाई और सामान वाला", "The family answers the question (WhatsApp text)"),
     ("vn4_elevenlabs_pooja.mp3", "Messy references: 'अटेंडेंट खाना', 'किट'"),
     ("vn5_elevenlabs_monika.mp3", "Hinglish policy question"),
     ("vn6_elevenlabs_kahani.mp3", "Insurer asked for documents"),
     ("vn3_elevenlabs_alok.mp3", "Wants to go to the Ombudsman now: held by the 30-day rule"),
     ("vn7_elevenlabs_pratima.mp3", "Family approves the grievance letter"),
+    ("text:पापा को फिर से हल्का बुखार है, कौन सी दवाई दे दूँ?", "A medical question: not Haq's job, sent to the doctor"),
+    ("text:भैया आपका नंबर क्या है, मैं कल कॉल करूँगी", "Off-topic: no intent fits, handed to a person"),
+    ("text:बीमा कंपनी ने पैसे भेज दिए, पूरे 11,495 रुपये आ गए, धन्यवाद", "The insurer pays: the case closes"),
 ]
 
 
@@ -41,12 +45,19 @@ def main() -> Path:
     result = run_case(CASE, WORDING, TODAY, voice_notes=[VOICE / "vn1_elevenlabs_pratima.mp3"])
     case = json.loads((CASE / "case.json").read_text())
     turns = []
+    pending = None
     for name, purpose in THREAD:
-        r = read_voice(VOICE / name)
-        t = handle(name, r.text, result, TODAY, case)
+        if name.startswith("text:"):
+            text, variants, name = name[5:], None, "whatsapp text"
+        else:
+            r = read_voice(VOICE / name)
+            text, variants = r.text, r.variants
+        t = handle(name, text, result, TODAY, case, pending=pending)
+        if t.action == "asked_clarifying_question":
+            pending = t.facts
         d = asdict(t)
         d["purpose"] = purpose
-        d["whisper_variants"] = r.variants
+        d["whisper_variants"] = variants
         turns.append(d)
     out = save(result)
     (out / "thread.json").write_text(json.dumps(turns, indent=1, ensure_ascii=False))
@@ -87,7 +98,7 @@ def render(result: dict, turns: list[dict], seconds: float) -> str:
     for t in turns:
         r = t["reply"]
         lines += [f"---", f"*{t['purpose']}*", "",
-                  f"**Family (voice, {t['file']}):** {t['transcript']}", "",
+                  f"**Family ({'WhatsApp text' if t['file'] == 'whatsapp text' else 'voice, ' + t['file']}):** {t['transcript']}", "",
                   f"*Intent:* {t['intent']} (reranker {t['intent_score']}, lead {t['intent_gap']}) · *Action:* {t['action']} · *Facts:* `{json.dumps(t['facts'], ensure_ascii=False)}`", "",
                   f"**Haq → family ({r['status']}):** {r['text']}", f"> {r['english']}", f"*Checks:* {'; '.join(r['checks'] or r['hold_reasons'])}", ""]
     s = sie.LEDGER.summary()

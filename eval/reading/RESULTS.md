@@ -1,6 +1,6 @@
 # Reading accuracy, field by field
 
-From run `20261207-112342`. Bill and pharmacy photos read by `lightonai/LightOnOCR-3-4B`, settlement letters by `docling`, then parsed in Python.
+From run `20261207-121321`. Bill and pharmacy photos read by `lightonai/LightOnOCR-3-4B`, settlement letters by `docling`, then parsed in Python.
 
 **201/201 fields read correctly.**
 
@@ -13,5 +13,3 @@ From run `20261207-112342`. Bill and pharmacy photos read by `lightonai/LightOnO
 | c5_rohan | 34/34 |
 
 Misses: none.
-
-These are synthetic documents rendered and degraded (tilt, blur, JPEG) by `scripts/make_demo_docs.py`: cleaner than many real phone photos. Real-bill accuracy is not measured yet.

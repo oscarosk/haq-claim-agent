@@ -9,6 +9,8 @@ reply    haq.messages: translate, check numbers, guard. Anything that commits mo
 
 from __future__ import annotations
 
+import re
+
 from dataclasses import dataclass, field
 from datetime import date, timedelta
 from itertools import combinations
@@ -32,7 +34,11 @@ INTENTS = {
     "wants_escalation": "the family wants to complain to the ombudsman or escalate the complaint",
     "insurer_asked_documents": "the insurer asked for documents and the family asks what they are",
     "approves_draft": "the family approves a letter or draft and says to send it",
+    "payment_received": "the family says the insurer has now paid or credited the money",
+    "medical_question": "the family asks about the patient's health, symptoms, or which medicine to take",
+    "answers_question": "the family answers a question by choosing an option such as (a) or (b), or saying which one they meant",
 }
+INTENT_MIN = _rules()["conversation"]["intent_min_score"]
 
 # Documents insurers commonly ask for, in plain words, and where the family gets them.
 DOCUMENTS = {
@@ -107,12 +113,75 @@ def resolve_reference(transcript: str, audit_lines: list[dict]) -> list[dict]:
     return unique
 
 
-def handle(file: str, transcript: str, result: dict, today: date, case: dict) -> Turn:
+def _picked(transcript: str, n: int) -> int | None:
+    """Which option the family chose: "(a)", "a वाला", "पहला", "first"... None if it is not clear."""
+    t = transcript.lower()
+    marks = [(r"\(?\ba\b\)?|पहला|पहले|first|ए वाला", 0), (r"\(?\bb\b\)?|दूसरा|दूसरे|second|बी वाला", 1),
+             (r"\(?\bc\b\)?|तीसरा|third", 2), (r"\(?\bd\b\)?|चौथा|fourth", 3)]
+    hits = {i for pat, i in marks if i < n and re.search(pat, t)}
+    return hits.pop() if len(hits) == 1 else None
+
+
+def handle(file: str, transcript: str, result: dict, today: date, case: dict, pending: dict | None = None) -> Turn:
+    """One family message -> one action and one reply that waits for approval.
+
+    `pending` is the facts of an earlier clarifying question ({"options": [[line ids], ...]}), so an answer
+    such as "(a) वाला" can be resolved."""
     intent, score, gap = detect_intent(transcript)
     lines = result["audit"]["lines"]
     t = Turn(file, transcript, intent, score, gap, action="")
+    if pending and pending.get("options") and _picked(transcript, len(pending["options"])) is not None:
+        intent = "answers_question"        # a reply that picks an option answers the open question, whatever else it says
+    elif score < INTENT_MIN:
+        intent = "out_of_scope"
+    t.intent = intent
 
-    if intent in ("asks_about_deduction", "asks_about_bill_items"):
+    if intent == "out_of_scope":
+        english = ("I can only help with the insurance claim, and I am not sure what you need here. "
+                   "I have passed your message to the person handling your claim, who will reply to you.")
+        t.action, t.facts = "handed_to_person", {"intent_score": score, "floor": INTENT_MIN}
+
+    elif intent == "medical_question":
+        english = ("I cannot advise on symptoms or medicines. Please call the treating doctor or the hospital today. "
+                   "If it feels urgent, go to the nearest emergency department.")
+        t.action = "redirected_to_doctor"
+
+    elif intent == "answers_question":
+        opts = (pending or {}).get("options") or []
+        i = _picked(transcript, len(opts))
+        if not opts or i is None:
+            english = "Sorry, I could not tell which option you chose. Please reply with (a) or (b)."
+            t.action, t.facts = "asked_again", {"options": opts}
+        else:
+            chosen = [l for l in lines if l["line_id"] in opts[i]]
+            parts = []
+            for l in chosen:
+                if l["verdict"] == "wrong":
+                    parts.append(f"{_label(l)}: Rs {inr(l['at_stake'])} was cut wrongly, and it is already in the letter to the insurer.")
+                elif l["verdict"] == "correct":
+                    parts.append(f"{_label(l)}: this deduction follows your policy.")
+                else:
+                    parts.append(f"{_label(l)}: the insurer's letter does not show this line, so I have asked them for it.")
+            english = "Thank you. " + " ".join(parts)
+            t.action, t.facts = "resolved_reference", {"chose": chr(97 + i), "lines": opts[i]}
+
+    elif intent == "payment_received":
+        said = [a.value for a in parse_amounts(transcript) if a.value]
+        due = result["audit"]["recoverable_from_insurer"]
+        if due and due in said:
+            english = (f"Good news. Rs {inr(due)} is the full amount we asked for, so this claim is closed. "
+                       f"Please check that your bank statement shows it.")
+            t.action, t.facts = "case_closed", {"received": due}
+        elif said:
+            english = (f"Thank you. You mentioned Rs {inr(said[0])}, but the amount we asked for is Rs {inr(due)}. "
+                       f"Please send a photo of the insurer's payment message so I can check it.")
+            t.action, t.facts = "payment_mismatch", {"said": said[0], "due": due}
+        else:
+            english = (f"Thank you. Please send a photo of the insurer's payment message so I can check it against "
+                       f"the Rs {inr(due)} we asked for.")
+            t.action, t.facts = "asked_for_payment_proof", {"due": due}
+
+    elif intent in ("asks_about_deduction", "asks_about_bill_items"):
         opts = resolve_reference(transcript, lines)
         said_billed = [o for o in opts if len(o["lines"]) == 1 and o["said"] and o["lines"][0]["billed"] in
                        [a.value for a in parse_amounts(transcript)]]
@@ -164,10 +233,10 @@ def handle(file: str, transcript: str, result: dict, today: date, case: dict) ->
             waited = (today - sent).days
             eligible = sent + timedelta(days=WAIT)
             if waited < WAIT and not g.get("reply_received"):
-                english = (f"I understand. The rules say we must give the insurer {WAIT} days to reply before going to the Ombudsman. "
-                           f"Your complaint went on {sent.strftime('%d %B')}, which is {waited} days ago. "
-                           f"If there is no reply, we can file with the Ombudsman from {eligible.strftime('%d %B')}, and I will remind you then. "
-                           f"Filing is free.")
+                english = (f"I understand. First, the insurer gets {WAIT} days to answer your complaint. "
+                           f"Your complaint went on {sent.strftime('%d %B')}. That was {waited} days ago. "
+                           f"If they do not answer, you can go to the Ombudsman from {eligible.strftime('%d %B')}. "
+                           f"I will remind you on that day. Going to the Ombudsman is free.")
                 t.action, t.facts = "held_by_rule", {"rule": f"insurer_grievance_wait_days={WAIT}", "days_waited": waited,
                                                      "eligible_from": eligible.isoformat()}
             else:

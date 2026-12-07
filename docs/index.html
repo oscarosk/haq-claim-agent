@@ -201,9 +201,9 @@ function render(id){
       <div class="row">${statusChip(c.id+"-griev","pending_approval")}<button class="b ap" data-set="${c.id}-griev" data-v="approved">Approve letter</button><button class="b hd" data-set="${c.id}-griev" data-v="held">Hold</button></div>`:`<p class="soft">No grievance letter: there is nothing to claim.</p>`}
   </section>
 
-  ${thread.length?`<section class="card"><div class="k">The conversation continues</div><h2>Six more voice notes, and what Haq did with each</h2>
+  ${thread.length?`<section class="card"><div class="k">The conversation continues</div><h2>The conversation after the audit, and what Haq did with each message</h2>
     ${thread.map((t,i)=>`<div class="turn"><div class="purpose">${esc(t.purpose)}</div>
-      <audio controls preload="none" src="assets/voice/${esc(t.file)}"></audio>
+      ${/\.mp3$/.test(t.file)?`<audio controls preload="none" src="assets/voice/${esc(t.file)}"></audio>`:'<div class="chip blue" style="display:inline-block;margin:6px 0">WhatsApp text</div>'}
       <div class="hi" style="font-size:16.5px">${esc(t.transcript)}</div>
       <div class="checks"><span class="chip blue">intent: ${esc(t.intent)} (${t.intent_score})</span><span class="chip sun">action: ${esc(t.action)}</span>
       ${t.facts&&Object.keys(t.facts).length?`<span class="chip blue mono">${esc(JSON.stringify(t.facts))}</span>`:""}</div>

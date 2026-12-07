@@ -33,3 +33,7 @@ nppa:
 # Outgoing messages (haq/messages.py): hold a translation whose back-translation drifts
 translation:
   back_translation_min_similarity: 0.80
+
+# Family messages (haq/conversation.py): below this reranker score no intent fits, and the message goes to a person
+conversation:
+  intent_min_score: 0.3

@@ -16,7 +16,7 @@ Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Business
 ## 60-second tour for judges
 
 0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all five cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
-1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table, the Hindi replies to six voice notes, the clarifying question, the Ombudsman step held by the 30-day rule, and the approval. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
+1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table and ten follow-up messages: the clarifying question and the family's answer, the Ombudsman step held by the 30-day rule, the approval, a medical question sent to the doctor, an off-topic message handed to a person, and the payment that closes the case. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
 3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
 4. **The honest numbers:** [`eval/cases/RESULTS.md`](eval/cases/RESULTS.md) and [`eval/ombudsman/RESULTS.md`](eval/ombudsman/RESULTS.md).
@@ -45,7 +45,7 @@ The reply goes out in Hindi only after three checks: every number must survive t
 
 | Case | Input formats | Language | What it tests | Result |
 |---|---|---|---|---|
-| c1 Kavita | 2 photos, 2 PDFs, 7 voice notes | Hindi, Hinglish | Exempt heads cut; **unclear voice reference → asks** (two candidates, does not guess); messy references ("अटेंडेंट खाना", "किट") matched to IRDAI items; **Ombudsman request held by the 30-day rule** (eligible 25 Dec); approval | ₹11,495 ✔ |
+| c1 Kavita | 2 photos, 2 PDFs, 7 voice notes, 4 texts | Hindi, Hinglish | Exempt heads cut; **unclear voice reference → asks** (two candidates, does not guess), then resolves the family's answer; messy references ("अटेंडेंट खाना", "किट") matched to IRDAI items; **Ombudsman request held by the 30-day rule** (eligible 25 Dec); approval | ₹11,495 ✔ |
 | c2 Meena | photos, PDFs | Hindi | Room *within* the limit, but the insurer used the wrong limit and cut everything | ₹9,183 ✔ |
 | c3 Suresh | photos, PDFs | English | The insurer was right: Haq must say there is nothing to claim | ₹0 ✔ |
 | c4 Farida | photos, PDFs | Hindi | Proportionate deduction wrongly applied to pharmacy, consumables, diagnostics and an implant | ₹18,881 ✔ |
@@ -135,7 +135,7 @@ voice notes ──SIE──▶ intent + which lines ──▶ explain / ask / an
 every outgoing message ──SIE──▶ Hindi ──▶ numbers check, back-translation check, guard ──▶ waits for approval
 ```
 
-The **workflow** (reading, audit, drafting) is deterministic code that calls SIE models for perception and language. The **conversational turn handler** decides what to do with each new voice note. It never sends anything: each turn produces a message whose status is `pending_approval`, or `held` if a check failed.
+The **workflow** (reading, audit, drafting) is deterministic code that calls SIE models for perception and language. The **conversational turn handler** decides what to do with each new voice note or text. Below a reranker score of 0.3 no intent fits, and the message is handed to a person; medical questions go to the doctor. It never sends anything: each turn produces a message whose status is `pending_approval`, or `held` if a check failed.
 
 ## Closest products
 
@@ -150,6 +150,9 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 - The back-translation check catches gross drift (a flipped verdict scored 0.69) but not a single wrong noun (the "consumables" error scored 0.89). The glossary fix is what caught that one.
 - The Ombudsman awards are from 2012–2018 compilations. Wordings have changed since, and the labels were drafted by an LLM and spot-checked, not fully hand-labelled.
 - The Hindi was reviewed by us, not by a professional translator.
+- When the bill-line matcher is unsure ("ask"), the line keeps its bill head and is treated as payable; it is not raised as a question to the family.
+- Haq assumes the hospital bills by room category, so the proportionate deduction can apply; it does not check this.
+- The Ombudsman award texts in the repo have names stripped (`eval/ombudsman/redact.py`); this is best-effort and earlier commits still hold the unredacted file.
 
 ## Setup
 
@@ -157,7 +160,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm]"
 python -m haq.demo                 # all five cases, writes runs/<timestamp>/
-python -m pytest tests             # 33 tests, offline (CI runs them on every push)
+python -m pytest tests             # 45 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)

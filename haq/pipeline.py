@@ -103,6 +103,18 @@ def parse_pharmacy(md: str) -> list[dict]:
     return []
 
 
+def claim_details(md: str) -> dict:
+    """Policy number, claim number, insured name, insurer, letter date and stay dates, as the settlement letter gives them."""
+    def g(pat):
+        m = re.search(pat, md, re.I)
+        return m.group(1).strip() if m else None
+    stay = re.search(r"from\s+(\d{2}/\d{2}/\d{4})\s+to\s+(\d{2}/\d{2}/\d{4})", md, re.I)
+    return {"policy_no": g(r"Policy No\.?:?\s*([A-Z0-9/\-]+)"), "claim_no": g(r"Claim No\.?:?\s*([A-Z0-9/\-]+)"),
+            "insured": g(r"\bTo:?\s*([A-Z][A-Za-z .]+?)\s*(?:\n|$|Policy)"), "letter_date": g(r"\bDate:?\s*(\d{2}/\d{2}/\d{4})"),
+            "insurer": g(r"^\W*([^\n]*?(?:Insurance|Assurance)[^\n]*?Ltd\.?(?: \(fictional\))?)"),
+            "admitted": stay.group(1) if stay else None, "discharged": stay.group(2) if stay else None}
+
+
 def sum_insured(md: str) -> int | None:
     m = re.search(r"Sum Insured\s*(?:Rs\.?|₹)?\s*([\d,]+)", md, re.I)
     return int(m.group(1).replace(",", "")) if m else None
@@ -177,6 +189,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     settle_rows = parse_settlement(readings["settlement_letter.pdf"].text)
     pharmacy_rows = parse_pharmacy(readings["pharmacy_bill_photo.jpg"].text) if "pharmacy_bill_photo.jpg" in readings else []
     si = sum_insured(readings["settlement_letter.pdf"].text)
+    claim = claim_details(readings["settlement_letter.pdf"].text)
 
     # classify lines
     lines: list[BillLine] = []
@@ -241,6 +254,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     result = {
         "case": case_dir.name,
         "today": today.isoformat(),
+        "claim": claim,
         "policy": {"uin": facts.uin, "sum_insured": si, "room_limit_per_day": policy.room_limit_per_day,
                    "proportionate_excluded": [h.value for h in facts.proportionate_excluded],
                    "copay_pct": facts.copay_pct, "quotes_verified_in_wording": quotes_ok, "notes": facts.notes},
@@ -325,8 +339,13 @@ def draft_grievance(result: dict, facts, policy: Policy) -> str:
            + "; ".join(q.replace("The letter merges", "your letter merges").replace(" Ask the insurer for the line-wise computation.", "")
                      .replace("The settlement letter does not show", "your letter does not show") for q in a["questions"])
            if a["questions"] else "")
-    return f"""To: The Grievance Redressal Officer
-Subject: Short settlement of claim, policy {facts.uin}: request to pay Rs {inr(a['recoverable_from_insurer'])}
+    c = result.get("claim") or {}
+    ref = lambda k: c.get(k) or "[" + k.replace("_", " ") + "]"
+    return f"""To: The Grievance Redressal Officer, {ref('insurer')}
+Subject: Short settlement of claim {ref('claim_no')}, policy {ref('policy_no')}: request to pay Rs {inr(a['recoverable_from_insurer'])}
+
+Insured / patient: {ref('insured')} · Hospitalisation: {ref('admitted')} to {ref('discharged')} · Your settlement letter dated {ref('letter_date')}
+Policy wording: {facts.uin}
 
 Dear Sir/Madam,
 
