@@ -11,7 +11,7 @@ import io
 from dataclasses import dataclass
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageOps
 from sie_sdk.types import Item
 
 from haq import sie
@@ -34,17 +34,25 @@ class Reading:
     variants: dict[str, str] | None = None   # e.g. two Whisper passes
 
 
-def _png(path: Path) -> bytes:
-    im = Image.open(path).convert("RGB")
+def _png(path: Path, turn: int = 0) -> bytes:
+    im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
+    if turn:
+        im = im.rotate(turn, expand=True)
     im.thumbnail((MAX_EDGE, MAX_EDGE))
     buf = io.BytesIO()
     im.save(buf, format="PNG")
     return buf.getvalue()
 
 
-def read_photo(path: Path, model: str | None = None) -> Reading:
+def is_landscape(path: Path) -> bool:
+    w, h = ImageOps.exif_transpose(Image.open(path)).size
+    return w > 1.15 * h
+
+
+def read_photo(path: Path, model: str | None = None, turn: int = 0) -> Reading:
+    """`turn` rotates the photo first (degrees, counter-clockwise), for pages photographed sideways."""
     model = model or OCR
-    r = sie.call("extract", model, Item(id=f"ocr/{path.stem}", images=[_png(path)]))
+    r = sie.call("extract", model, Item(id=f"ocr/{path.stem}", images=[_png(path, turn)]))
     text = next((e.get("text", "") for e in r.get("entities") or [] if e.get("label") == "markdown"), None)
     if text is None:
         raise RuntimeError(f"{model} replied without a markdown entity for {path.name}")

@@ -141,4 +141,4 @@ Policy GODHLIP24179V022324, sum insured Rs 2,00,000; proportionate cut excludes:
 *Checks:* Every number survived translation; Back-translation matches the English (similarity 0.9032); Guard model: Safe
 
 ---
-SIE calls: 98 (98 from cache) · credits this run: 0 · credits without cache: 3482.0 · 0 s
+SIE calls: 98 (98 from cache) · credits this run: 0 · credits without cache: 3482.0 · 1 s

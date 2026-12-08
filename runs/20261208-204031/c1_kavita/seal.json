@@ -1,6 +1,6 @@
 {
   "case": "c1_kavita",
-  "sealed_at": "2026-12-07T16:09:57+0000",
+  "sealed_at": "2026-12-08T20:40:31+0000",
   "inputs": {
     "discharge_summary.pdf": "f43796d85c1d54f8f934bc52f3df28983578b2552b9f3313cd46715a1bfe6799",
     "hospital_bill_photo.jpg": "0ada450c60db23d0a5d7df55e77cffa148823b0558e8a777cbdc56c3eaaa4f92",
@@ -8,9 +8,9 @@
     "settlement_letter.pdf": "43ec712e6f8c1184c5959d8bd330563a8601c260d83927ed0ff4480619be33cc"
   },
   "outputs": {
-    "result.json": "88851712a69e1798f09a47f4b719745d59839e27a472804b4b202913fa03fd5b",
+    "result.json": "dea6242441d2610ff3f31b3b381fd142ef24115addaefbfe9139a815b3cd9e5b",
     "grievance_draft.md": "f6f50f0ab25b4fad0f135e208f79c4a9aff174a0d883a976d15b6d08aa834f04",
     "ombudsman_draft.md": "9a67b41e819642e4369aedeacfdc428ebc50e75cbae92dffa40c20bc7af2fccf"
   },
-  "signature": "Jel9DKK4YWSRI8TTJQi99vT+VU7L4xx3MCb6w0EfnyYgnDoPSIKwqRjpaBu1oGKsWlvd6wwYIktn2AnwTcnADg=="
+  "signature": "4ZwLM2mlJy8rdmGuDEm6y4v/E4SrmoFlL1mRuC4zwPNAXSsgGFGIYePUk/cNnVGlZe5HAqhc4I2fcl2HFJkvAA=="
 }

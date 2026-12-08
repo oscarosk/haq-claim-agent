@@ -1,0 +1,773 @@
+[
+  {
+    "condition": "tilted_with_shadow",
+    "case": "c1_kavita",
+    "expected": 11495,
+    "haq": 11495,
+    "exact": true,
+    "lines_read": "9/9",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 158000,
+        "total": 158000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 18300,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 18300,
+        "checked_against_bill_line": 18300
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "tilted_with_shadow",
+    "case": "c2_meena",
+    "expected": 9183,
+    "haq": 9183,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 88600,
+        "total": 88600,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 11000,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 11000,
+        "checked_against_bill_line": 11000
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "tilted_with_shadow",
+    "case": "c3_suresh",
+    "expected": 0,
+    "haq": 0,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 60500,
+        "total": 60500,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 8000,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 8000,
+        "checked_against_bill_line": 8000
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "tilted_with_shadow",
+    "case": "c4_farida",
+    "expected": 18881,
+    "haq": 18881,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 159000,
+        "total": 159000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 16000,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 16000,
+        "checked_against_bill_line": 16000
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "tilted_with_shadow",
+    "case": "c5_rohan",
+    "expected": 2216,
+    "haq": 2216,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 84400,
+        "total": 84400,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 9000,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 9000,
+        "checked_against_bill_line": 9000
+      }
+    },
+    "questions": 1
+  },
+  {
+    "condition": "dim_and_grainy",
+    "case": "c1_kavita",
+    "expected": 11495,
+    "haq": 11495,
+    "exact": true,
+    "lines_read": "9/9",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 158000,
+        "total": 158000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 18300,
+        "total": 18300,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "dim_and_grainy",
+    "case": "c2_meena",
+    "expected": 9183,
+    "haq": 9183,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 88600,
+        "total": 88600,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 11000,
+        "total": 11000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "dim_and_grainy",
+    "case": "c3_suresh",
+    "expected": 0,
+    "haq": 0,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 60500,
+        "total": 60500,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 8000,
+        "total": 8000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "dim_and_grainy",
+    "case": "c4_farida",
+    "expected": 18881,
+    "haq": 18881,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 159000,
+        "total": 159000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 16000,
+        "total": 16000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "dim_and_grainy",
+    "case": "c5_rohan",
+    "expected": 2216,
+    "haq": 2216,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 84400,
+        "total": 84400,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 9000,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 9000,
+        "checked_against_bill_line": 9000
+      }
+    },
+    "questions": 1
+  },
+  {
+    "condition": "blurry_and_compressed",
+    "case": "c1_kavita",
+    "expected": 11495,
+    "haq": 11495,
+    "exact": true,
+    "lines_read": "9/9",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 158000,
+        "total": 158000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 18300,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 18300,
+        "checked_against_bill_line": 18300
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "blurry_and_compressed",
+    "case": "c2_meena",
+    "expected": 9183,
+    "haq": 9183,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 88600,
+        "total": 88600,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 11000,
+        "total": 11000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "blurry_and_compressed",
+    "case": "c3_suresh",
+    "expected": 0,
+    "haq": 0,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 60500,
+        "total": 60500,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 8000,
+        "total": 8000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "blurry_and_compressed",
+    "case": "c4_farida",
+    "expected": 18881,
+    "haq": 18881,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 159000,
+        "total": 159000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 16000,
+        "total": 16000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "blurry_and_compressed",
+    "case": "c5_rohan",
+    "expected": 2216,
+    "haq": 2216,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 84400,
+        "total": 84400,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 9000,
+        "total": 9000,
+        "ok": true
+      }
+    },
+    "questions": 1
+  },
+  {
+    "condition": "sideways",
+    "case": "c1_kavita",
+    "expected": 11495,
+    "haq": 11495,
+    "exact": true,
+    "lines_read": "9/9",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 158000,
+        "total": null,
+        "ok": true,
+        "turned_tried": [
+          270
+        ],
+        "turned": 270
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 18300,
+        "total": 18300,
+        "ok": true,
+        "turned_tried": [
+          270,
+          90
+        ],
+        "turned": 90
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "sideways",
+    "case": "c2_meena",
+    "expected": 9183,
+    "haq": 9183,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 88600,
+        "total": null,
+        "ok": true,
+        "turned_tried": [
+          270
+        ],
+        "turned": 270
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 11000,
+        "total": 11000,
+        "ok": true,
+        "turned_tried": [
+          270,
+          90
+        ],
+        "turned": 90
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "sideways",
+    "case": "c3_suresh",
+    "expected": 0,
+    "haq": 0,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 60500,
+        "total": null,
+        "ok": true,
+        "turned_tried": [
+          270
+        ],
+        "turned": 270
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 8000,
+        "total": 8000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "sideways",
+    "case": "c4_farida",
+    "expected": 18881,
+    "haq": 18881,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 159000,
+        "total": null,
+        "ok": true,
+        "turned_tried": [
+          270
+        ],
+        "turned": 270
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 16000,
+        "total": 16000,
+        "ok": true,
+        "turned_tried": [
+          270
+        ],
+        "turned": 270
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "sideways",
+    "case": "c5_rohan",
+    "expected": 2216,
+    "haq": 2216,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 84400,
+        "total": null,
+        "ok": true,
+        "turned_tried": [
+          270
+        ],
+        "turned": 270
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 9000,
+        "total": null,
+        "ok": true,
+        "turned_tried": [
+          270,
+          90
+        ],
+        "turned": 90
+      }
+    },
+    "questions": 1
+  },
+  {
+    "condition": "letter_photographed",
+    "case": "c1_kavita",
+    "expected": 11495,
+    "haq": 11495,
+    "exact": true,
+    "lines_read": "9/9",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 158000,
+        "total": 158000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 18300,
+        "total": 18300,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed",
+    "case": "c2_meena",
+    "expected": 9183,
+    "haq": 9183,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 88600,
+        "total": 88600,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 11000,
+        "total": 11000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed",
+    "case": "c3_suresh",
+    "expected": 0,
+    "haq": 0,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 60500,
+        "total": 60500,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 8000,
+        "total": 8000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed",
+    "case": "c4_farida",
+    "expected": 18881,
+    "haq": 18881,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 159000,
+        "total": 159000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 16000,
+        "total": 16000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed",
+    "case": "c5_rohan",
+    "expected": 2216,
+    "haq": 2216,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 84400,
+        "total": 84400,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 9000,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 9000,
+        "checked_against_bill_line": 9000
+      }
+    },
+    "questions": 1
+  },
+  {
+    "condition": "letter_photographed_sideways",
+    "case": "c1_kavita",
+    "expected": 11495,
+    "haq": 11495,
+    "exact": true,
+    "lines_read": "9/9",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 158000,
+        "total": 158000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 18300,
+        "total": 18300,
+        "ok": true
+      },
+      "settlement_letter_photo.jpg": {
+        "turned": 270
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed_sideways",
+    "case": "c2_meena",
+    "expected": 9183,
+    "haq": 9183,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 88600,
+        "total": 88600,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 11000,
+        "total": 11000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed_sideways",
+    "case": "c3_suresh",
+    "expected": 0,
+    "haq": 0,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 60500,
+        "total": 60500,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 8000,
+        "total": 8000,
+        "ok": true
+      },
+      "settlement_letter_photo.jpg": {
+        "turned": 270
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed_sideways",
+    "case": "c4_farida",
+    "expected": 18881,
+    "haq": 18881,
+    "exact": true,
+    "lines_read": "8/8",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 159000,
+        "total": 159000,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 16000,
+        "total": 16000,
+        "ok": true
+      }
+    },
+    "questions": 0
+  },
+  {
+    "condition": "letter_photographed_sideways",
+    "case": "c5_rohan",
+    "expected": 2216,
+    "haq": 2216,
+    "exact": true,
+    "lines_read": "7/7",
+    "ocr_route": {
+      "hospital_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 84400,
+        "total": 84400,
+        "ok": true
+      },
+      "pharmacy_bill_photo.jpg": {
+        "first": "zai-org/GLM-OCR",
+        "rows_sum": 9000,
+        "total": null,
+        "ok": true,
+        "fallback": "lightonai/LightOnOCR-3-4B",
+        "fallback_ok": false,
+        "fallback_rows_sum": 9000,
+        "checked_against_bill_line": 9000
+      }
+    },
+    "questions": 1
+  }
+]

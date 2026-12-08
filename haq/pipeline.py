@@ -30,7 +30,7 @@ from haq import conditions, heads, match, nppa, sie
 from haq.hindi_numbers import parse_amounts
 from haq.messages import compose, inr
 from haq.policy_text import read_policy, verify_quote
-from haq.read import OCR_FALLBACK, Reading, read_any, read_photo
+from haq.read import is_landscape, OCR_FALLBACK, Reading, read_any, read_photo
 from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions, half_up
 from haq.tables import amount, find_header, tables
 
@@ -146,6 +146,16 @@ def checked_photo(path: Path, reading: Reading, parse) -> tuple[Reading, dict]:
     route = {"first": reading.model, "rows_sum": got, "total": want, "ok": ok}
     if ok:
         return reading, route
+    # Bills are portrait pages. A landscape photo that does not add up was most likely taken sideways (WhatsApp
+    # drops the phone's rotation flag), so turn it each way and read again.
+    if is_landscape(path):
+        for turn in (270, 90):
+            turned = read_photo(path, turn=turn)
+            ok_t, got_t, _ = adds_up(turned)
+            route.setdefault("turned_tried", []).append(turn)
+            if ok_t:
+                route.update({"turned": turn, "ok": True, "rows_sum": got_t})
+                return turned, route
     second = read_photo(path, OCR_FALLBACK)
     ok2, got2, want2 = adds_up(second)
     route.update({"fallback": OCR_FALLBACK, "fallback_ok": ok2, "fallback_rows_sum": got2})
@@ -224,6 +234,25 @@ def classify_line(description: str) -> tuple[Head, str, "match.Match"]:
 
 # --- run -----------------------------------------------------------------------------------
 
+def ask_for_photo(case_dir: Path, name: str, route: dict | None, family_lang: str, today: date, t0: float, readings) -> dict:
+    r = route or {}
+    if r.get("total") is None:
+        why = "the bill's Total could not be read"
+    elif r.get("rows_sum") is not None:
+        why = f"the rows read add up to Rs {inr(r['rows_sum'])}, but the bill's Total says Rs {inr(r['total'])}"
+    else:
+        why = "the bill table could not be found"
+    english = ("I could not read the hospital bill clearly enough to check it, so I have not worked out any amount yet. "
+               "Please send another photo of the bill: the whole page, flat on a table, in good light, without a shadow across it.")
+    asked = next((x.text for x in readings.values() if x.kind == "voice"), "Please check my health insurance claim.")
+    msg = compose("family", english, family_lang, context=asked)
+    return {"case": case_dir.name, "today": today.isoformat(), "status": "needs_clearer_photo",
+            "unreadable": {"file": name, "why": why, "route": route}, "audit": None,
+            "messages": _jsonable([msg]), "grievance_draft": None, "ombudsman_draft": None,
+            "approval": {"status": "waiting_for_family", "items": ["message_1"]},
+            "sie": sie.LEDGER.summary(), "seconds": round(time.time() - t0, 1)}
+
+
 def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str = "hi",
              voice_notes: list[Path] | None = None) -> dict:
     t0 = time.time()
@@ -238,18 +267,41 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     for name, parse in (("hospital_bill_photo.jpg", parse_bill), ("pharmacy_bill_photo.jpg", parse_pharmacy)):
         if name in readings:
             readings[name], ocr_route[name] = checked_photo(inputs / name, readings[name], parse)
-    bill_rows = parse_bill(readings["hospital_bill_photo.jpg"].text)
+    # A bill whose rows do not add up to its own Total, even after a second model and turning it, is not read
+    # reliably. Haq stops and asks for a clearer photo rather than audit numbers it may have misread.
+    hb = ocr_route.get("hospital_bill_photo.jpg")
+    try:
+        bill_rows = parse_bill(readings["hospital_bill_photo.jpg"].text)
+    except ValueError as e:
+        bill_rows, hb = None, dict(hb or {}, ok=False, error=str(e))
+    if bill_rows is None or (hb and not hb["ok"]):
+        return ask_for_photo(case_dir, "hospital_bill_photo.jpg", hb, family_lang, today, t0, readings)
     ph = ocr_route.get("pharmacy_bill_photo.jpg")
     if ph and not ph["ok"] and ph["total"] is None:
         # The pharmacy bill's own Total was not legible: check its rows against the pharmacy line of the hospital bill.
         line = next((r["amount"] for r in bill_rows if re.search(r"pharmacy|medicines", r["description"], re.I)), None)
         got = ph.get("fallback_rows_sum") if ph.get("fallback_ok") is False and ph.get("fallback_rows_sum") else ph["rows_sum"]
         ph.update({"checked_against_bill_line": line, "ok": line is not None and got is not None and abs(got - line) <= 1})
+    pharmacy_unclear = bool(ph and not ph["ok"])
     # the letter as a PDF (docling) or as a phone photo (OCR)
     letter = readings.get("settlement_letter.pdf") or readings.get("settlement_letter_photo.jpg")
     if letter is None:
         raise ValueError("No settlement letter (settlement_letter.pdf or settlement_letter_photo.jpg)")
     letter_md = letter.text
+    lp = inputs / "settlement_letter_photo.jpg"
+    if letter is readings.get("settlement_letter_photo.jpg") and is_landscape(lp):
+        try:
+            parse_settlement(letter_md)
+        except ValueError:          # a sideways photo of the letter: turn it and read again
+            for turn in (270, 90):
+                t = read_photo(lp, turn=turn)
+                try:
+                    parse_settlement(t.text)
+                except ValueError:
+                    continue
+                readings["settlement_letter_photo.jpg"], letter_md = t, t.text
+                ocr_route["settlement_letter_photo.jpg"] = {"turned": turn}
+                break
     settle_rows = parse_settlement(letter_md)
     pharmacy_rows = parse_pharmacy(readings["pharmacy_bill_photo.jpg"].text) if "pharmacy_bill_photo.jpg" in readings else []
     si = sum_insured(letter_md)
@@ -311,6 +363,9 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         covered = [bill_rows[i]["description"] for i in range(len(bill_rows)) if i not in pairs and any(bill_rows[i]["description"] in m for m in merged)]
         rest = [q for q in audit.questions if not any(f"'{d}'" in q for d in covered)]
         audit.questions[:] = merged + rest
+    if pharmacy_unclear:
+        audit.questions.append("The pharmacy bill photo could not be read reliably (its rows do not add up); "
+                               "medicine prices were not checked. A clearer photo would let Haq check them")
     copay_seen = insurer_copay(letter_md)
     admitted = int(round(sum(r["approved"] for r in settle_rows if r["approved"] is not None)))   # every row, merged ones too
     copay_expected = round(admitted * policy.copay_pct / 100)

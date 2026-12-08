@@ -139,6 +139,13 @@ def _doc(text: str) -> str:
 
 
 def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
+    if r.get("status") == "needs_clearer_photo":
+        u = r["unreadable"]
+        m = r["messages"][0]
+        card = (f"<div class='haq'><div class='sub'>No amount worked out</div><h3>Haq needs a clearer photo of the bill</h3>"
+                f"<p>Haq checks that the rows it reads add up to the bill’s own Total before it audits anything. Here {E(u['why'])}, "
+                f"so it stopped rather than guess.</p></div>")
+        return card, f"<div class='haq'><p class='msg'>{E(m['text'])}</p><p class='sub'>{E(m['english'])}</p></div>", "", f"{seconds:.0f} s"
     a = r["audit"]
     rows = "".join(
         f"<tr class='{l['verdict']}'><td>{E(l['description'])}</td><td class='n'>{_indian(l['billed'])}</td>"

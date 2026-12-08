@@ -1,0 +1,82 @@
+[
+  {
+    "level": 1,
+    "blur_sigma": 1.6,
+    "scale": 0.55,
+    "jpeg_quality": 35,
+    "case": "c1_kavita",
+    "expected": 11495,
+    "outcome": "exact",
+    "why": null
+  },
+  {
+    "level": 1,
+    "blur_sigma": 1.6,
+    "scale": 0.55,
+    "jpeg_quality": 35,
+    "case": "c4_farida",
+    "expected": 18881,
+    "outcome": "exact",
+    "why": null
+  },
+  {
+    "level": 2,
+    "blur_sigma": 2.5,
+    "scale": 0.45,
+    "jpeg_quality": 25,
+    "case": "c1_kavita",
+    "expected": 11495,
+    "outcome": "exact",
+    "why": null
+  },
+  {
+    "level": 2,
+    "blur_sigma": 2.5,
+    "scale": 0.45,
+    "jpeg_quality": 25,
+    "case": "c4_farida",
+    "expected": 18881,
+    "outcome": "exact",
+    "why": null
+  },
+  {
+    "level": 3,
+    "blur_sigma": 3.5,
+    "scale": 0.35,
+    "jpeg_quality": 18,
+    "case": "c1_kavita",
+    "expected": 11495,
+    "outcome": "asked for a clearer photo",
+    "why": "the rows read add up to Rs 1,27,900, but the bill's Total says Rs 1,58,200"
+  },
+  {
+    "level": 3,
+    "blur_sigma": 3.5,
+    "scale": 0.35,
+    "jpeg_quality": 18,
+    "case": "c4_farida",
+    "expected": 18881,
+    "outcome": "asked for a clearer photo",
+    "why": "the bill's Total could not be read"
+  },
+  {
+    "level": 4,
+    "blur_sigma": 5.0,
+    "scale": 0.28,
+    "jpeg_quality": 12,
+    "case": "c1_kavita",
+    "expected": 11495,
+    "outcome": "asked for a clearer photo",
+    "why": "the bill's Total could not be read"
+  },
+  {
+    "level": 4,
+    "blur_sigma": 5.0,
+    "scale": 0.28,
+    "jpeg_quality": 12,
+    "case": "c4_farida",
+    "expected": 18881,
+    "outcome": "asked for a clearer photo",
+    "why": "the bill's Total could not be read"
+  }
+]

@@ -90,6 +90,10 @@ What we learned:
 - **We do not claim to beat a frontier model on clean synthetic documents.** What Haq gives instead: every rupee comes from code you can read, every cited clause is verified word for word, the same input gives the same answer, and it runs on open models that can be self-hosted. That last point matters for a family's medical records.
 - **The small LLM should not do the maths.** It priced rooms at the cap even when the room cost less, and it ignored the co-pay. Its 8k context cannot hold the wording anyway.
 
+### Messy phone photos ([`eval/photos/`](eval/photos/RESULTS.md))
+
+The five cases again, with photos tilted with a shadow, dim and grainy, blurry and compressed, sideways, and the settlement letter photographed instead of a PDF. **30/30 amounts exact, and every bill line read correctly.** Sideways photos failed at first (WhatsApp drops the phone's rotation flag); Haq now turns a landscape page that doesn't add up. Pushed further, with heavy blur and compression, reading breaks at level 3 of 4. **At that point Haq stops and asks for a clearer photo. In the stress test it never gave a wrong amount.**
+
 ### Blind held-out set C ([`eval/blind_c/`](eval/blind_c/RESULTS.md))
 
 Ten more claims, written later by a new agent to try what set B did not: ICU caps, a 10% co-payment where the policy says 5%, conditionally payable items (sterile gloves, ECG electrodes, LS belt) and rounding traps. **5/10 on the first run, 8/10 after three fixes taken from the wording; the two misses are ₹1 each.** Set B and the demo cases did not change.

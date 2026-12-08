@@ -1,6 +1,6 @@
 {
   "case": "c4_farida",
-  "sealed_at": "2026-12-07T16:09:57+0000",
+  "sealed_at": "2026-12-08T20:40:31+0000",
   "inputs": {
     "discharge_summary.pdf": "a4d5498780bac7a31019a124d986a3c871ae2db4ffb3ae2d52e6a8dee0d22bd3",
     "hospital_bill_photo.jpg": "a09685e30c36c088203c07cab65c4dd67adc86913ff5c6b55a7f7a00454e044d",
@@ -12,5 +12,5 @@
     "grievance_draft.md": "d614b4996acbbc7f7ce48a63c23eb8352ab2b9f89e446f605d93a1e40332b788",
     "ombudsman_draft.md": "0a7588e97ae45b137d5e99aa0ac7c79b92fb4340f7b57ef88577c70dc6651c42"
   },
-  "signature": "j9MFnPVFNOVADCa4fDOBc3T7dBPmn5KdHapjR+VOWxIIMBL4581saD3tanYUlyOmsnyah3taJxa+tDdBJ8uSDA=="
+  "signature": "amxdimyghcKmhMMI90kELHVNttu/xt1j5OCZ3iaX9CyvHPiVHgdOSRXg/zl9cd4ie/EXDZjvdHNCkhRWho34DQ=="
 }
