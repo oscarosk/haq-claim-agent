@@ -1,0 +1,16 @@
+{
+  "case": "c5_rohan",
+  "sealed_at": "2026-12-08T22:45:52+0000",
+  "inputs": {
+    "discharge_summary.pdf": "8ba5344a6c0d8bff3989f39fababc7cad4d5e2b1c88162598e94053df9aa856d",
+    "hospital_bill_photo.jpg": "aed42912e6e213752a81f1ad1dea8f52af3f6e90a8a4bbf8b92d155fcd83c9f1",
+    "pharmacy_bill_photo.jpg": "2e821095bba33d27c958e699222dfe06b032c1609f634603ee52eacc19c37050",
+    "settlement_letter.pdf": "8f61e2e4ad1574a9d399f4546156579635eff220004f51ff66784b3db714cecf"
+  },
+  "outputs": {
+    "result.json": "0cb5a498f82971fb4d91df4034aa5d40a6c5f3166b16aec495cc09201cced75f",
+    "grievance_draft.md": "cefac95de6de79ff608b05756c76fc6f0d62a244d4c67331417a255d3cf5610f",
+    "ombudsman_draft.md": "031c2367894720dd029d2070d8fabd5717fcd8ae7bd87b0be3bee1a5648928af"
+  },
+  "signature": "E0GrIwx7W0eLZ1f+35zfZ2S2tCFwUsq5f4PuWgpRnq3Gvpw8S18ZphjDIJQFkHl36ilPM5TEf+CID+j+XCp6DA=="
+}

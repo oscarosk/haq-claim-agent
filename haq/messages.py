@@ -62,10 +62,15 @@ GLOSSARY = {"policy": "पॉलिसी", "insurer": "बीमा कंप�
             "discharge": "डिस्चार्ज"}
 
 
-def glossary_for(text: str) -> str:
+# Tamil terms the translator got wrong: cataract came out as "iris" (கருவிழி), co-payment as "extra payment", bill as "loan".
+GLOSSARY_TA = {"cataract": "கண்புரை", "co-payment": "இணை-கட்டணம் (co-payment)", "bill": "பில்", "insurer": "காப்பீட்டு நிறுவனம்"}
+
+
+def glossary_for(text: str, lang: str = "hi") -> str:
     """Only the terms that occur in this text: listing all of them made the model put 'कंज्यूमेबल्स'
     where the English said 'medical records department'."""
-    hits = [f"'{k}' as '{v}'" for k, v in GLOSSARY.items() if re.search(rf"\b{re.escape(k)}", text, re.I)]
+    g = GLOSSARY_TA if lang == "ta" else GLOSSARY
+    hits = [f"'{k}' as '{v}'" for k, v in g.items() if re.search(rf"\b{re.escape(k)}", text, re.I)]
     return ("Write " + ", ".join(hits) + ".") if hits else ""
 
 
@@ -77,7 +82,7 @@ def _tidy(text: str, lang: str) -> str:
 def _ask(text: str, lang: str) -> str:
     r = sie.call("chat_completions", TRANSLATE,
                  [{"role": "user", "content": f"Translate the following text into {LANG_NAMES[lang]}. "
-                                              f"Keep every number exactly as written{'' if lang in ('hi', 'mr') else ', in Western digits'}. {glossary_for(text) if lang in ('hi', 'mr') else ''} "
+                                              f"Keep every number exactly as written{'' if lang in ('hi', 'mr') else ', in Western digits'}. {glossary_for(text, lang) if lang in ('hi', 'mr', 'ta') else ''} "
                                               f"Use everyday spoken {LANG_NAMES[lang]}. Output only the translation.\n\n{text}"}],
                  max_completion_tokens=700, temperature=0.0)
     return _tidy(r["choices"][0]["message"]["content"].strip(), lang)

@@ -41,6 +41,9 @@ class PolicyFacts:
     notes: list[str]
     copay_pct: float = 0.0
     copay_quote: str | None = None
+    cataract_pct: float | None = None       # sub-limit per eye: pct of sum insured, or cataract_max, whichever is lower
+    cataract_max: int | None = None
+    cataract_quote: str | None = None
 
 
 _EXCLUSION_WORDS = [
@@ -80,7 +83,11 @@ def read_policy(text: str) -> PolicyFacts:
     if not copay:
         notes.append("No co-payment clause found in this policy text")
 
+    cat = re.search(r"(The Company shall indemnify medical expenses incurred for treatment of Cataract,? subject to a limit of\s*"
+                    r"(\d+(?:\.\d+)?)% of Sum Insured or\s*Rs\.?\s?([\d,]+)/?-?,? whichever is lower,? per each eye in one policy year\.)", flat, re.I)
     return PolicyFacts(
+        cataract_pct=float(cat.group(2)) if cat else None, cataract_max=_money(cat.group(3)) if cat else None,
+        cataract_quote=cat.group(1) if cat else None,
         copay_pct=float(copay.group(2)) if copay else 0.0,
         copay_quote=copay.group(1).strip() if copay else None,
         uin=uin,

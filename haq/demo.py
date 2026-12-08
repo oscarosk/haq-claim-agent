@@ -23,7 +23,7 @@ from haq.read import read_voice
 
 TODAY = date(2026, 12, 7)
 VOICE = ROOT / "data" / "voice"
-OTHER_CASES = ["c2_meena", "c3_suresh", "c4_farida", "c5_rohan"]
+OTHER_CASES = ["c2_meena", "c3_suresh", "c4_farida", "c5_rohan", "c8_lakshmi"]
 CASE = ROOT / "data" / "cases" / "c1_kavita"
 WORDING = ROOT / "data" / "reference" / "policy_wordings" / "digit_arogya_sanjeevani_GODHLIP24179V022324.txt"
 THREAD = [

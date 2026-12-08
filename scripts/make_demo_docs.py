@@ -107,10 +107,13 @@ def settlement_html(c: dict) -> str:
     total_b = sum(b["amount"] for b in c["bill"])
     total_p = sum(r["paid"] for r in srows)
     pct = s.get("copay_pct", 0)
-    copay = round(total_p * pct / 100)
-    net = total_p - copay
-    copay_p = (f"<p>Admitted amount: Rs {inr(total_p)}. Less: Co-payment {pct}% of admitted amount as per policy: Rs {inr(copay)}. "
-               f"<b>Net amount payable: Rs {inr(net)}</b>.</p>") if pct else ""
+    sub = s.get("sublimit")          # e.g. {"name": "cataract", "amount": 25000}: the insurer caps the admitted amount
+    adm = sub["amount"] if sub else total_p
+    copay = round(adm * pct / 100)
+    net = adm - copay
+    sub_p = (f"<p>Amount admissible after applying {sub['name']} sub-limit: Rs {inr(sub['amount'])}</p>") if sub else ""
+    copay_p = sub_p + ((f"<p>Admitted amount: Rs {inr(adm)}. Less: Co-payment {pct}% of admitted amount as per policy: Rs {inr(copay)}. "
+               f"<b>Net amount payable: Rs {inr(net)}</b>.</p>") if pct else "")
     return f"""<html><head><style>{CSS}</style></head><body>
 <div class="hdr"><h1>{c['insurer']['name']}</h1><div class="small">Health Claims Department · Claim settlement letter</div></div>
 <p>Date: {d(s['letter_date'])}</p><p>To: {c['patient']['name']}<br/>Policy No: {c['policy']['policy_no']} ({c['policy']['product']}, Sum Insured Rs {inr(c['policy']['sum_insured'])})<br/>Claim No: {c.get('claim_no','CLM/26/HL/774120')}</p>

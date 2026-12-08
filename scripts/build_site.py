@@ -17,13 +17,14 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 ASSETS = DOCS / "assets"
 RUN = sorted(p for p in (ROOT / "runs").iterdir() if p.is_dir())[-1]
-CASES = ["c1_kavita", "c2_meena", "c3_suresh", "c4_farida", "c5_rohan"]
+CASES = ["c1_kavita", "c2_meena", "c3_suresh", "c4_farida", "c5_rohan", "c8_lakshmi"]
 TESTS = {
     "c1_kavita": "Exempt heads cut by the room rule · ask, don’t guess · Ombudsman held by the 30-day rule · approval",
     "c2_meena": "Room within the limit, but the insurer used the wrong limit and cut every line",
     "c3_suresh": "The insurer was right: Haq must say there is nothing to claim",
     "c4_farida": "Proportionate cut wrongly applied to pharmacy, consumables, diagnostics and the implant",
     "c5_rohan": "The letter merges two heads into one row: check what can be checked, ask for the rest",
+    "c8_lakshmi": "Cataract sub-limit applied at a flat Rs 25,000; the wording sets 25% of the sum insured or Rs 40,000",
 }
 
 

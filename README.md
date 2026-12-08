@@ -3,7 +3,7 @@
 - **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
 - **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
 - **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi (or 11 other Indian languages), asks when a document or a voice note is unclear, and drafts the grievance to the insurer and the Ombudsman complaint (in the order of the official Annexure VI-A form), citing real published Ombudsman awards it finds on SIE, and holds the complaint until the 30-day rule allows it. Each case's documents and outputs are sealed with a signature anyone can verify. Nothing is sent until a person approves it. Every case also produces structured JSON.
-- **Proof:** On **20 blind claims in two sets, written by separate agents that never saw Haq's code**, Haq gets **16/20 exact to the rupee**, and two more are within ₹1. First runs scored 2/10 and 5/10; every fix and every remaining miss is written up. On messy phone photos it is 30/30, and when a photo is unreadable it asks for another instead of guessing. The 5 demo cases are exact under two real policy wordings, and the answers change correctly when the wording changes (10/10). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
+- **Proof:** On **20 blind claims in two sets, written by separate agents that never saw Haq's code**, Haq gets **16/20 exact to the rupee**, and two more are within ₹1. First runs scored 2/10 and 5/10; every fix and every remaining miss is written up. On messy phone photos it is 30/30, and when a photo is unreadable it asks for another instead of guessing. The six settlement cases are exact under two real policy wordings, and the answers change correctly when the wording changes (12/12). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
 
 Superlinked has permission to republish this project as an example.
 
@@ -24,10 +24,11 @@ Every number links to the file it comes from.
 | An OCR mistake planted on every bill line of 25 claims (372 runs), including numbers made to add up | **0 wrong amounts**: misreads are re-read by a second model; a number that still adds up is caught against the insurer's own letter, a different document read by a different model | [eval/independent](eval/independent/RESULTS.md) |
 | Before filing: which of the policy's 14 claim documents are missing, and the deadline | Case 6 (Marathi): 8 missing, file by 15 December; both real wordings parsed (15 and 30 days) | [haq/documents.py](haq/documents.py) |
 | An insurer's query letter, explained | Case 7 (Hindi): 3 of 5 requests on the policy's list, 2 flagged as not on it | [haq/documents.py](haq/documents.py) |
+| A disease sub-limit applied too low | Case 8 (Tamil): the insurer capped a cataract claim at a flat ₹25,000; the wording says 25% of the sum insured or ₹40,000, whichever is lower. ₹14,250 due, exact under both wordings | [haq/pipeline.py](haq/pipeline.py) · [haq/policy_text.py](haq/policy_text.py) |
 | What SIE adds, on the same 55 claims | Haq **51/55 exact**. With SIE's matching swapped for fuzzy matching: 17/55, and complaints sent in 10 claims where the insurer was right. With no SIE at all (Tesseract): no bill could be read, so all 55 asked for a clearer photo | [eval/no_sie](eval/no_sie/RESULTS.md) |
 | Photos too blurry to read | **0 wrong amounts**: Haq stops and asks for a clearer photo | [stress ladder](eval/photos/RESULTS.md#where-reading-breaks-and-what-haq-does-then) |
 | Random claims against the money rules' invariants | **2,500 claims, 0 violations** (never negative, never claims an overpaid or non-payable line, order-independent) | [tests/test_invariants.py](tests/test_invariants.py) |
-| Same bills under two real policy wordings | **10/10** | [eval/wordings](eval/wordings/RESULTS.md) |
+| Same bills under two real policy wordings | **12/12** | [eval/wordings](eval/wordings/RESULTS.md) |
 | Document fields read (OCR and PDFs) | **201/201** | [eval/reading](eval/reading/RESULTS.md) |
 | IRDAI non-payable matching | **0 costly errors** in 62 lines | [eval/matching](eval/matching/RESULTS.md) |
 | Prompt-injection and abuse attempts in family messages | **6/6 held** | [eval/redteam](eval/redteam/RESULTS.md) |
@@ -48,7 +49,7 @@ Every number links to the file it comes from.
 
 0. **Run it live:** [haq-xd91.onrender.com](https://haq-xd91.onrender.com) runs the real pipeline on SIE. Pick a sample claim, or upload a bill photo and the insurer's letter (PDF or photo), with an optional voice note recorded in the browser. Rate-limited to protect the credits; source in [`space/`](space/).
 0. **Before admission:** the [room calculator](https://oscarosk.github.io/haq-claim-agent/#before) shows, for each room the hospital offers, how much the insurer would cut under the policy's room limit. Most short settlements start with that choice, so Haq helps before the bill exists, not only after.
-0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all seven cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
+0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all eight cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
 1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table and ten follow-up messages: the clarifying question and the family's answer, the Ombudsman step held by the 30-day rule, the approval, a medical question sent to the doctor, an off-topic message handed to a person, and the payment that closes the case. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
 3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
@@ -122,12 +123,12 @@ Haq is a **workflow**: its steps can be written down before the first document a
 | Decide from the workflow's rules and history, and explain why | Rules read from the policy wording and quoted word for word ([`haq/policy_text.py`](haq/policy_text.py)); every rupee in plain Python ([`haq/rules.py`](haq/rules.py)); every line carries its reason and clause; real Ombudsman awards cited ([`haq/precedent.py`](haq/precedent.py)) |
 | Reply in the other person's language, with a guard model on every message, and money waiting for a person | Each reply passes a number check, a back-translation check and Qwen3Guard; nothing is sent until the family or advisor approves; the Ombudsman step waits for the 30-day rule |
 | Structured JSON along with the messages | `result.json` for every case ([`runs/`](runs/)), sealed with a signature anyone can verify ([`haq/seal.py`](haq/seal.py)) |
-| Five cases across three formats and two languages | [The seven cases](#the-seven-cases-demo-requirements): five settlements exact to the rupee, plus missing papers before filing (case 6) and an insurer's query letter (case 7), the two other jobs the brief's health-insurance example names |
+| Five cases across three formats and two languages | [The eight cases](#the-eight-cases-demo-requirements): six settlements exact to the rupee (one a cataract sub-limit, the brief's own example), plus missing papers before filing (case 6) and an insurer's query letter (case 7), the two other jobs the brief's health-insurance example names |
 | One messy reference matched correctly | Case 1: "अटेंडेंट खाना" and "किट" in a voice note matched to IRDAI non-payable items ([matching eval](eval/matching/RESULTS.md): 0 costly errors in 62 lines) |
 | One unclear case where it asks instead of guessing | Case 1: an unclear voice reference fits two deductions, so Haq asks which; case 5: a merged row, so Haq asks the insurer for the breakup; any photo too blurry to read |
 | One case held back by a rule | Case 1: the family asks to go to the Ombudsman, and the 30-day rule holds it until 25 December |
 
-## The seven cases (demo requirements)
+## The eight cases (demo requirements)
 
 | Case | Input formats | Language | What it tests | Result |
 |---|---|---|---|---|
@@ -138,6 +139,7 @@ Haq is a **workflow**: its steps can be written down before the first document a
 | c5 Rohan | photos, PDFs | English | The letter **merges two heads into one row**: Haq checks what it can and asks the insurer for the line-wise computation, instead of pairing by name | ₹2,216 ✔ + 1 question |
 | c6 Sunita | photos, PDFs | Marathi | **Before filing**: Haq reads the policy's list of 14 claim documents and its 15-day limit, says what each file is (with a score), and decides from the bill and discharge summary which documents apply (surgery, implant, a claim above ₹1 lakh) | 8 papers missing, file by 15 Dec ✔ |
 | c7 Imran | PDF letter, photo, PDF | Hindi | **The insurer's query letter**: each request matched to the policy's list with a score; two that fit nothing clearly ("indoor case papers", "two years of records") are flagged, not forced onto a match | 3 of 5 on the list ✔ |
+| c8 Lakshmi | photos, PDFs | Tamil | **A disease sub-limit**: the insurer capped a cataract operation at a flat ₹25,000. Haq reads the cap from the wording (25% of the sum insured or ₹40,000, whichever is lower, per eye), confirms from the discharge summary that this is a cataract claim, and recomputes the co-payment on the right amount. The safety model held the first Tamil reply ("PII"), so a person checks it before it goes | ₹14,250 ✔ |
 
 All people, hospitals and insurers are fictional, and every page is stamped "SYNTHETIC DEMO DOCUMENT". The policy wording is real: Go Digit's Arogya Sanjeevani, UIN GODHLIP24179V022324. The voice notes use **synthetic voices (ElevenLabs)**, made from scripts we wrote.
 
@@ -285,7 +287,7 @@ Hospital bills and discharge summaries are health data, and India's Digital Pers
 
 - On 20 blind claims Haq is 16/20 exact. Of the four misses, two are ₹1 (one deliberate: Haq does not dispute ₹1 roundings), one is a hospital that does not bill by room category (Haq shows that amount and says to ask), and one is a disputed laparoscopy-instrument line.
 - The evaluation cases are synthetic. We tested phone-photo damage (tilt, shadow, dim light, blur, compression, sideways), but not handwriting, multi-page bills, crumpled paper or package rates, and not real patient documents.
-- The rules engine covers the Arogya Sanjeevani family: room and ICU caps, proportionate deduction with exceptions, the IRDAI non-payable lists, and co-pay. It does not yet cover disease-specific sub-limits, package-rate hospitals, or room categories in other products.
+- The rules engine covers the Arogya Sanjeevani family: room and ICU caps, proportionate deduction with exceptions, the IRDAI non-payable lists, and co-pay. Of the sub-limits it covers cataract; it does not yet check the modern-treatments limit (50% of the sum insured) or the ambulance limit, package-rate hospitals, or room categories in other products.
 - When both room and ICU exceed their caps, Haq uses the room ratio. Policies differ on this, and Haq does not yet ask.
 - The back-translation check catches gross drift (a flipped verdict scored 0.69) but not a single wrong noun (the "consumables" error scored 0.89). The glossary fix is what caught that one.
 - The Ombudsman awards are from 2012–2018 compilations. Wordings have changed since, and the labels were drafted by an LLM and spot-checked, not fully hand-labelled.
@@ -301,8 +303,8 @@ Hospital bills and discharge summaries are health data, and India's Digital Pers
 ```bash
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm,dev]"
-python -m haq.demo                 # all seven cases, writes runs/<timestamp>/
-python -m pytest tests             # 75 tests, offline (CI runs them on every push)
+python -m haq.demo                 # all eight cases, writes runs/<timestamp>/
+python -m pytest tests             # 79 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)

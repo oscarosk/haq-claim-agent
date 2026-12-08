@@ -1,0 +1,16 @@
+{
+  "case": "c1_kavita",
+  "sealed_at": "2026-12-08T22:45:51+0000",
+  "inputs": {
+    "discharge_summary.pdf": "f43796d85c1d54f8f934bc52f3df28983578b2552b9f3313cd46715a1bfe6799",
+    "hospital_bill_photo.jpg": "0ada450c60db23d0a5d7df55e77cffa148823b0558e8a777cbdc56c3eaaa4f92",
+    "pharmacy_bill_photo.jpg": "02f6f135d70b87219be8b45c590e01b667375c3a23867db7cea87a234f336112",
+    "settlement_letter.pdf": "43ec712e6f8c1184c5959d8bd330563a8601c260d83927ed0ff4480619be33cc"
+  },
+  "outputs": {
+    "result.json": "46d888a908048c860de253500f48255ee2eba2301e96d3deaf473e38cadf4e90",
+    "grievance_draft.md": "f6f50f0ab25b4fad0f135e208f79c4a9aff174a0d883a976d15b6d08aa834f04",
+    "ombudsman_draft.md": "cc1c33453aec250f0da0aef0ce3a7098d62474e149664ff8a27b3ad18dc282bb"
+  },
+  "signature": "LVNKAPxlegRvGvL7Y2IlDH/9pxy9WvKkaPuYluDITJi/Y8fN5/VR5GA1ZNsfVM+FyqfMRlXmUjcc0LzO3Ol7BQ=="
+}

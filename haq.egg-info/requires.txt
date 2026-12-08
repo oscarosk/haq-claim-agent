@@ -1,0 +1,12 @@
+sie-sdk>=0.11.6
+python-dotenv>=1.0
+pyyaml>=6.0
+numpy>=1.26
+cryptography>=42
+
+[dev]
+pytest>=8
+
+[llm]
+anthropic
+openai

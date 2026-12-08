@@ -1,0 +1,130 @@
+{
+  "id": "c8_lakshmi",
+  "synthetic": true,
+  "note": "Synthetic demo case. People, hospital and insurer are fictional; policy terms follow the Arogya Sanjeevani standard wording. The insurer applies a flat Rs 25,000 cataract cap; the wording's cap is 25% of the sum insured or Rs 40,000, whichever is lower.",
+  "family": {
+    "contact": "Lakshmi Narayanan (daughter)",
+    "language": "ta"
+  },
+  "patient": {
+    "name": "Kamala Narayanan",
+    "age": 67,
+    "sex": "F"
+  },
+  "hospital": {
+    "name": "Sri Ranga Eye Hospital, Madurai (fictional)",
+    "differential_billing": false
+  },
+  "insurer": {
+    "name": "Dakshin Arogya General Insurance Co. Ltd. (fictional)"
+  },
+  "policy": {
+    "product": "Arogya Sanjeevani",
+    "sum_insured": 300000,
+    "policy_no": "AS/2026/884210"
+  },
+  "admission": {
+    "admitted": "2026-11-20",
+    "discharged": "2026-11-21",
+    "days": 1,
+    "department": "Ophthalmology",
+    "diagnosis": "Senile mature cataract, right eye",
+    "procedure": "Phacoemulsification with foldable intraocular lens (IOL) implantation, right eye",
+    "history": "Progressive painless loss of vision in the right eye for 8 months. Visual acuity 6/60.",
+    "course": "Uneventful. Topical antibiotic and steroid drops. Review after 1 week.",
+    "doctor": "Dr. S. Venkatesh, MS (Ophthalmology) · Reg. No. TNMC 2009/41187"
+  },
+  "bill": [
+    {
+      "id": "r",
+      "description": "Room rent - Day care ward (1 day @ 3,000)",
+      "head": "room",
+      "amount": 3000,
+      "days": 1
+    },
+    {
+      "id": "p",
+      "description": "Surgeon and anaesthetist fees",
+      "head": "professional",
+      "amount": 22000
+    },
+    {
+      "id": "o",
+      "description": "Operation theatre charges",
+      "head": "ot",
+      "amount": 12000
+    },
+    {
+      "id": "i",
+      "description": "Implant - foldable intraocular lens",
+      "head": "implants",
+      "amount": 18000
+    },
+    {
+      "id": "d",
+      "description": "Laboratory and biometry",
+      "head": "diagnostics",
+      "amount": 3000
+    },
+    {
+      "id": "m",
+      "description": "Pharmacy (see itemised pharmacy bill)",
+      "head": "pharmacy",
+      "amount": 4000
+    }
+  ],
+  "pharmacy_items": [
+    {
+      "description": "Moxifloxacin eye drops 0.5% 5 ml",
+      "qty": 2,
+      "rate": 120,
+      "amount": 240
+    },
+    {
+      "description": "Prednisolone acetate eye drops 1% 5 ml",
+      "qty": 2,
+      "rate": 95,
+      "amount": 190
+    },
+    {
+      "description": "Tab Paracetamol 650 mg",
+      "qty": 10,
+      "rate": 2,
+      "amount": 20
+    },
+    {
+      "description": "Other medicines (as per itemised list)",
+      "qty": 1,
+      "rate": 3550,
+      "amount": 3550
+    }
+  ],
+  "insurer_settlement": {
+    "letter_date": "2026-11-30",
+    "paid": {
+      "r": 3000,
+      "p": 22000,
+      "o": 12000,
+      "i": 18000,
+      "d": 3000,
+      "m": 4000
+    },
+    "copay_pct": 5,
+    "sublimit": {
+      "name": "cataract",
+      "amount": 25000
+    },
+    "reason_given": "Claim admitted subject to cataract sub-limit of Rs 25,000 per eye. Co-payment applied as per policy."
+  },
+  "grievance": {
+    "sent_to_insurer": null,
+    "reply_received": false
+  },
+  "expected": {
+    "policy_payable": 38000,
+    "recoverable": 14250
+  },
+  "claim_no": "CLM/26/HL/880934",
+  "ip_no": "IP/26/11/2207",
+  "bill_no": "SREH/26/4471"
+}

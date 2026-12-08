@@ -20,9 +20,10 @@ W = {"Go Digit GODHLIP24179V022324": ROOT / "data/reference/policy_wordings/digi
 # Hand-worked under SBI: only the pharmacy line is exempt, so only its cut is wrong.
 #  c1: pharmacy 18,300 - 12,200 = 6,100 x 0.95 = 5,795     c4: pharmacy 16,000 - 10,000 = 6,000 x 0.95 = 5,700
 #  c2: room within the limit, every cut wrong whatever the exemptions: 9,183 (same as Digit)
+#  c8: the cataract clause is the same in both wordings: 40,000 cap -> 14,250
 #  c3: insurer right: 0                                     c5: lab cut is now correct; pharmacy merged -> asked: 0 + 1 question
-EXPECTED = {"Go Digit GODHLIP24179V022324": {"c1_kavita": 11495, "c2_meena": 9183, "c3_suresh": 0, "c4_farida": 18881, "c5_rohan": 2216},
-            "SBI General SBIHLIP20180V011920": {"c1_kavita": 5795, "c2_meena": 9183, "c3_suresh": 0, "c4_farida": 5700, "c5_rohan": 0}}
+EXPECTED = {"Go Digit GODHLIP24179V022324": {"c1_kavita": 11495, "c2_meena": 9183, "c3_suresh": 0, "c4_farida": 18881, "c5_rohan": 2216, "c8_lakshmi": 14250},
+            "SBI General SBIHLIP20180V011920": {"c1_kavita": 5795, "c2_meena": 9183, "c3_suresh": 0, "c4_farida": 5700, "c5_rohan": 0, "c8_lakshmi": 14250}}
 rows = []
 for name, path in W.items():
     for cid, want in EXPECTED[name].items():

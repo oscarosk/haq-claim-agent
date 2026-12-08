@@ -31,6 +31,7 @@ SAMPLES = {
     "Suresh: the insurer was right (English)": "c3_suresh",
     "Farida: proportionate cut on medicines and an implant (Hindi)": "c4_farida",
     "Rohan: the letter merges two heads (English)": "c5_rohan",
+    "Lakshmi: cataract sub-limit applied too low (Tamil)": "c8_lakshmi",
     "Sunita: before filing, which papers are missing? (Marathi)": "c6_sunita",
     "Imran: the insurer's query letter, explained (Hindi)": "c7_imran",
 }
@@ -197,10 +198,12 @@ def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
     summary = (f"<div class='haq'><div class='sub'>Owed to the family</div><div class='owed'>{_indian(a['recoverable_from_insurer'])}</div>"
                f"<div class='sub'>Insurer admitted {_indian(a['insurer_admitted'])}, less {a['copay']['policy_pct']:g}% co-payment "
                f"{_indian(a['copay']['insurer_deducted'] or 0)}, paid {_indian(a['insurer_paid'])} of a {_indian(a['billed'])} bill. "
-               f"Room limit read from the wording: {_indian(r['policy']['room_limit_per_day'] or 0)} a day.</div>"
+               + (f"Cataract sub-limit: the insurer used {_indian(a['sublimit']['insurer_admitted'])}; the wording sets {E(a['sublimit']['basis'])} = {_indian(a['sublimit']['policy_cap'])}. "
+                  if (a.get('sublimit') or {}).get('excess') else "")
+               + f"Room limit read from the wording: {_indian(r['policy']['room_limit_per_day'] or 0)} a day.</div>"
                f"<table><tr><th>Line</th><th>Billed</th><th>Insurer</th><th>Haq’s check</th></tr>{rows}</table>{qs}</div>")
     msgs = "".join(
-        f"<div class='msg'><div lang='hi'>{E(m['text'])}</div>"
+        f"<div class='msg'><div lang='{E(m['language'])}'>{E(m['text'])}</div>"
         + (f"<div class='sub' style='font-size:14px;margin-top:6px'>{E(m['english'])}</div>" if m['language'] != 'en' else "")
         + "<div>" + " ".join(f"<span class='chk'>✓ {E(c)}</span>" for c in m['checks'])
         + " ".join(f"<span class='bad'>Held: {E(h)}</span>" for h in m['hold_reasons']) + "</div>"

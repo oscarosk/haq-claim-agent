@@ -202,7 +202,7 @@ details.md summary{cursor:pointer;font-weight:600;font-size:18px}
     <button id="l-hi" aria-pressed="true" lang="hi">हिंदी</button><button id="l-en" aria-pressed="false">English</button>
   </div>
 </header>
-<div class="note">Demo with seven synthetic claims. People, hospitals and insurers are invented; the policy wording is real (Go Digit Arogya Sanjeevani). Every number is copied from a real run on Superlinked SIE. Approve and Hold only change this page: nothing is sent. <a href="https://haq-xd91.onrender.com">Run it live on your own bill</a> (real SIE calls; the free host can take ~50 s to wake).</div>
+<div class="note">Demo with eight synthetic claims. People, hospitals and insurers are invented; the policy wording is real (Go Digit Arogya Sanjeevani). Every number is copied from a real run on Superlinked SIE. Approve and Hold only change this page: nothing is sent. <a href="https://haq-xd91.onrender.com">Run it live on your own bill</a> (real SIE calls; the free host can take ~50 s to wake).</div>
 <div id="app"></div>
 <div class="lightbox" id="lb" role="dialog" aria-label="Document"><img id="lbimg" alt=""></div>
 
@@ -276,12 +276,15 @@ function markup(c){
       <div style="text-align:right"><small>Claim ${esc(cl.claim_no||"")}</small><small>Policy ${esc(cl.policy_no||"")}</small></div></div>
     <table class="lt"><thead><tr><th>Head</th><th class="n">Claimed (₹)</th><th class="n">Approved (₹)</th><th><span class="pen" style="font-size:15px">Haq’s check</span></th></tr></thead><tbody>${rows}</tbody></table>
     <div class="totals">
+      ${a.sublimit&&a.sublimit.excess?`<span>Cut to the insurer’s cataract sub-limit</span><span class="n">${inr(a.sublimit.insurer_admitted)}</span>
+      <span class="pen" style="grid-column:1/-1;font-size:15px;color:var(--red,#b3261e)">Policy limit for this eye: ${esc(a.sublimit.basis)} = ${inr(a.sublimit.policy_cap)}</span>`:""}
       <span>Admitted by the insurer</span><span class="n">${inr(a.insurer_admitted)}</span>
       <span>Less the ${a.copay.policy_pct}% co-payment (checked)</span><span class="n">− ${bare(a.copay.insurer_deducted)}</span>
       <span class="big">Paid to the family</span><span class="n big">${inr(a.insurer_paid)}</span>
     </div>
     <div class="margin-total ${owed?"":"ok"}">${owed?`${inr(owed)} owed to the family`:"Every deduction is correct"}</div>
   </div>
+  ${a.sublimit&&a.sublimit.excess?`<blockquote>“${esc(a.sublimit.quote)}”<br><small>Policy wording ${esc(c.policy.uin)}, found word for word</small></blockquote>`:""}
   ${(a.questions||[]).map(q=>`<div class="ask"><b>Asked before claiming:</b> ${esc(q)}</div>`).join("")}
   <p class="hint">Select a line to see the reason and the policy clause behind it.</p>`;
 }
@@ -396,12 +399,13 @@ function rail(c){
       <div class="check">${a.recoverable_from_insurer===c.expected.recoverable?"✓ Matches the hand-worked answer":"Differs from the hand-worked answer"}</div>
       ${wrong.length?`<dl>${wrong.map(l=>`<dt>${esc(label(l.description))}</dt><dd>${inr(l.at_stake)}</dd>`).join("")}
         <dt>Less the ${a.copay.policy_pct}% co-payment</dt><dd>− ${bare(a.short_paid_before_copay - a.recoverable_from_insurer)}</dd></dl>`:""}
+      ${a.sublimit&&a.sublimit.excess?`<dl><dt>Cataract sub-limit: policy ${inr(a.sublimit.policy_cap)}, insurer used ${inr(a.sublimit.insurer_admitted)}</dt><dd>${inr(a.sublimit.excess)}</dd></dl>`:""}
       ${c.precedents&&c.precedents.stats?`<p style="font-size:13.5px;color:var(--graphite);margin:12px 0 0">In ${c.precedents.stats.family_got_money} of ${c.precedents.stats.decided} published Ombudsman awards on room-rent deductions, the insurer was told to pay. Two are cited in the letter.</p>`:""}
       ${a.if_no_room_category_billing?`<p style="font-size:13.5px;color:var(--amber);margin:12px 0 0"><b>Also ask the hospital:</b> if it charges the same for every room category, the policy forbids the proportionate cut and ${inr(a.if_no_room_category_billing.recoverable)} would be due.</p>`:""}
       ${a.lowest_room_question?`<p style="font-size:13.5px;color:var(--amber);margin:8px 0 0"><b>And ask:</b> was a room within the ${inr(c.policy.room_limit_per_day)}-a-day limit available? Where the cheapest room cost more, the Ombudsman has refused or reduced the proportionate cut (${a.lowest_room_question.cites.map(x=>"Case No. "+esc(x.case_no)+", "+esc(x.award_date)).join("; ")}).</p>`:""}
       <div class="next">${s.f==="approval"?`<button class="btn primary" data-tab="letter">Review the letter</button>`:s.f==="waiting"?`<button class="btn" data-tab="timeline">See the deadlines</button>`:`<button class="btn" data-tab="conversation">See the message to the family</button>`}</div></div>
     <h4>Checked before anything goes out</h4>
-    <ul><li>Every rupee worked out in code from the policy wording</li><li>Clauses quoted word for word</li><li>Hindi replies keep every number</li><li>Meaning checked by translating back</li><li>A safety model reads every message</li><li>You approve each message and letter</li></ul>
+    <ul><li>Every rupee worked out in code from the policy wording</li><li>Clauses quoted word for word</li><li>Replies in the family’s language keep every number</li><li>Meaning checked by translating back</li><li>A safety model reads every message</li><li>You approve each message and letter</li></ul>
     <h4>Hospital stay</h4><ul style="list-style:none;padding:0"><li>${esc(c.hospital)}</li><li>${esc(c.admission.procedure)}</li><li>${fmt(new Date(c.admission.admitted))} to ${fmt(new Date(c.admission.discharged))}</li></ul>
   </aside>`;
 }
@@ -435,7 +439,7 @@ function docDesk(c){
   $("#app").innerHTML = `<div class="desk">${inbox(c.id)}
   <main class="work" id="main">
     <div class="head"><div><h1>${esc(first(c))}’s claim for ${esc(c.patient.name)}</h1>
-      <div class="who2">${esc(c.admission.diagnosis)}, ${c.admission.days} days in hospital · ${pre?"Not filed yet":"Filed; the insurer has written back"}</div></div>
+      <div class="who2">${esc(c.admission.diagnosis)}, ${c.admission.days} ${c.admission.days===1?"day":"days"} in hospital · ${pre?"Not filed yet":"Filed; the insurer has written back"}</div></div>
       <span class="status s-${status(c).k}" style="font-size:14px">${status(c).t}</span></div>
     <dl class="facts"><dt>Insurer</dt><dd>${esc(c.insurer.replace(" (fictional)",""))}</dd><dt>Policy</dt><dd>${esc(c.policy_no)}</dd><dt>Family writes in</dt><dd>${LANG[c.family.language]||c.family.language}</dd></dl>
     <div class="sheet" style="padding:22px 26px">${body}</div>
@@ -452,10 +456,10 @@ function desk(id){
   $("#app").innerHTML = `<div class="desk">${inbox(c.id)}
   <main class="work" id="main">
     <div class="head"><div><h1>${esc(first(c))}’s claim for ${esc(c.patient.name)}</h1>
-      <div class="who2">${esc(c.admission.diagnosis)}, ${c.admission.days} days in hospital</div></div>
+      <div class="who2">${esc(c.admission.diagnosis)}, ${c.admission.days} ${c.admission.days===1?"day":"days"} in hospital</div></div>
       <span class="status s-${status(c).k}" style="font-size:14px">${status(c).t}</span></div>
     <dl class="facts"><dt>Insurer</dt><dd>${esc(c.insurer.replace(" (fictional)",""))}</dd><dt>Policy</dt><dd>${esc(cl.policy_no||"")}</dd>
-      <dt>Claim</dt><dd>${esc(cl.claim_no||"")}</dd><dt>Family writes in</dt><dd>${c.family.language==="hi"?"Hindi":"English"}</dd></dl>
+      <dt>Claim</dt><dd>${esc(cl.claim_no||"")}</dd><dt>Family writes in</dt><dd>${LANG[c.family.language]||c.family.language}</dd></dl>
     <div class="tabs" role="tablist">${[["markup","Settlement, checked"],["conversation",`Conversation<span class="count">${nMsg}</span>`],["letter","Letter to the insurer"],["timeline","Deadlines"],["evidence","Evidence"]].map(([k,t])=>`<button role="tab" data-tab="${k}" aria-selected="${tab===k}">${t}</button>`).join("")}</div>
     <div id="pane" role="tabpanel">${panes[tab](c)}</div>
   </main>${rail(c)}</div>`;
