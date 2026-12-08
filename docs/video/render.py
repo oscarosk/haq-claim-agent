@@ -1,4 +1,5 @@
 import json
+import sys
 import os
 import subprocess
 from pathlib import Path
@@ -45,10 +46,14 @@ SC = [
     ("09b", ["s08c"], [sil(0.3), (A / "s08c.wav", 0), sil(0.8)]),
     ("10", ["s09"], [sil(0.3), (A / "s09.wav", 0), sil(0.8)]),
     ("11", ["s10"], [sil(0.3), (A / "s10.wav", 0), sil(1.0)]),
+    ("11b", ["s10b"], [sil(0.3), (A / "s10b.wav", 0), sil(1.0)]),
     ("12", ["s11"], [sil(0.3), (A / "s11.wav", 0), sil(2.5)]),
 ]
 VENC = ["-c:v", "libx264", "-crf", "18", "-preset", "veryfast", "-pix_fmt", "yuv420p", "-r", "30"]
+ONLY = sys.argv[1:]
 for name, stills, parts in SC:
+    if ONLY and name not in ONLY and (S / f"{name}.mp4").exists():
+        continue
     wav = S / f"{name}.wav"
     audio(parts, wav)
     d = dur(wav)

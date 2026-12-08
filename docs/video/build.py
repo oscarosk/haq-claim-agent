@@ -152,14 +152,33 @@ S["s09"] = page("""<div class='k'>Five cases · 3 formats (photo, PDF, voice) ·
 <p style='margin-top:30px'>All people, hospitals and insurers fictional; policy wording real.</p>""")
 
 S["s10"] = page("""<div class='k'>Proof · eval/</div>
-<div class='row' style='flex:1'><div class='card' style='flex:1'><b style='font-size:30px'>10 blind claims, written without seeing our code</b>
-<table style='margin-top:14px'><tr><td>First run</td><td class='n bad'>2/10</td></tr><tr><td>After two real bugs fixed</td><td class='n ok'>8/10</td></tr></table>
-<p style='margin-top:14px;font-size:24px'>Every miss reported. Same bills under two real insurers' wordings: <span class='ok'>10/10</span>.</p>
-<p style='margin-top:10px;font-size:24px'>LLM on SIE doing the audit: <span class='bad'>1/4</span>. GLM-OCR: 159/159 fields at 25 credits a photo.</p></div>
+<div class='row' style='flex:1'><div class='card' style='flex:1'><b style='font-size:30px'>20 blind claims, written without seeing our code</b>
+<table style='margin-top:14px'><tr><td>Set B, first run</td><td class='n bad'>2/10</td></tr><tr><td>Set C, first run</td><td class='n bad'>5/10</td></tr>
+<tr><td>Both, after the bugs they exposed were fixed</td><td class='n ok'>16/20</td></tr><tr><td>Within ₹1</td><td class='n ok'>+2</td></tr></table>
+<p style='margin-top:16px;font-size:24px'>Messy phone photos (tilt, shadow, dim, blur, sideways): <span class='ok'>30/30</span>.<br>
+Too blurry to read: <span class='ok'>0 wrong amounts</span> — Haq asks for another photo.</p></div>
 <div class='card' style='flex:1'><b style='font-size:30px'>118 real Ombudsman awards</b>
 <table style='margin-top:14px'><tr><td>Frontier alone</td><td class='n'>74%</td></tr><tr><td>Frontier + SIE precedents</td><td class='n'>78%</td></tr>
 <tr><td>27B on SIE + precedents</td><td class='n'>73% · <span class='bad'>32 confident-wrong</span></td></tr><tr><td>Always "family wins"</td><td class='n amber'>81%</td></tr></table>
 <p style='margin-top:18px;font-size:24px'>Nobody predicts verdicts. So Haq never guesses your chances — it shows the rupee gap and the clause.</p></div></div>""")
+
+S["s10b"] = page(f"""<div class='k'>Beyond the audit</div>
+<div class='row' style='align-items:flex-start'>
+<div class='card' style='flex:1.1'><b style='font-size:29px'>Real awards, quoted exactly</b>
+<p style='font-size:22px;margin-top:12px'>Found on SIE (bge-m3 → Qwen3-Reranker-4B) among 55 decided room-rent awards. In 48 the insurer was told to pay.</p>
+<p style='font-size:23px;color:#e8edf3;margin-top:8px'><span class='mono amber'>BNG-G-051-1617-0796</span> · 10.05.2017<br>“Hence, claim was ALLOWED.”</p>
+<p style='font-size:23px;color:#e8edf3'><span class='mono amber'>AHD-G-049-1617-1080</span> · 06/02/2017<br>“…the complaint was admitted to the claim amount of Rs.35,096/-…”</p></div>
+<div class='card' style='flex:1'><b style='font-size:29px'>Sealed evidence</b>
+<p style='font-size:22px;margin-top:12px'>SHA-256 of every document and every file Haq wrote, signed with Ed25519.</p>
+<p class='mono' style='font-size:21px;color:#e8edf3;line-height:1.7'>$ python -m haq.seal verify c1_kavita<br><span class='ok'>intact and signed by Haq</span><br>
+<span style='color:#8fa3b8'># change ₹11,495 → ₹21,495</span><br><span class='bad'>NOT VALID: grievance_draft.md changed</span></p></div>
+<div class='card' style='flex:1.15'><b style='font-size:29px'>Before admission</b>
+<p style='font-size:22px;margin:12px 0 6px'>Sum insured ₹3,00,000 → room limit ₹5,000 a day. Four days; ₹60,000 doctors and OT; ₹40,000 medicines and tests.</p>
+<table style='font-size:23px'><tr><th>Room a day</th><th class='n'>You pay extra</th></tr>
+<tr><td>₹2,500</td><td class='n ok'>nothing</td></tr><tr><td>₹4,500</td><td class='n ok'>nothing</td></tr>
+<tr class='w'><td>₹6,000</td><td class='n bad'>₹14,000</td></tr><tr class='w'><td>₹9,000</td><td class='n bad'>₹42,667</td></tr></table>
+<p style='font-size:20px;margin-top:12px'>A room ₹1,000 over the limit costs ₹14,000, because doctors and OT are cut in the same proportion.</p></div>
+</div>""")
 
 S["s11"] = page("""<div style='margin:auto 0'><h1 style='font-size:120px'>Haq <span class='hi amber' style='font-size:100px'>हक़</span></h1>
 <p style='font-size:36px;color:#e8edf3' class='mono'>github.com/oscarosk/haq-claim-agent</p><p style='font-size:30px;color:#e8edf3'>Try it live: haq-xd91.onrender.com</p>
