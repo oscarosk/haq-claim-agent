@@ -202,7 +202,7 @@ details.md summary{cursor:pointer;font-weight:600;font-size:18px}
     <button id="l-hi" aria-pressed="true" lang="hi">हिंदी</button><button id="l-en" aria-pressed="false">English</button>
   </div>
 </header>
-<div class="note">Demo with five synthetic claims. People, hospitals and insurers are invented; the policy wording is real (Go Digit Arogya Sanjeevani). Every number is copied from a real run on Superlinked SIE. Approve and Hold only change this page: nothing is sent. <a href="https://haq-xd91.onrender.com">Run it live on your own bill</a> (real SIE calls; the free host can take ~50 s to wake).</div>
+<div class="note">Demo with seven synthetic claims. People, hospitals and insurers are invented; the policy wording is real (Go Digit Arogya Sanjeevani). Every number is copied from a real run on Superlinked SIE. Approve and Hold only change this page: nothing is sent. <a href="https://haq-xd91.onrender.com">Run it live on your own bill</a> (real SIE calls; the free host can take ~50 s to wake).</div>
 <div id="app"></div>
 <div class="lightbox" id="lb" role="dialog" aria-label="Document"><img id="lbimg" alt=""></div>
 
@@ -221,6 +221,8 @@ const first = c => c.family.contact.split(" (")[0].split(" ")[0];
 let filter = "all", tab = "markup";
 
 function status(c){
+  if (c.kind==="pre_filing"){const r=c.result.checklist; return {k:"ask", t:`Not filed yet: ${c.result.missing.length} papers missing, ${r.days_left} days left`, f:"approval"}}
+  if (c.kind==="insurer_query") return {k:"ready", t:`Insurer asked for ${c.result.requests.length} papers: explained`, f:"approval"};
   const g = c.grievance_status || {}, a = c.audit;
   if (!a.recoverable_from_insurer && !(a.questions||[]).length) return {k:"none", t:"Nothing to claim", f:"closed"};
   if (g.sent_to_insurer){
@@ -237,7 +239,7 @@ function inbox(cur){
     <h2>Claims (${D.cases.length})</h2>
     <div class="filters" role="group" aria-label="Show">${[["all","All"],["approval","Needs you"],["waiting","Waiting"],["closed","Closed"]].map(([k,t])=>`<button data-f="${k}" aria-pressed="${filter===k}">${t}</button>`).join("")}</div>
     ${list.map(c=>{const s=status(c);return `<button class="claim" data-c="${c.id}" aria-current="${c.id===cur}">
-      <div class="top"><span>${esc(c.family.contact.split(" (")[0])}</span><span class="amt">${inr(c.audit.recoverable_from_insurer)}</span></div>
+      <div class="top"><span>${esc(c.family.contact.split(" (")[0])}</span><span class="amt">${c.audit?inr(c.audit.recoverable_from_insurer):"–"}</span></div>
       <div class="sub">for ${esc(c.patient.name)}, ${esc(c.insurer.replace(" (fictional)","").replace(" Co. Ltd.",""))}</div>
       <span class="status s-${s.k}">${s.t}</span></button>`}).join("") || `<p class="sub" style="padding:8px">No claims here.</p>`}
   </aside>`;
@@ -404,8 +406,46 @@ function rail(c){
   </aside>`;
 }
 
+const KIND_NAME = {claim_form:"Claim form, filled in and signed", id_proof:"Patient's photo ID", admission_advice:"Doctor's note advising admission",
+  hospital_bill:"Final hospital bill with break-up", pharmacy_bill:"Pharmacy bill", payment_receipt:"Payment receipts", discharge_summary:"Discharge summary",
+  investigation_reports:"Test reports", ot_notes:"OT notes or surgeon's certificate", implant_invoice:"Implant sticker or invoice", mlr_fir:"MLC / FIR copy",
+  bank_details:"Cancelled cheque (NEFT details)", kyc:"Proposer's KYC", legal_heir:"Legal heir certificate", settlement_letter:"Settlement letter", query_letter:"Insurer's query letter"};
+const LANG = {hi:"Hindi", mr:"Marathi", en:"English", ta:"Tamil", bn:"Bengali", te:"Telugu", kn:"Kannada", ml:"Malayalam", gu:"Gujarati"};
+
+function docDesk(c){
+  const r = c.result, pre = c.kind==="pre_filing";
+  const files = `<div class="thumbs" style="display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 18px">${c.files.map(f=>`<a href="assets/${c.id}/${f}" target="_blank" rel="noopener"><img src="assets/${c.id}/${f}" alt="${esc(f)}" style="height:120px;border:1px solid var(--rule);border-radius:4px"></a>`).join("")}</div>`;
+  let body;
+  if (pre){
+    const fk = Object.fromEntries((r.checklist.files||[]).map(x=>[x.file,x]));
+    body = `<h2 style="font-size:20px;margin:0 0 6px">What the family sent</h2>${files}
+      <table class="plain"><tr><th>File</th><th>Haq reads it as</th><th class="n">Score</th></tr>${(r.checklist.files||[]).map(x=>`<tr><td>${esc(x.file)}</td><td>${x.kind?esc(KIND_NAME[x.kind]):"<b>Not sure: asks the family</b>"}</td><td class="n">${x.score.toFixed(2)}</td></tr>`).join("")}</table>
+      <h2 style="font-size:20px;margin:22px 0 6px">The policy's list of claim documents, checked</h2>
+      <p style="color:var(--graphite);font-size:15px;margin:0 0 8px">Read from the policy wording ("Documents to be submitted"). Code decides which apply to this claim; a small SIE model (bge-m3 + Qwen3-Reranker-4B) says what each file is.</p>
+      <table class="plain"><tr><th>Document</th><th>Needed for this claim?</th><th>Status</th></tr>${r.checklist.items.map(i=>`<tr class="${i.applies==="yes"&&!i.received?"w":""}"><td>${esc(KIND_NAME[i.kind]||i.kind)}<div style="font-size:13px;color:var(--faint)">${esc(i.wording)}</div></td><td>${i.applies==="yes"?"Yes":i.applies==="ask"?"Only if made":"No"}<div style="font-size:13px;color:var(--faint)">${esc(i.why)}</div></td><td>${i.received?`✓ ${esc(i.received)}`:i.applies==="yes"?"<b>Missing</b>":"–"}</td></tr>`).join("")}</table>`;
+  } else {
+    body = `<h2 style="font-size:20px;margin:0 0 6px">The insurer's letter and what the family has</h2>${files}
+      <h2 style="font-size:20px;margin:22px 0 6px">Each request, matched to the policy's list</h2>
+      <p style="color:var(--graphite);font-size:15px;margin:0 0 8px">bge-m3 + Qwen3-Reranker-4B match each request to the policy's documents and give a score. A request that fits none of them clearly is not forced onto one.</p>
+      <table class="plain"><tr><th>The insurer asks for</th><th>On the policy's list?</th><th class="n">Score</th><th>Where to get it</th></tr>${r.requests.map(e=>`<tr class="${e.on_policy_list?"":"w"}"><td>${esc(e.asked)}</td><td>${e.on_policy_list?`Yes: ${esc(KIND_NAME[e.kind])}`:"<b>No.</b> Ask the insurer in writing why it needs this"}</td><td class="n">${e.score.toFixed(2)}</td><td>${e.where?esc(e.where):"–"}</td></tr>`).join("")}</table>`;
+  }
+  const msg = (c.messages||[]).map((m,i)=>bubbleOut(m, `${c.id}-m${i}`)).join("");
+  const dl = pre && r.checklist.deadline ? `<div class="owed-l">File by</div><div class="owed" style="font-size:34px">${fmt(new Date(r.checklist.deadline))}</div><p style="font-size:14px;color:var(--graphite)">${r.checklist.deadline_days} days after discharge, as the policy says; ${r.checklist.days_left} days left. ${esc(r.checklist.clause)}</p>`
+    : r.reply_within_days ? `<div class="owed-l">Reply asked within</div><div class="owed" style="font-size:34px">${r.reply_within_days} days</div>` : "";
+  $("#app").innerHTML = `<div class="desk">${inbox(c.id)}
+  <main class="work" id="main">
+    <div class="head"><div><h1>${esc(first(c))}’s claim for ${esc(c.patient.name)}</h1>
+      <div class="who2">${esc(c.admission.diagnosis)}, ${c.admission.days} days in hospital · ${pre?"Not filed yet":"Filed; the insurer has written back"}</div></div>
+      <span class="status s-${status(c).k}" style="font-size:14px">${status(c).t}</span></div>
+    <dl class="facts"><dt>Insurer</dt><dd>${esc(c.insurer.replace(" (fictional)",""))}</dd><dt>Policy</dt><dd>${esc(c.policy_no)}</dd><dt>Family writes in</dt><dd>${LANG[c.family.language]||c.family.language}</dd></dl>
+    <div class="sheet" style="padding:22px 26px">${body}</div>
+  </main><aside class="rail"><div class="card">${dl}</div><div class="card"><h3 style="margin:0 0 8px;font-size:15px">Message to ${esc(first(c))}, waiting for approval</h3><div class="chat">${msg}</div></div></aside></div>`;
+  bind(c);
+}
+
 function desk(id){
   const c = D.cases.find(x=>x.id===id) || D.cases[0];
+  if (c.kind) return docDesk(c);
   const nMsg = (c.messages||[]).length + (c.thread||[]).length*2 + (c.voice||[]).length;
   const cl = c.claim || {};
   const panes = {markup, conversation, letter, timeline, evidence};

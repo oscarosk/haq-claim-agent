@@ -1,0 +1,13 @@
+{
+  "case": "c7_imran",
+  "sealed_at": "2026-12-08T22:08:20+0000",
+  "inputs": {
+    "discharge_summary.pdf": "e4fd472c1cb16786c13b5e15c73021a36714428685cb2bb1517347d9a0dff3e6",
+    "hospital_bill_photo.jpg": "582698b1c707bfe772bf5b3ba5ac0cb64f2e3516e486f1c07232f7933f09963e",
+    "query_letter.pdf": "c21835b5b2958c6b8c523acdd5355185e8b16fcef56eeb78e3108caa5489852d"
+  },
+  "outputs": {
+    "result.json": "c3e18f9e1e9a4feaab37d2a851125569704bbdcf861302ef6c7c13352faf7b99"
+  },
+  "signature": "raMGSK1f7wApXClIacg7SpYZhg1FlkPtVyAxSKn91bFRqL9WbX0wLUhWuM9+zTw/zjUsVBxF/XzOkn8T27XGDg=="
+}

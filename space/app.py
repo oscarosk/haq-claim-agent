@@ -31,6 +31,8 @@ SAMPLES = {
     "Suresh: the insurer was right (English)": "c3_suresh",
     "Farida: proportionate cut on medicines and an implant (Hindi)": "c4_farida",
     "Rohan: the letter merges two heads (English)": "c5_rohan",
+    "Sunita: before filing, which papers are missing? (Marathi)": "c6_sunita",
+    "Imran: the insurer's query letter, explained (Hindi)": "c7_imran",
 }
 LOCK = threading.Lock()                    # one run at a time: keeps the SIE spend predictable
 RECENT: dict[str, deque] = {}
@@ -138,7 +140,43 @@ def _doc(text: str) -> str:
     return "<div class='sheet'>" + "".join(out) + "</div>"
 
 
+NAMES = {"claim_form": "Claim form, signed", "id_proof": "Patient's photo ID", "admission_advice": "Doctor's note advising admission",
+         "hospital_bill": "Final hospital bill", "pharmacy_bill": "Pharmacy bill", "payment_receipt": "Payment receipts",
+         "discharge_summary": "Discharge summary", "investigation_reports": "Test reports", "ot_notes": "Operation notes",
+         "implant_invoice": "Implant sticker or invoice", "mlr_fir": "MLC / FIR copy", "bank_details": "Cancelled cheque",
+         "kyc": "Proposer's KYC", "legal_heir": "Legal heir certificate"}
+
+
+def render_docs(r: dict, seconds: float) -> tuple[str, str, str, str]:
+    """Case 6 (before filing) and case 7 (the insurer's query letter)."""
+    if r["kind"] == "pre_filing":
+        c = r["checklist"]
+        rows = "".join(f"<tr class='{'wrong' if i['applies'] == 'yes' and not i['received'] else ''}'><td>{E(NAMES.get(i['kind'], i['kind']))}</td>"
+                       f"<td>{'yes' if i['applies'] == 'yes' else 'only if made' if i['applies'] == 'ask' else 'no'}: {E(i['why'])}</td>"
+                       f"<td>{('✓ ' + E(i['received'])) if i['received'] else ('<b>missing</b>' if i['applies'] == 'yes' else '–')}</td></tr>" for i in c["items"])
+        files = "".join(f"<li>{E(f['file'])}: {E(NAMES.get(f['kind'], 'not sure, asks the family') if f['kind'] else 'not sure, asks the family')} ({f['score']:.2f})</li>" for f in c["files"])
+        head = (f"<div class='sub'>Not filed yet</div><div class='owed'>File by {E(c['deadline'] or '')}</div>"
+                f"<div class='sub'>{c['deadline_days']} days after discharge, as the policy wording says; {c['days_left']} days left. "
+                f"{len(r['missing'])} papers the policy asks for are missing.</div><p class='sub'>What each file is (SIE bge-m3 + Qwen3-Reranker-4B, score):</p><ul>{files}</ul>")
+        table = f"<table><tr><th>Document (the policy's list)</th><th>Needed for this claim?</th><th>Status</th></tr>{rows}</table>"
+    else:
+        rows = "".join(f"<tr class='{'' if e['on_policy_list'] else 'wrong'}'><td>{E(e['asked'])}</td>"
+                       f"<td>{('yes: ' + E(NAMES.get(e['kind'], e['kind']))) if e['on_policy_list'] else '<b>no</b>: ask the insurer why'}</td>"
+                       f"<td class='n'>{e['score']:.2f}</td><td>{E(e['where'] or '–')}</td></tr>" for e in r["requests"])
+        head = (f"<div class='sub'>The insurer's query letter</div><div class='owed'>{sum(e['on_policy_list'] for e in r['requests'])} of {len(r['requests'])}</div>"
+                f"<div class='sub'>requests are on the policy's list of claim documents. Reply asked within {r.get('reply_within_days') or '?'} days.</div>")
+        table = f"<table><tr><th>The insurer asks for</th><th>On the policy's list?</th><th>Score</th><th>Where to get it</th></tr>{rows}</table>"
+    m = r["messages"][0]
+    msg = (f"<div class='haq'><p class='msg'>{E(m['text'])}</p><p class='sub'>{E(m['english'])}</p>"
+           f"<p class='sub'>Checks: {E('; '.join(m['checks'] or m['hold_reasons']))}. Waiting for approval; nothing is sent.</p></div>")
+    s = r["sie"]
+    log = f"<div class='haq'><p class='sub'>{s['total_calls']} SIE calls ({s['cached_calls']} from cache), {seconds:.0f} s.</p></div>"
+    return f"<div class='haq'>{head}{table}</div>", msg, "", log
+
+
 def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
+    if r.get("kind") in ("pre_filing", "insurer_query"):
+        return render_docs(r, seconds)
     if r.get("status") == "needs_clearer_photo":
         u = r["unreadable"]
         m = r["messages"][0]
@@ -234,13 +272,19 @@ def sample(name, request: gr.Request = None):
         sie.LEDGER.calls.clear()
         t = time.time()
         voice = [ROOT / "samples/voice/vn1_elevenlabs_pratima.mp3"] if cid == "c1_kavita" else None
-        r = run_case(d, WORDING, date(2026, 12, 7), family_lang=json.loads((d / "case.json").read_text())["family"]["language"], voice_notes=voice)
+        lang = json.loads((d / "case.json").read_text())["family"]["language"]
+        if cid in ("c6_sunita", "c7_imran"):
+            from haq import documents
+            fn = documents.pre_filing if cid == "c6_sunita" else documents.insurer_query
+            r = fn(d, WORDING, date(2026, 12, 7), lang)
+        else:
+            r = run_case(d, WORDING, date(2026, 12, 7), family_lang=lang, voice_notes=voice)
         return render(r, time.time() - t)
 
 
 def files_of(name):
     d = ROOT / "samples" / SAMPLES[name] / "inputs"
-    return [str(d / f) for f in ("hospital_bill_photo.jpg", "pharmacy_bill_photo.jpg", "settlement_letter.pdf", "discharge_summary.pdf")]
+    return [str(f) for f in sorted(d.iterdir())]
 
 
 # Uploaded files are deleted from Gradio's temp folder within ten minutes (they are copied to a temporary folder for the

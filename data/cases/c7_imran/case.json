@@ -1,0 +1,38 @@
+{
+ "id": "c7_imran",
+ "synthetic": true,
+ "kind": "insurer_query",
+ "note": "The claim is filed and the TPA has written asking for five more things. Two are not on the policy's list of claim documents.",
+ "family": {"contact": "Imran Shaikh (son)", "language": "hi"},
+ "patient": {"name": "Rashid Shaikh", "age": 66, "sex": "M"},
+ "hospital": {"name": "Lifeline Heart Institute, Indore (fictional)", "room_label": "Single (Rs 4,500/day)",
+              "bill_note": "Amount in words: Rupees One Lakh Sixty Two Thousand only. Paid in full by patient."},
+ "insurer": {"name": "Narmada General Insurance Co. Ltd. (fictional)", "tpa": "MediAssist Claims Services (fictional TPA)"},
+ "policy": {"product": "Arogya Sanjeevani", "sum_insured": 500000, "policy_no": "AS/2026/318864"},
+ "admission": {"admitted": "2026-11-18", "discharged": "2026-11-22", "days": 4, "department": "Cardiology",
+               "diagnosis": "Coronary artery disease, double vessel disease", "procedure": "Coronary angioplasty with two drug-eluting stents",
+               "history": "Chest pain on exertion for 2 months. Known hypertensive for 6 years on regular medication.",
+               "course": "Angioplasty uneventful. Observed in cardiac care for 24 hours, then shifted to the ward. Discharged in stable condition.",
+               "doctor": "Dr. R. Mehta, DM (Cardiology) · Reg. No. MPMC 2008/03/1187"},
+ "bill_no": "LHI/26/19052", "ip_no": "IP-26-90145",
+ "bill": [
+  {"id": "r", "description": "Room rent - Single (4 days @ 4,500)", "amount": 18000, "head": "room"},
+  {"id": "p", "description": "Cardiologist and consultant fees", "amount": 35000, "head": "professional"},
+  {"id": "o", "description": "Cath lab charges", "amount": 25000, "head": "ot"},
+  {"id": "d", "description": "Laboratory investigations and ECG", "amount": 7000, "head": "diagnostics"},
+  {"id": "m", "description": "Pharmacy (see itemised pharmacy bill)", "amount": 12000, "head": "pharmacy"},
+  {"id": "i", "description": "Implant - Drug eluting stents (2)", "amount": 65000, "head": "implants"}
+ ],
+ "pharmacy_items": [
+  {"description": "Tab Clopidogrel 75 mg", "qty": 30, "rate": 12.0, "amount": 360},
+  {"description": "Inj Heparin 5000 IU", "qty": 12, "rate": 420.0, "amount": 5040},
+  {"description": "Contrast medium 100 ml", "qty": 2, "rate": 3300.0, "amount": 6600}
+ ],
+ "query": {"date": "2026-12-01", "claim_no": "CLM/26/HL/882305", "within_days": 15,
+           "items": ["Complete indoor case papers of the hospitalisation", "First consultation prescription advising admission",
+                     "Invoice and sticker of the stents used", "Treatment records of the last two years for hypertension",
+                     "Cancelled cheque with the policyholder's name printed"]},
+ "expected": {"requests": {"Complete indoor case papers of the hospitalisation": null, "First consultation prescription advising admission": "admission_advice",
+                           "Invoice and sticker of the stents used": "implant_invoice", "Treatment records of the last two years for hypertension": null,
+                           "Cancelled cheque with the policyholder's name printed": "bank_details"}}
+}

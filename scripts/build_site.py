@@ -67,6 +67,29 @@ def main() -> None:
             "precedents": res.get("precedents"), "seal": sealed(RUN / cid),
             "grievance_status": case.get("grievance"), "letter_date": case["insurer_settlement"]["letter_date"],
         })
+    for cid in ("c6_sunita", "c7_imran"):   # before filing, and an insurer's query letter
+        case = json.loads((ROOT / "data" / "cases" / cid / "case.json").read_text())
+        rp = RUN / cid / "result.json"
+        if not rp.exists():
+            continue
+        res = json.loads(rp.read_text())
+        inp, a = ROOT / "data" / "cases" / cid / "inputs", ASSETS / cid
+        a.mkdir(exist_ok=True)
+        files = []
+        for f in sorted(inp.iterdir()):
+            if f.suffix == ".jpg":
+                shutil.copy(f, a / f.name)
+                files.append(f.name)
+            elif f.suffix == ".pdf":
+                pdf_png(f, a / (f.stem + ".png"))
+                files.append(f.stem + ".png")
+        data["cases"].append({
+            "id": cid, "kind": res["kind"], "family": case["family"], "patient": case["patient"], "hospital": case["hospital"]["name"],
+            "insurer": case["insurer"]["name"], "admission": case["admission"], "policy_no": case["policy"]["policy_no"],
+            "files": files, "result": {k: res.get(k) for k in ("checklist", "missing", "ask", "unclear_files", "where_to_get", "requests",
+                                                             "reply_within_days", "letter", "facts", "today")},
+            "messages": res["messages"], "sie": res["sie"], "seal": sealed(RUN / cid), "expected": case["expected"],
+        })
     voice = ASSETS / "voice"
     voice.mkdir(exist_ok=True)
     for mp3 in (ROOT / "data" / "voice").glob("*.mp3"):

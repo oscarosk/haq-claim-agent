@@ -1,0 +1,35 @@
+{
+ "id": "c6_sunita",
+ "synthetic": true,
+ "kind": "pre_filing",
+ "note": "Before filing: the family has the bills, the discharge summary and a lab report, and asks if they can file. The claim is not filed yet.",
+ "family": {"contact": "Sunita Patil (wife)", "language": "mr"},
+ "patient": {"name": "Vijay Patil", "age": 61, "sex": "M"},
+ "hospital": {"name": "Sahyadri Orthopaedic Hospital, Nashik (fictional)", "room_label": "Twin sharing (Rs 3,500/day)",
+              "bill_note": "Amount in words: Rupees One Lakh Ninety Seven Thousand Six Hundred only. Paid in full by patient."},
+ "insurer": {"name": "Konkan Health Insurance Co. Ltd. (fictional)"},
+ "policy": {"product": "Arogya Sanjeevani", "sum_insured": 300000, "policy_no": "AS/2026/220931"},
+ "admission": {"admitted": "2026-11-26", "discharged": "2026-11-30", "days": 4,
+               "diagnosis": "Primary osteoarthritis, right knee", "procedure": "Total knee replacement, right knee (cemented)",
+               "history": "Progressive pain in the right knee for 3 years, not relieved by medication and physiotherapy. Known diabetic on oral medication.",
+               "doctor": "Dr. S. Deshmukh, MS (Ortho) · Reg. No. MMC 2011/07/5521"},
+ "bill_no": "SOH/26/40417", "ip_no": "IP-26-73302",
+ "bill": [
+  {"id": "r", "description": "Room rent - Twin sharing (4 days @ 3,500)", "amount": 14000, "head": "room"},
+  {"id": "p", "description": "Surgeon, anaesthetist and consultant fees", "amount": 55000, "head": "professional"},
+  {"id": "o", "description": "Operation theatre charges", "amount": 30000, "head": "ot"},
+  {"id": "d", "description": "Laboratory and radiology", "amount": 6500, "head": "diagnostics"},
+  {"id": "m", "description": "Pharmacy (see itemised pharmacy bill)", "amount": 9600, "head": "pharmacy"},
+  {"id": "i", "description": "Implant - Total knee prosthesis", "amount": 82500, "head": "implants"}
+ ],
+ "pharmacy_items": [
+  {"description": "Inj Cefuroxime 1.5 g", "qty": 6, "rate": 420.0, "amount": 2520},
+  {"description": "Inj Enoxaparin 40 mg", "qty": 8, "rate": 560.0, "amount": 4480},
+  {"description": "Tab Paracetamol 650 mg", "qty": 40, "rate": 2.5, "amount": 100},
+  {"description": "IV fluids NS 500 ml", "qty": 10, "rate": 250.0, "amount": 2500}
+ ],
+ "lab_report": [["Haemoglobin", "12.8 g/dL", "13 - 17"], ["Fasting blood sugar", "142 mg/dL", "70 - 100"], ["Serum creatinine", "0.9 mg/dL", "0.7 - 1.3"], ["X-ray right knee (AP and lateral)", "Grade IV osteoarthritis", ""]],
+ "expected": {"missing": ["claim_form", "id_proof", "admission_advice", "payment_receipt", "ot_notes", "implant_invoice", "bank_details", "kyc"],
+              "received": {"hospital_bill_photo.jpg": "hospital_bill", "pharmacy_bill_photo.jpg": "pharmacy_bill", "discharge_summary.pdf": "discharge_summary", "lab_report.pdf": "investigation_reports"},
+              "deadline": "2026-12-15"}
+}

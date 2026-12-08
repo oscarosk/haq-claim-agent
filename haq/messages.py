@@ -58,7 +58,8 @@ def _sentences(text: str) -> list[str]:
 
 
 GLOSSARY = {"policy": "पॉलिसी", "insurer": "बीमा कंपनी", "consumables": "कंज्यूमेबल्स", "Ombudsman": "बीमा लोकपाल",
-            "laboratory": "लैब", "co-payment": "को-पेमेंट", "medical records department": "मेडिकल रिकॉर्ड विभाग"}
+            "laboratory": "लैब", "co-payment": "को-पेमेंट", "medical records department": "मेडिकल रिकॉर्ड विभाग",
+            "discharge": "डिस्चार्ज"}
 
 
 def glossary_for(text: str) -> str:
@@ -68,13 +69,18 @@ def glossary_for(text: str) -> str:
     return ("Write " + ", ".join(hits) + ".") if hits else ""
 
 
+def _tidy(text: str, lang: str) -> str:
+    """The translator sometimes ends a sentence with an ideographic full stop (。)."""
+    return text.replace("。", "।" if lang in ("hi", "mr") else ".")
+
+
 def _ask(text: str, lang: str) -> str:
     r = sie.call("chat_completions", TRANSLATE,
                  [{"role": "user", "content": f"Translate the following text into {LANG_NAMES[lang]}. "
                                               f"Keep every number exactly as written{'' if lang in ('hi', 'mr') else ', in Western digits'}. {glossary_for(text) if lang in ('hi', 'mr') else ''} "
                                               f"Use everyday spoken {LANG_NAMES[lang]}. Output only the translation.\n\n{text}"}],
                  max_completion_tokens=700, temperature=0.0)
-    return r["choices"][0]["message"]["content"].strip()
+    return _tidy(r["choices"][0]["message"]["content"].strip(), lang)
 
 
 def translate(english: str, lang: str) -> str:

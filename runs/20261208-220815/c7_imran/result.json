@@ -1,0 +1,137 @@
+{
+ "case": "c7_imran",
+ "kind": "insurer_query",
+ "today": "2026-12-07",
+ "letter": "query_letter.pdf",
+ "requests": [
+  {
+   "asked": "Complete indoor case papers of the hospitalisation",
+   "kind": null,
+   "score": 0.48,
+   "runner_up": "hospital_bill",
+   "margin": 0.015,
+   "policy_words": null,
+   "on_policy_list": false,
+   "already_have": null,
+   "where": null
+  },
+  {
+   "asked": "First consultation prescription advising admission",
+   "kind": "admission_advice",
+   "score": 0.997,
+   "runner_up": "claim_form",
+   "margin": 0.61,
+   "policy_words": "Medical practitioner's prescription advising admission",
+   "on_policy_list": true,
+   "already_have": null,
+   "where": "the doctor who advised admission (the first consultation note or prescription)"
+  },
+  {
+   "asked": "Invoice and sticker of the stents used",
+   "kind": "implant_invoice",
+   "score": 0.998,
+   "runner_up": "payment_receipt",
+   "margin": 0.781,
+   "policy_words": "Sticker/Invoice of the Implants, wherever applicable.",
+   "on_policy_list": true,
+   "already_have": null,
+   "where": "the hospital billing counter or the OT (the sticker from the implant box, or its invoice)"
+  },
+  {
+   "asked": "Treatment records of the last two years for hypertension",
+   "kind": null,
+   "score": 0.107,
+   "runner_up": "hospital_bill",
+   "margin": 0.059,
+   "policy_words": null,
+   "on_policy_list": false,
+   "already_have": null,
+   "where": null
+  },
+  {
+   "asked": "Cancelled cheque with the policyholder's name printed",
+   "kind": "bank_details",
+   "score": 0.969,
+   "runner_up": "claim_form",
+   "margin": 0.923,
+   "policy_words": "NEFT Details (to enable direct credit of claim amount in bank account) and cancelled cheque",
+   "on_policy_list": true,
+   "already_have": null,
+   "where": "your bank (a cancelled cheque with your name printed, or the passbook's first page)"
+  }
+ ],
+ "reply_within_days": 15,
+ "messages": [
+  {
+   "to": "family",
+   "language": "hi",
+   "english": "The insurer has asked for more papers before it decides your claim. These are on your policy's list of claim documents: \"First consultation prescription advising admission\" (get it from the doctor who advised admission (the first consultation note or prescription)); \"Invoice and sticker of the stents used\" (get it from the hospital billing counter or the OT (the sticker from the implant box, or its invoice)); \"Cancelled cheque with the policyholder's name printed\" (get it from your bank (a cancelled cheque with your name printed, or the passbook's first page)). These are not on your policy's list: \"Complete indoor case papers of the hospitalisation\"; \"Treatment records of the last two years for hypertension\". The policy does let the insurer ask for other relevant documents, so write to it and ask why it needs these for your claim. The letter asks for them within 15 days. Nothing has been sent; tell me when you have them.",
+   "text": "बीमा कंपनी ने आपके दावे का फैसला करने से पहले और अधिक कागजात माँगे हैं। ये आपकी पॉलिसी की दावा दस्तावेजों की सूची में हैं: “पहली परामर्श प्रिस्क्रिप्शन, जिससे भर्ती होने का निर्णय होता है” (इसे उस डॉक्टर से लें जिसने भर्ती का निर्णय दिया है – पहली परामर्श नोट या प्रिस्क्रिप्शन); “उपयोग किए गए स्टेंट्स की इनवॉइंट और स्टिकर” (इसे अस्पताल के बिलिंग काउंटर से लें, या OT से – स्टिकर इम्प्लांट बॉक्स से, या उसका इनवॉइंट); “पॉलिसीहोल्डर के नाम पर लिखा गया रद्द किया गया चेक” (इसे आपके बैंक से लें – रद्द किया गया चेक जिस पर आपका नाम लिखा है, या पासबुक की पहली पृष्ठ से)। ये आपकी पॉलिसी की सूची में नहीं हैं: “अस्पताल में भर्ती के पूर्ण दस्तावेज”; “हाइपरटेंशन के लिए पिछले दो वर्षों के उपचार रिकॉर्ड”। पॉलिसी में बीमा कंपनी को अन्य संबंधित दस्तावेज माँगने की अनुमति है, इसलिए उसे लिखें और पूछें कि आपके दावे के लिए इनकी क्या आवश्यकता है। पत्र में 15 दिनों के भीतर इन दस्तावेजों की माँग की गई है। कुछ भी नहीं भेजा गया है; बताइए कि आपके पास ये दस्तावेज कब हैं।",
+   "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+   "checks": [
+    "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9529)",
+    "Guard model: Safe"
+   ],
+   "status": "pending_approval",
+   "hold_reasons": []
+  }
+ ],
+ "approval": {
+  "status": "waiting_for_family",
+  "items": [
+   "message_1"
+  ]
+ },
+ "sie": {
+  "total_calls": 14,
+  "cached_calls": 11,
+  "credits_if_uncached": 761.0,
+  "total_credits": 199.0,
+  "by_model": {
+   "docling": {
+    "calls": 2,
+    "cached": 2,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "zai-org/GLM-OCR": {
+    "calls": 1,
+    "cached": 1,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "Qwen/Qwen3-Reranker-4B": {
+    "calls": 7,
+    "cached": 7,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "tencent/Hy-MT2-1.8B": {
+    "calls": 2,
+    "cached": 1,
+    "credits": 193.0,
+    "seconds": 4.14,
+    "failed": 0
+   },
+   "BAAI/bge-m3": {
+    "calls": 1,
+    "cached": 0,
+    "credits": 0.0,
+    "seconds": 0.26,
+    "failed": 0
+   },
+   "Qwen/Qwen3Guard-Gen-4B": {
+    "calls": 1,
+    "cached": 0,
+    "credits": 6.0,
+    "seconds": 0.33,
+    "failed": 0
+   }
+  }
+ },
+ "inputs_dir": "/home/claude/haq-claim-agent/data/cases/c7_imran/inputs"
+}

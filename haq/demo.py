@@ -72,6 +72,20 @@ def main() -> Path:
         ok = (a["recoverable_from_insurer"], a["policy_payable"]) == (c["expected"]["recoverable"], c["expected"]["policy_payable"])
         print(f"wrote {o}  recoverable Rs {inr(a['recoverable_from_insurer'])} (expected Rs {inr(c['expected']['recoverable'])})"
               f" {'OK' if ok else 'MISMATCH'}")
+    # Case 6: before filing (missing documents and the deadline). Case 7: the insurer's query letter, explained.
+    from haq import documents
+    for cid, fn in (("c6_sunita", documents.pre_filing), ("c7_imran", documents.insurer_query)):
+        c = json.loads((ROOT / "data" / "cases" / cid / "case.json").read_text())
+        r = fn(ROOT / "data" / "cases" / cid, WORDING, TODAY, c["family"]["language"])
+        r["inputs_dir"] = str(ROOT / "data" / "cases" / cid / "inputs")
+        o = save(r, out.parent)
+        if cid == "c6_sunita":
+            ok = sorted(r["missing"]) == sorted(c["expected"]["missing"]) and r["checklist"]["deadline"] == c["expected"]["deadline"]
+            print(f"wrote {o}  missing {len(r['missing'])} papers, file by {r['checklist']['deadline']} {'OK' if ok else 'MISMATCH'}")
+        else:
+            got = {e["asked"]: e["kind"] for e in r["requests"]}
+            ok = got == c["expected"]["requests"]
+            print(f"wrote {o}  {sum(e['on_policy_list'] for e in r['requests'])} of {len(r['requests'])} requests on the policy's list {'OK' if ok else 'MISMATCH'}")
     return out
 
 
