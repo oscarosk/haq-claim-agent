@@ -742,9 +742,9 @@
      "total": null,
      "ok": true,
      "fallback": "lightonai/LightOnOCR-3-4B",
-     "fallback_ok": false,
+     "fallback_ok": true,
      "fallback_rows_sum": 14400,
-     "checked_against_bill_line": 14400
+     "used": "lightonai/LightOnOCR-3-4B"
     }
    }
   }
@@ -1062,9 +1062,9 @@
      "total": null,
      "ok": true,
      "fallback": "lightonai/LightOnOCR-3-4B",
-     "fallback_ok": false,
+     "fallback_ok": true,
      "fallback_rows_sum": 8920,
-     "checked_against_bill_line": 8920
+     "used": "lightonai/LightOnOCR-3-4B"
     }
    }
   }

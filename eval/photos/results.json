@@ -19,9 +19,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 18300,
-        "checked_against_bill_line": 18300
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 0
@@ -46,9 +46,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 11000,
-        "checked_against_bill_line": 11000
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 0
@@ -73,9 +73,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 8000,
-        "checked_against_bill_line": 8000
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 0
@@ -100,9 +100,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 16000,
-        "checked_against_bill_line": 16000
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 0
@@ -127,9 +127,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 9000,
-        "checked_against_bill_line": 9000
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 1
@@ -246,9 +246,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 9000,
-        "checked_against_bill_line": 9000
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 1
@@ -273,9 +273,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 18300,
-        "checked_against_bill_line": 18300
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 0
@@ -638,9 +638,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 9000,
-        "checked_against_bill_line": 9000
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 1
@@ -763,9 +763,9 @@
         "total": null,
         "ok": true,
         "fallback": "lightonai/LightOnOCR-3-4B",
-        "fallback_ok": false,
+        "fallback_ok": true,
         "fallback_rows_sum": 9000,
-        "checked_against_bill_line": 9000
+        "used": "lightonai/LightOnOCR-3-4B"
       }
     },
     "questions": 1

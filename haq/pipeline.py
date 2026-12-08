@@ -96,6 +96,9 @@ def bill_total(md: str) -> int | None:
     """The bill's own Total line, used to check that the rows read add up."""
     # The Total row: "Total 3,23,040", "| | **Total** | | **11,000** |", "<td>Total</td><td>1,58,000". Only a row whose first
     # word is Total counts, so an item such as "Implant - Total knee prosthesis 1,18,000" is not taken for the bill's Total.
+    if "<td" in md.lower() or "<th" in md.lower():   # HTML tables (LightOnOCR): one line per row, cells joined by |
+        md = re.sub(r"<tr[^>]*>(.*?)</tr>", lambda m: "| " + " | ".join(re.sub(r"<[^>]+>", "", c).strip()
+                    for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", m.group(1), re.S)) + " |", md, flags=re.S | re.I)
     rows = re.findall(rf"^[\s|*#\d.]*(?:<t[dh][^>]*>\s*)?\**(?:(?:grand|net|bill)\s+)?Total\**\b[^\d\n]*?({_NUM})", md, re.I | re.M)
     if rows:
         return int(amount(rows[-1]))
@@ -163,7 +166,8 @@ def checked_photo(path: Path, reading: Reading, parse) -> tuple[Reading, dict]:
                 return turned, route
     second = read_photo(path, OCR_FALLBACK)
     ok2, got2, want2 = adds_up(second)
-    route.update({"fallback": OCR_FALLBACK, "fallback_ok": ok2, "fallback_rows_sum": got2})
+    route.update({"fallback": OCR_FALLBACK, "fallback_ok": ok2, "fallback_rows_sum": got2, "ok": ok2,
+                  "used": OCR_FALLBACK if ok2 else reading.model})
     return (second if ok2 else reading), route
 
 
@@ -184,6 +188,10 @@ def sum_insured(md: str) -> int | None:
     return int(m.group(1).replace(",", "")) if m else None
 
 
+def _joins(desc: str) -> bool:
+    return bool(re.search(r"\s(?:and|&|\+)\s", desc, re.I))
+
+
 def _pair(bill: list[dict], settlement: list[dict]) -> dict[int, dict]:
     """Pair settlement rows to bill rows. The claimed amount must equal the billed amount; among those, the
     closest description wins. A row whose amount matches no bill line is never paired by name alone:
@@ -194,6 +202,8 @@ def _pair(bill: list[dict], settlement: list[dict]) -> dict[int, dict]:
         for si, s in enumerate(settlement):
             if si in used or s["claimed"] is None or abs(s["claimed"] - b["amount"]) > 1:
                 continue
+            if _joins(s["description"]) and not _joins(b["description"]):
+                continue   # "Pharmacy and consumables" names two heads: never one bill line, even at the same amount
             sc = SequenceMatcher(None, b["description"].lower(), s["description"].lower()).ratio()
             if sc > score:
                 best, score = si, sc
@@ -249,10 +259,25 @@ def ask_for_photo(case_dir: Path, name: str, route: dict | None, family_lang: st
         why = "the bill table could not be found"
     english = ("I could not read the hospital bill clearly enough to check it, so I have not worked out any amount yet. "
                "Please send another photo of the bill: the whole page, flat on a table, in good light, without a shadow across it.")
+    # Two different models read the same rows: then the photo is not the problem, the bill itself is (a blank or missing line).
+    agree = r.get("fallback") and r.get("fallback_rows_sum") is not None and r.get("fallback_rows_sum") == r.get("rows_sum") and r.get("total")
+    blank = []
+    if name in readings:
+        for l in readings[name].text.splitlines():
+            m = re.match(r"^\W*\d{1,2}\W+([A-Za-z][^|\d]*?)\W*$", l.strip())
+            if m and not re.match(r"total", m.group(1), re.I):
+                blank.append(m.group(1).strip())
+    if agree:
+        why = (f"two different models read the same rows, adding up to Rs {inr(r['rows_sum'])}, but the bill's Total says Rs {inr(r['total'])}: "
+               "the bill itself looks incomplete" + (f" (no amount on: {', '.join(blank)})" if blank else ""))
+        english = ("I read the hospital bill twice with two different methods. Both readings show the same lines, but the lines add up to "
+                   f"Rs {inr(r['rows_sum'])} while the bill's Total says Rs {inr(r['total'])}. "
+                   + (f"The line '{blank[0]}' has no amount on it. " if blank else "A line may be missing an amount. ")
+                   + "Please ask the hospital billing desk for a corrected itemised bill. I have not worked out any amount yet.")
     asked = next((x.text for x in readings.values() if x.kind == "voice"), "Please check my health insurance claim.")
     msg = compose("family", english, family_lang, context=asked)
     return {"case": case_dir.name, "today": today.isoformat(), "status": "needs_clearer_photo",
-            "unreadable": {"file": name, "why": why, "route": route}, "audit": None,
+            "unreadable": {"file": name, "why": why, "route": route, "bill_incomplete": bool(agree), "lines_without_amount": blank}, "audit": None,
             "messages": _jsonable([msg]), "grievance_draft": None, "ombudsman_draft": None,
             "approval": {"status": "waiting_for_family", "items": ["message_1"]},
             "sie": sie.LEDGER.summary(), "seconds": round(time.time() - t0, 1)}

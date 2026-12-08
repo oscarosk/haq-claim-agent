@@ -85,9 +85,9 @@
  },
  "sie": {
   "total_calls": 14,
-  "cached_calls": 11,
+  "cached_calls": 14,
   "credits_if_uncached": 761.0,
-  "total_credits": 199.0,
+  "total_credits": 0,
   "by_model": {
    "docling": {
     "calls": 2,
@@ -112,23 +112,23 @@
    },
    "tencent/Hy-MT2-1.8B": {
     "calls": 2,
-    "cached": 1,
-    "credits": 193.0,
-    "seconds": 4.14,
+    "cached": 2,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "BAAI/bge-m3": {
     "calls": 1,
-    "cached": 0,
+    "cached": 1,
     "credits": 0.0,
-    "seconds": 0.26,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
     "calls": 1,
-    "cached": 0,
-    "credits": 6.0,
-    "seconds": 0.33,
+    "cached": 1,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    }
   }

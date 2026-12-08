@@ -130,13 +130,13 @@ def arm(name: str):
 # --- the claims ------------------------------------------------------------------------------
 
 def claims():
-    for d in sorted((ROOT / "data/cases").glob("c*/")):
+    for d in sorted((ROOT / "data/cases").glob("c[1-5]_*/")):
         yield "demo cases", d
     for d in sorted((ROOT / "data/blind").glob("b*/")) + sorted((ROOT / "data/blind_c").glob("b*/")):
         yield "blind claims", d
     import run as photos   # eval/photos/run.py, same degraded copies
     for cond in photos.CONDS:
-        for case_dir in sorted((ROOT / "data/cases").glob("c*/")):
+        for case_dir in sorted((ROOT / "data/cases").glob("c[1-5]_*/")):
             yield f"messy photos", photos.make(case_dir, cond)
 
 

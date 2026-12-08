@@ -1,6 +1,6 @@
 {
   "case": "c6_sunita",
-  "sealed_at": "2026-12-08T22:08:16+0000",
+  "sealed_at": "2026-12-08T22:30:02+0000",
   "inputs": {
     "discharge_summary.pdf": "864a78393be364e763f020c50640fd1a74449f527f103b87f36a708ebf10ff63",
     "hospital_bill_photo.jpg": "333477fc2879a167d451eb8cc64ab7a5d1d11806f2c745640f2b0711f6ba1678",
@@ -10,5 +10,5 @@
   "outputs": {
     "result.json": "097148b1ebb3d78323578300053d1262068356372618f701b8e5b510f8f04ec7"
   },
-  "signature": "plIb66PrLn2y48ggixGkhqLL0QQTsmxjvzuDBcTsjkkvqqBwJPRGYYjgZ2ermAEO7wQNdUaDbKpz+tTtPWRLAg=="
+  "signature": "wPlbXA7ZZWefO1whyy+UKC76CwZv1VL5sGfoHPJfJs9qi8+dapUQc5b2eW14G1pOAsKvhYs+A4+iCWREcFxTCA=="
 }

@@ -21,6 +21,9 @@ Every number links to the file it comes from.
 |---|---|---|
 | Blind claims written by agents that never saw the code | **16/20 exact to the rupee** (95% CI 58–92%), 2 more within ₹1 | [set B](eval/blind/RESULTS.md) · [set C](eval/blind_c/RESULTS.md) |
 | Messy phone photos (tilt, shadow, dim, blur, sideways, letter photographed) | **30/30 exact** (95% CI 89–100%), every bill line read | [eval/photos](eval/photos/RESULTS.md) |
+| An OCR mistake planted on every bill line of 25 claims (372 runs), including numbers made to add up | **0 wrong amounts**: misreads are re-read by a second model; a number that still adds up is caught against the insurer's own letter, a different document read by a different model | [eval/independent](eval/independent/RESULTS.md) |
+| Before filing: which of the policy's 14 claim documents are missing, and the deadline | Case 6 (Marathi): 8 missing, file by 15 December; both real wordings parsed (15 and 30 days) | [haq/documents.py](haq/documents.py) |
+| An insurer's query letter, explained | Case 7 (Hindi): 3 of 5 requests on the policy's list, 2 flagged as not on it | [haq/documents.py](haq/documents.py) |
 | What SIE adds, on the same 55 claims | Haq **51/55 exact**. With SIE's matching swapped for fuzzy matching: 17/55, and complaints sent in 10 claims where the insurer was right. With no SIE at all (Tesseract): no bill could be read, so all 55 asked for a clearer photo | [eval/no_sie](eval/no_sie/RESULTS.md) |
 | Photos too blurry to read | **0 wrong amounts**: Haq stops and asks for a clearer photo | [stress ladder](eval/photos/RESULTS.md#where-reading-breaks-and-what-haq-does-then) |
 | Random claims against the money rules' invariants | **2,500 claims, 0 violations** (never negative, never claims an overpaid or non-payable line, order-independent) | [tests/test_invariants.py](tests/test_invariants.py) |
@@ -31,7 +34,7 @@ Every number links to the file it comes from.
 | An LLM doing the audit on SIE, same documents | 1/4 cases right, against Haq's 4/4 | [eval/cases](eval/cases/RESULTS.md) |
 | Predicting Ombudsman outcomes from real awards | 73–78%, **below** an 81% majority baseline, so Haq cites awards instead of predicting | [eval/ombudsman](eval/ombudsman/RESULTS.md) |
 | Cost of one claim, live, cache off | **846 SIE credits**, under ₹1 at the 1 credit = $0.00001 rate other entries quote (we could not confirm it in SIE's docs), to recover ₹11,495 | [live run](runs/) |
-| Unit tests | **65 passing** in CI | [tests/](tests/) |
+| Unit tests | **75 passing** in CI | [tests/](tests/) |
 
 <details><summary><b>हिंदी में</b></summary>
 
@@ -45,7 +48,7 @@ Every number links to the file it comes from.
 
 0. **Run it live:** [haq-xd91.onrender.com](https://haq-xd91.onrender.com) runs the real pipeline on SIE. Pick a sample claim, or upload a bill photo and the insurer's letter (PDF or photo), with an optional voice note recorded in the browser. Rate-limited to protect the credits; source in [`space/`](space/).
 0. **Before admission:** the [room calculator](https://oscarosk.github.io/haq-claim-agent/#before) shows, for each room the hospital offers, how much the insurer would cut under the policy's room limit. Most short settlements start with that choice, so Haq helps before the bill exists, not only after.
-0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all five cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
+0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all seven cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
 1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table and ten follow-up messages: the clarifying question and the family's answer, the Ombudsman step held by the 30-day rule, the approval, a medical question sent to the doctor, an off-topic message handed to a person, and the payment that closes the case. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
 3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
@@ -82,6 +85,34 @@ The reply goes out in Hindi only after three checks: every number must survive t
 - 53,102 complaints reached the Insurance Ombudsman in 2024–25 ([Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/3015516/1/AS20_AaaDVE.pdf)), and health insurance rose from 39% to 61% of all insurance complaints between FY20 and FY25 ([Business Standard](https://bsppd.business-standard.com/finance/insurance/datanomics-insurance-plaints-double-in-six-years-driven-by-health-126060900002_1.html)).
 - The Ombudsman is free and binding, but a family has to know which clause was misapplied, by how much, and when it is allowed to go there. That is the work Haq does.
 
+## How Haq splits the job
+
+Haq is a **workflow**: its steps can be written down before the first document arrives, so Python runs them and calls a small model only where something has to be read. Each step goes to the cheapest actor that can do it, and each model output is checked against something that model did not write.
+
+| Step | Who does it | Checked against |
+|---|---|---|
+| Read the bill photos | Small model: `zai-org/GLM-OCR` (25 credits a photo); `LightOnOCR-3-4B` re-reads when the rows don't add up; the page is turned when it was photographed sideways | The bill's printed Total, and **each line against the "Claimed" amount in the insurer's own letter**: a different document, read by a different model ([planted-error test](eval/independent/RESULTS.md)) |
+| Read the PDFs | Small model: `docling` | The letter's own Total and co-payment line |
+| Hear the voice notes | Small model: `whisper-large-v3-turbo`, two passes | Amounts heard against the documents; an unclear reference becomes a question |
+| Read the rules from the policy wording (room limit, exempt heads, co-payment, documents list, deadlines) | Code | Every quote found word for word in the wording |
+| Say which IRDAI item or bill head a line is; what each uploaded file is; which listed document an insurer is asking for | Small models: `bge-m3` + `Qwen3-Reranker-4B`, with a score. Below the bar it says "not sure" or "not on the list" | [62 labelled lines](eval/matching/RESULTS.md) (0 costly errors); the expected answers of cases 6 and 7 |
+| Work out every rupee, which documents apply, every deadline | Code | [2,500 random claims](tests/test_invariants.py), 20 blind claims, 5 demo cases |
+| Find Ombudsman awards on the same dispute | Small models: `bge-m3` + `Qwen3-Reranker-4B` | Every quoted outcome found word for word in the award ([test](tests/test_precedent.py)) |
+| Write to the family in their language | Small models: `Hy-MT2-1.8B` translates and translates back; `Qwen3Guard-Gen-4B` guards | Numbers by code, meaning by back-translation (bge-m3 similarity), safety by the guard; a failed check holds the message |
+| Explain how a clause applies, predict an outcome | **No large model.** We tested `Qwen3.8-27B` on 118 real awards: it was confidently wrong 32 times and below the base rate ([eval](eval/ombudsman/RESULTS.md)), so Haq cites the clause and real awards instead of reasoning about them | |
+| Approve and send the messages, the grievance and the Ombudsman complaint; decide the claim | **People**: the family or their advisor; then the insurer and the Ombudsman | Nothing leaves Haq without approval |
+
+**Mistakes Haq is built to avoid**, from Superlinked's own guide to claims agents ([Small Open Models for Insurance](https://superlinked.com/blog/insurance-claims-on-small-open-models)):
+
+| The mistake | How Haq avoids it, and where it is tested |
+|---|---|
+| Trusting arithmetic over numbers the same model extracted | Each bill line must match the insurer's letter, read by a different model from a different document ([eval/independent](eval/independent/RESULTS.md)) |
+| An OCR model filling in a blank field with a value it worked out | A blank amount on the bill must not become a number ([eval/independent](eval/independent/RESULTS.md#blank-field)) |
+| Treating a missing record as a failed check | A line the letter does not show is a question for the insurer, never a claim ([invariant 4](tests/test_invariants.py)) |
+| Accusing without evidence | A deduction is called wrong only when the rule it breaks is quoted from the wording; anything Haq cannot see (room-category billing, a cheaper room) is a question |
+| Assuming a quote check verifies reasoning | Haq does not reason in prose about clauses; it quotes them and does the arithmetic in code |
+| Sending real claims data out without approval | The [privacy section](#privacy-health-data): the live demo keeps nothing of yours, and for real claims `SIE_BASE_URL` can point at a self-hosted SIE |
+
 ## How Haq meets the Track 1 brief
 
 | The brief asks for | Where it is in Haq |
@@ -91,12 +122,12 @@ The reply goes out in Hindi only after three checks: every number must survive t
 | Decide from the workflow's rules and history, and explain why | Rules read from the policy wording and quoted word for word ([`haq/policy_text.py`](haq/policy_text.py)); every rupee in plain Python ([`haq/rules.py`](haq/rules.py)); every line carries its reason and clause; real Ombudsman awards cited ([`haq/precedent.py`](haq/precedent.py)) |
 | Reply in the other person's language, with a guard model on every message, and money waiting for a person | Each reply passes a number check, a back-translation check and Qwen3Guard; nothing is sent until the family or advisor approves; the Ombudsman step waits for the 30-day rule |
 | Structured JSON along with the messages | `result.json` for every case ([`runs/`](runs/)), sealed with a signature anyone can verify ([`haq/seal.py`](haq/seal.py)) |
-| Five cases across three formats and two languages | [The five cases](#the-five-cases-demo-requirements), all exact to the rupee |
+| Five cases across three formats and two languages | [The seven cases](#the-seven-cases-demo-requirements): five settlements exact to the rupee, plus missing papers before filing (case 6) and an insurer's query letter (case 7), the two other jobs the brief's health-insurance example names |
 | One messy reference matched correctly | Case 1: "अटेंडेंट खाना" and "किट" in a voice note matched to IRDAI non-payable items ([matching eval](eval/matching/RESULTS.md): 0 costly errors in 62 lines) |
 | One unclear case where it asks instead of guessing | Case 1: an unclear voice reference fits two deductions, so Haq asks which; case 5: a merged row, so Haq asks the insurer for the breakup; any photo too blurry to read |
 | One case held back by a rule | Case 1: the family asks to go to the Ombudsman, and the 30-day rule holds it until 25 December |
 
-## The five cases (demo requirements)
+## The seven cases (demo requirements)
 
 | Case | Input formats | Language | What it tests | Result |
 |---|---|---|---|---|
@@ -105,6 +136,8 @@ The reply goes out in Hindi only after three checks: every number must survive t
 | c3 Suresh | photos, PDFs | English | The insurer was right: Haq must say there is nothing to claim | ₹0 ✔ |
 | c4 Farida | photos, PDFs | Hindi | Proportionate deduction wrongly applied to pharmacy, consumables, diagnostics and an implant | ₹18,881 ✔ |
 | c5 Rohan | photos, PDFs | English | The letter **merges two heads into one row**: Haq checks what it can and asks the insurer for the line-wise computation, instead of pairing by name | ₹2,216 ✔ + 1 question |
+| c6 Sunita | photos, PDFs | Marathi | **Before filing**: Haq reads the policy's list of 14 claim documents and its 15-day limit, says what each file is (with a score), and decides from the bill and discharge summary which documents apply (surgery, implant, a claim above ₹1 lakh) | 8 papers missing, file by 15 Dec ✔ |
+| c7 Imran | PDF letter, photo, PDF | Hindi | **The insurer's query letter**: each request matched to the policy's list with a score; two that fit nothing clearly ("indoor case papers", "two years of records") are flagged, not forced onto a match | 3 of 5 on the list ✔ |
 
 All people, hospitals and insurers are fictional, and every page is stamped "SYNTHETIC DEMO DOCUMENT". The policy wording is real: Go Digit's Arogya Sanjeevani, UIN GODHLIP24179V022324. The voice notes use **synthetic voices (ElevenLabs)**, made from scripts we wrote.
 
@@ -244,6 +277,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 Hospital bills and discharge summaries are health data, and India's Digital Personal Data Protection Act, 2023 applies to them.
 - **What leaves the machine:** the documents and voice notes go to SIE Serverless to be read, and drafts go to SIE to be translated and checked. No other service sees them. Sending anything to the insurer is the family's or advisor's act, after approval.
 - **What Haq keeps:** each run's results stay in the folder it writes to (`runs/`), on the machine that ran it. Nothing goes to a database.
+- **For real claims, run SIE yourself:** point `SIE_BASE_URL` at an SIE server in your own environment ([self-hosted quickstart](https://superlinked.com/docs/quickstart)); nothing else changes.
 - **The live demo keeps nothing of yours.** Your uploads are copied to a temporary folder that is deleted when the run ends. Gradio's own copies are removed within ten minutes. No model response about your documents is written to the server's cache ([`sie.WRITE_CACHE`](haq/sie.py), with a [test](tests/test_privacy.py)). Only the sample claims are cached.
 - **The Ombudsman awards in the repo are public documents with names removed** ([`redact.py`](eval/ombudsman/redact.py)). Earlier commits still hold the unredacted file, as noted under Limitations.
 
@@ -267,8 +301,8 @@ Hospital bills and discharge summaries are health data, and India's Digital Pers
 ```bash
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm,dev]"
-python -m haq.demo                 # all five cases, writes runs/<timestamp>/
-python -m pytest tests             # 65 tests, offline (CI runs them on every push)
+python -m haq.demo                 # all seven cases, writes runs/<timestamp>/
+python -m pytest tests             # 75 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)

@@ -1,0 +1,2978 @@
+[
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "misread",
+  "line": 9,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 7695,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 5700,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 9595,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c1_kavita",
+  "kind": "invented",
+  "line": 9,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 11495,
+  "expected": 11495
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 2533,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "claimed less, with a question",
+  "got": 6016,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "claimed less, with a question",
+  "got": 7599,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 8233,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 8022,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 8761,
+  "expected": 9183
+ },
+ {
+  "claim": "c2_meena",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 9183,
+  "expected": 9183
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c3_suresh",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 13894,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 13181,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 17100,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "claimed less, with a question",
+  "got": 12469,
+  "expected": 18881
+ },
+ {
+  "claim": "c4_farida",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 18881,
+  "expected": 18881
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "c5_rohan",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2216,
+  "expected": 2216
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "claimed less",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "claimed less",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "claimed less",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "claimed less",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "claimed less",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "claimed less",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "claimed less, with a question",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "claimed less, with a question",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 1995,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 1710,
+  "expected": 4845
+ },
+ {
+  "claim": "b01_anita",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 3705,
+  "expected": 4845
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 2745,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "claimed less, with a question",
+  "got": 10450,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "claimed less, with a question",
+  "got": 13300,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b02_ramesh",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 18050,
+  "expected": 18050
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b03_kamala",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "claimed less",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "claimed less",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "claimed less",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "claimed less",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "claimed less",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "claimed less",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "claimed less",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b04_suresh",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6080
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b05_farida",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 12825,
+  "expected": 12825
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b06_gopal",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1520,
+  "expected": 1520
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b07_joseph",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b08_meera",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 1900,
+  "expected": 1900
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b09_harish",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 6460,
+  "expected": 6460
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b10_vikram",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4750,
+  "expected": 4750
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b11_meenakshi",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "claimed less, with a question",
+  "got": 10314,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "claimed less, with a question",
+  "got": 10314,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 13028,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b12_harpreet",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 23342,
+  "expected": 23342
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b13_lalitha",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 5700,
+  "expected": 5700
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 42037,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 3384,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b14_rajesh",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 45421,
+  "expected": 45421
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "claimed less",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "claimed less",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "claimed less",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "claimed less",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "claimed less",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "claimed less",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "claimed less",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "claimed less, with a question",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "claimed less, with a question",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b15_farida",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "claimed less, with a question",
+  "got": 3917,
+  "expected": 3918
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 9,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 10,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "misread",
+  "line": 11,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "claimed less, with a question",
+  "got": 556,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "claimed less, with a question",
+  "got": 2166,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 9,
+  "outcome": "claimed less, with a question",
+  "got": 2038,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 10,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b16_suresh",
+  "kind": "invented",
+  "line": 11,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 2380,
+  "expected": 2380
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "misread",
+  "line": 9,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 1757,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "claimed less, with a question",
+  "got": 2280,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b17_kavya",
+  "kind": "invented",
+  "line": 9,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 4037,
+  "expected": 4037
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b18_gopal",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 0,
+  "expected": 0
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "claimed less",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "claimed less",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "claimed less",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "claimed less",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "claimed less",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "claimed less",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "claimed less",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "claimed less, with a question",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "claimed less, with a question",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "claimed less, with a question",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "claimed less, with a question",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "claimed less, with a question",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "claimed less, with a question",
+  "got": 3466,
+  "expected": 3467
+ },
+ {
+  "claim": "b19_anjali",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 3467
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 1,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 2,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 3,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 4,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 5,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 6,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 7,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "misread",
+  "line": 8,
+  "outcome": "exact: second OCR model re-read it",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 1,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 2,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 3,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 4,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 5,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 6,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 13775,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 7,
+  "outcome": "claimed less, with a question",
+  "got": 0,
+  "expected": 13775
+ },
+ {
+  "claim": "b20_thomas",
+  "kind": "invented",
+  "line": 8,
+  "outcome": "exact: line not claimed, asked the insurer",
+  "got": 13775,
+  "expected": 13775
+ }
+]

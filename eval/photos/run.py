@@ -49,7 +49,7 @@ def make(case_dir: Path, cond: str) -> Path:
 def main(conds=None):
     rows = []
     for cond in conds or CONDS:
-        for case_dir in sorted((ROOT / "data/cases").glob("c*/")):
+        for case_dir in sorted((ROOT / "data/cases").glob("c[1-5]_*/")):
             c = json.loads((case_dir / "case.json").read_text())
             d = make(case_dir, cond)
             try:

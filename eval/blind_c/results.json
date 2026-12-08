@@ -127,9 +127,7 @@
      ]
     }
    ],
-   "questions": [
-    "The pharmacy bill photo could not be read reliably (its rows do not add up); medicine prices were not checked. A clearer photo would let Haq check them"
-   ],
+   "questions": [],
    "policy": {
     "uin": "GODHLIP24179V022324",
     "sum_insured": 100000,
@@ -155,10 +153,11 @@
      "first": "zai-org/GLM-OCR",
      "rows_sum": 0,
      "total": 4960,
-     "ok": false,
+     "ok": true,
      "fallback": "lightonai/LightOnOCR-3-4B",
-     "fallback_ok": false,
-     "fallback_rows_sum": 4960
+     "fallback_ok": true,
+     "fallback_rows_sum": 4960,
+     "used": "lightonai/LightOnOCR-3-4B"
     }
    }
   }
@@ -641,9 +640,7 @@
      ]
     }
    ],
-   "questions": [
-    "The pharmacy bill photo could not be read reliably (its rows do not add up); medicine prices were not checked. A clearer photo would let Haq check them"
-   ],
+   "questions": [],
    "policy": {
     "uin": "GODHLIP24179V022324",
     "sum_insured": 1000000,
@@ -669,10 +666,11 @@
      "first": "zai-org/GLM-OCR",
      "rows_sum": 0,
      "total": 21640,
-     "ok": false,
+     "ok": true,
      "fallback": "lightonai/LightOnOCR-3-4B",
-     "fallback_ok": false,
-     "fallback_rows_sum": 21640
+     "fallback_ok": true,
+     "fallback_rows_sum": 21640,
+     "used": "lightonai/LightOnOCR-3-4B"
     }
    }
   }

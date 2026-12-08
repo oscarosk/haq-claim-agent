@@ -1,6 +1,6 @@
 {
   "case": "c2_meena",
-  "sealed_at": "2026-12-08T22:08:15+0000",
+  "sealed_at": "2026-12-08T22:30:02+0000",
   "inputs": {
     "discharge_summary.pdf": "b93fd6729830bebc11690c206968581b7ac874a3af566b91780ca7038c357cd8",
     "hospital_bill_photo.jpg": "b8764a0ff75500f8bc53952ce58fb559791234d08f99e20f9b857c73a37c45cb",
@@ -12,5 +12,5 @@
     "grievance_draft.md": "9aabcfc90ca59767730fe162cd5867d06657b11528ad081e430f0d23a2686292",
     "ombudsman_draft.md": "f3ca14041f89c413ca5f28b234eeab6493017fea69ac1c4e6ebe8d531f9598b7"
   },
-  "signature": "z8UivBoR8hbU9rjQftyNjAHa0fZLTixi2SMdq6Qn+mZvpY9xrKcoM91rFZMX8wJjY0kppPAXm1rzTKk69hZjCA=="
+  "signature": "m+Lll9Tfi7L2mXd9c8i9riNDDQtzx6twbNefQyU9bX587Ev/0kJLgf652KWE9NDLpPudGNYTOFXu+2uUm9iECg=="
 }
