@@ -4,3 +4,4 @@ pyyaml>=6.0
 numpy>=1.26
 pillow==12.3.0  # pinned: the cached sample OCR calls are keyed on the exact PNG bytes
 gradio==6.33.0
+cryptography>=42

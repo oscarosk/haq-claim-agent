@@ -10,6 +10,7 @@ dependencies = [
     "python-dotenv>=1.0",
     "pyyaml>=6.0",
     "numpy>=1.26",
+    "cryptography>=42",
 ]
 
 [project.optional-dependencies]
