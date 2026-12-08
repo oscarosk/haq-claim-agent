@@ -3,13 +3,34 @@
 - **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
 - **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
 - **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi (or 11 other Indian languages), asks when a document or a voice note is unclear, and drafts the grievance to the insurer and the Ombudsman complaint, citing real published Ombudsman awards it finds on SIE, and holds the complaint until the 30-day rule allows it. Each case's documents and outputs are sealed with a signature anyone can verify. Nothing is sent until a person approves it. Every case also produces structured JSON.
-- **Proof:** On **20 blind claims in two sets, written by separate agents that never saw Haq's code**, Haq gets **16/20 exact to the rupee**, and two more are within ₹1. First runs scored 2/10 and 5/10; every fix and every remaining miss is written up. The 5 demo cases are exact under two real policy wordings, and the answers change correctly when the wording changes (10/10). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
+- **Proof:** On **20 blind claims in two sets, written by separate agents that never saw Haq's code**, Haq gets **16/20 exact to the rupee**, and two more are within ₹1. First runs scored 2/10 and 5/10; every fix and every remaining miss is written up. On messy phone photos it is 30/30, and when a photo is unreadable it asks for another instead of guessing. The 5 demo cases are exact under two real policy wordings, and the answers change correctly when the wording changes (10/10). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
 
 Superlinked has permission to republish this project as an example.
 
 [![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **[Run it live on your own bill](https://haq-xd91.onrender.com)** (real SIE calls; free host, first load can take ~50 s) · **[Demo video](docs/video/haq_demo.mp4)** (5:05, in the repo; synthetic narration) · **[Pitch deck (PDF)](https://oscarosk.github.io/haq-claim-agent/deck.pdf)**
 
 Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India. MIT licence.
+
+[![The approval desk: Kavita's claim, ₹11,495 owed, every line with its reason and clause](docs/screenshots/desk.jpg)](https://oscarosk.github.io/haq-claim-agent/)
+
+### At a glance
+
+Every number links to the file it comes from.
+
+| What we measured | Result | Evidence |
+|---|---|---|
+| Blind claims written by agents that never saw the code | **16/20 exact to the rupee**, 2 more within ₹1 | [set B](eval/blind/RESULTS.md) · [set C](eval/blind_c/RESULTS.md) |
+| Messy phone photos (tilt, shadow, dim, blur, sideways, letter photographed) | **30/30 exact**, every bill line read | [eval/photos](eval/photos/RESULTS.md) |
+| Photos too blurry to read | **0 wrong amounts**: Haq stops and asks for a clearer photo | [stress ladder](eval/photos/RESULTS.md#where-reading-breaks-and-what-haq-does-then) |
+| Random claims against the money rules' invariants | **2,500 claims, 0 violations** (never negative, never claims an overpaid or non-payable line, order-independent) | [tests/test_invariants.py](tests/test_invariants.py) |
+| Same bills under two real policy wordings | **10/10** | [eval/wordings](eval/wordings/RESULTS.md) |
+| Document fields read (OCR and PDFs) | **201/201** | [eval/reading](eval/reading/RESULTS.md) |
+| IRDAI non-payable matching | **0 costly errors** in 62 lines | [eval/matching](eval/matching/RESULTS.md) |
+| Prompt-injection and abuse attempts in family messages | **6/6 held** | [eval/redteam](eval/redteam/RESULTS.md) |
+| An LLM doing the audit on SIE, same documents | 1/4 cases right, against Haq's 4/4 | [eval/cases](eval/cases/RESULTS.md) |
+| Predicting Ombudsman outcomes from real awards | 73–78%, **below** an 81% majority baseline, so Haq cites awards instead of predicting | [eval/ombudsman](eval/ombudsman/RESULTS.md) |
+| Cost of one claim, live, cache off | **846 SIE credits**, under ₹1 at the 1 credit = $0.00001 rate other entries quote (we could not confirm it in SIE's docs), to recover ₹11,495 | [live run](runs/) |
+| Unit tests | **65 passing** in CI | [tests/](tests/) |
 
 <details><summary><b>हिंदी में</b></summary>
 
@@ -204,8 +225,8 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 
 ## Limitations (honest)
 
-- On 10 blind claims Haq is 8/10: it cannot tell from the documents whether a hospital bills by room category (it now shows the amount due if not, and says to ask), and it disputes one laparoscopy-instrument line with the case writer.
-- The evaluation cases are synthetic. Real bills are messier (handwriting, multi-page bills, package rates), and we have not tested on real patient documents.
+- On 20 blind claims Haq is 16/20 exact. Of the four misses, two are ₹1 (one deliberate: Haq does not dispute ₹1 roundings), one is a hospital that does not bill by room category (Haq shows that amount and says to ask), and one is a disputed laparoscopy-instrument line.
+- The evaluation cases are synthetic. We tested phone-photo damage (tilt, shadow, dim light, blur, compression, sideways), but not handwriting, multi-page bills, crumpled paper or package rates, and not real patient documents.
 - The rules engine covers the Arogya Sanjeevani family: room and ICU caps, proportionate deduction with exceptions, the IRDAI non-payable lists, and co-pay. It does not yet cover disease-specific sub-limits, package-rate hospitals, or room categories in other products.
 - When both room and ICU exceed their caps, Haq uses the room ratio. Policies differ on this, and Haq does not yet ask.
 - The back-translation check catches gross drift (a flipped verdict scored 0.69) but not a single wrong noun (the "consumables" error scored 0.89). The glossary fix is what caught that one.
@@ -223,7 +244,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm]"
 python -m haq.demo                 # all five cases, writes runs/<timestamp>/
-python -m pytest tests             # 54 tests, offline (CI runs them on every push)
+python -m pytest tests             # 65 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)
