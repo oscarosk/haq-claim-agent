@@ -1,6 +1,6 @@
 {
   "case": "c2_meena",
-  "sealed_at": "2026-12-08T21:41:00+0000",
+  "sealed_at": "2026-12-08T21:43:31+0000",
   "inputs": {
     "discharge_summary.pdf": "b93fd6729830bebc11690c206968581b7ac874a3af566b91780ca7038c357cd8",
     "hospital_bill_photo.jpg": "b8764a0ff75500f8bc53952ce58fb559791234d08f99e20f9b857c73a37c45cb",
@@ -8,9 +8,9 @@
     "settlement_letter.pdf": "15b2b2909de0441d1ff547a6d9614a1ad9acd806ababe71f46ca8ec0da193c68"
   },
   "outputs": {
-    "result.json": "88895c2be8c1178f8fa7053b3c161bf837ba36724ee1b86d060790211539cb7f",
+    "result.json": "2ee6b465704655c0bda6c543627baa42e1c12420fe64e21e51553fa849e7e98c",
     "grievance_draft.md": "9aabcfc90ca59767730fe162cd5867d06657b11528ad081e430f0d23a2686292",
-    "ombudsman_draft.md": "ba1028ba35e88d4f393c6f053b3d47bb813279cc27b7a0496ed57e8d5a55f554"
+    "ombudsman_draft.md": "f3ca14041f89c413ca5f28b234eeab6493017fea69ac1c4e6ebe8d531f9598b7"
   },
-  "signature": "tfCZ97EB4dcq8CkKK+iJjruw0bqraFbxK2JLjc7CBqGNaukgkW/YkWD40uxWTVPU7sh88VJHdmyhv+JRE7pdCQ=="
+  "signature": "rcq/p0tNm3CQpR+AiQS4BYFwLJBQDEncEeCcCEpvj4XlDOOZwA1CZB9bh5DNCErf49gdZHG77rseipIou6fFBw=="
 }

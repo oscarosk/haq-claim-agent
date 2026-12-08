@@ -607,28 +607,38 @@ def draft_ombudsman(result: dict, facts, policy: Policy, grievance: dict, today:
     if cp.get("excess"):
         loss += ("; " if loss else "") + f"Rs {inr(cp['excess'])} of excess co-payment"
     loss += f". Total due: Rs {inr(a['recoverable_from_insurer'])}."
-    return f"""COMPLAINT TO THE INSURANCE OMBUDSMAN (Insurance Ombudsman Rules, 2017, Rule 14)
+    replied = grievance.get("reply_received")
+    reply = ("[date of the insurer's reply; copy enclosed]" if replied else
+             (f"No reply within one month of {sent.strftime('%d %B %Y')}." if sent and today >= sent + timedelta(days=wait) else "[none yet]"))
+    return f"""COMPLAINT TO THE INSURANCE OMBUDSMAN, in the order of Annexure VI-A (Insurance Ombudsman Rules, 2017, Rules 13 and 14)
 Status: {when}
-File at the Ombudsman office for the policyholder's area, or online through the Council for Insurance Ombudsmen. Filing is free.
+Copy each answer into the official Annexure VI-A form (cioins.co.in/EForms), or file online at cioins.co.in. Filing is free.
 
-1. Complainant: [name, full postal address, phone, email]   Insured / patient: {ref('insured')}
-2. Insurer: {ref('insurer')}, [branch or office that settled the claim]
-3. Policy {ref('policy_no')} (wording {facts.uin}); claim {ref('claim_no')}; hospitalisation {ref('admitted')} to {ref('discharged')}
-4. Ground of complaint: partial repudiation of a claim (Rule 13(1)(b)).
-5. Facts: the insurer admitted Rs {inr(a['insurer_admitted'])} of a bill of Rs {inr(a['billed'])} and paid Rs {inr(a['insurer_paid'])} after the co-payment, by its settlement letter dated {ref('letter_date')}. {facts5}
+To: The Insurance Ombudsman, [office for the policyholder's area]
+Re: Complaint against {ref('insurer')}
 
+1. Complainant: [full name, postal address, telephone, mobile, email]. Relationship to the insured person ({ref('insured')}): [e.g. self, daughter].
+2. Insurance company: {ref('insurer')}, [office address, and the division or branch that settled the claim].
+3. Policy number: {ref('policy_no')} (policy wording UIN {facts.uin}); claim number {ref('claim_no')}; hospitalisation {ref('admitted')} to {ref('discharged')}.
+4. Subject matter and brief details: partial repudiation of a health claim (Rule 13(1)(b)). The insurer admitted Rs {inr(a['insurer_admitted'])} of a bill of Rs {inr(a['billed'])} and paid Rs {inr(a['insurer_paid'])} after the co-payment, by its settlement letter dated {ref('letter_date')}. {facts5}
 {_cite(result, True).strip()}
 
-6. Nature and extent of loss: {loss}
-7. Relief sought: direct the insurer to pay Rs {inr(a['recoverable_from_insurer'])}, with interest as the regulations allow for delay.
-8. Grievance to the insurer: {('made on ' + sent.strftime('%d %B %Y') + '; copy attached') if sent else '[date; copy attached]'}. Insurer's reply: [none / date and copy].
-9. Declaration: the same matter is not pending before, and has not been decided by, any court, consumer forum or arbitrator.
+5. Date the complaint was first made to the insurer: {sent.strftime('%d %B %Y') if sent else '[date]'} (copy of the grievance letter enclosed).
+6. Date of the insurer's reply: {reply}
+7. Proceedings elsewhere: none. The same matter is not pending before, settled by, or earlier decided by any court, consumer forum or arbitrator.
+8. Nature and extent of monetary loss: {loss}
+9. Relief sought: direct the insurer to pay Rs {inr(a['recoverable_from_insurer'])}, with interest as the regulations allow for delay.
+10. Representation against the repudiation: (a) a grievance was made to the insurer's grievance redressal officer {('on ' + sent.strftime('%d %B %Y')) if sent else '[date]'}; outcome: {('reply enclosed' if replied else 'no reply')}. (b) Not applicable.
+11. Declaration: (a) the information above is true to the best of my knowledge; (b) the complaint was lodged with the insurer on {sent.strftime('%d %B %Y') if sent else '[date]'}, and {('its reply is not acceptable to me' if replied else ('it did not reply within one month' if sent and today >= sent + timedelta(days=wait) else 'it has not replied [confirm on the day you file that a month has passed with no reply]'))}; (c) not more than one year has passed since the insurer's final letter; (d) no court, consumer forum or arbitrator proceedings on the same subject are pending, settled or were held earlier; (e) the matter has not been decided earlier by any Insurance Ombudsman office.
+12. Enclosures: (1) the grievance letter to the insurer, (2) the insurer's reply, if any, (3) any reminder; also the policy schedule, the settlement letter, the final hospital bill, the pharmacy bill and the discharge summary.
 
-Attachments: policy schedule, settlement letter, final hospital bill, pharmacy bill, discharge summary, grievance letter and any reply.
+Health / mediclaim section: is the policy fresh or ported? [fresh / ported]. If ported: date of porting, previous insurer, previous policy number, its start date and sum insured.
+
+Consent (second page of the form): I consent to the Insurance Ombudsman acting as mediator between me and the insurer and making a recommendation (Rule 13(2)). Hearing by audio or video: [yes / no].
 
 [Signature of the complainant]          Date: [ ]
 
-(Draft prepared by Haq for the policyholder to check and sign. Haq does not file it.)"""
+(Draft prepared by Haq, in the order of the official form, for the complainant to check, copy into Annexure VI-A and sign. Haq does not file it.)"""
 
 
 def save(result: dict, out_root: Path | None = None) -> Path:

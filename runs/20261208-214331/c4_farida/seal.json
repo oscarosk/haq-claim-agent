@@ -1,6 +1,6 @@
 {
   "case": "c4_farida",
-  "sealed_at": "2026-12-08T21:41:00+0000",
+  "sealed_at": "2026-12-08T21:43:31+0000",
   "inputs": {
     "discharge_summary.pdf": "a4d5498780bac7a31019a124d986a3c871ae2db4ffb3ae2d52e6a8dee0d22bd3",
     "hospital_bill_photo.jpg": "a09685e30c36c088203c07cab65c4dd67adc86913ff5c6b55a7f7a00454e044d",
@@ -8,9 +8,9 @@
     "settlement_letter.pdf": "0b095e0ee395c2d9af1361bbf85c6369f6f79fb1557b88d542c891c17c96101b"
   },
   "outputs": {
-    "result.json": "55d5f893591391509ed9cffb2704c9b810f2b47e83d7750e00489a31510450e4",
+    "result.json": "099e5c5c078004b74ce4d175cde54175bdc2d3f69b0da16dbcc7e199178abcfe",
     "grievance_draft.md": "d614b4996acbbc7f7ce48a63c23eb8352ab2b9f89e446f605d93a1e40332b788",
-    "ombudsman_draft.md": "0a7588e97ae45b137d5e99aa0ac7c79b92fb4340f7b57ef88577c70dc6651c42"
+    "ombudsman_draft.md": "2ccc4fb21f81ecf378874d6683b3422cec37b39696a8f4ecebc7fcfeaa33c93b"
   },
-  "signature": "sN40iMRcW7VrwOcXI5GjRiABD+0O8NkCwzoEgyiHKe+4YSTY35C6JMT81BeYscmEE/NLot58xL0nRqA7ONZbDw=="
+  "signature": "vFiZrmsLN6RNsgwActY3p5AxkEsV7SLNngLAqwinY5Vy4SUdRxCDUZGnje+qxkOtupaPFBEw/oEui1xQ9rENCQ=="
 }
