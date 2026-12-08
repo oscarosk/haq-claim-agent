@@ -43,6 +43,8 @@ def seal(out_dir: Path, inputs: list[Path]) -> dict:
 
 def verify(out_dir: Path, inputs_dir: Path | None = None) -> list[str]:
     """Empty list = intact and signed by Haq's key. Otherwise, what failed."""
+    if not (out_dir / "seal.json").exists():
+        return [f"no seal.json in {out_dir} (runs made before sealing was added have none)"]
     m = json.loads((out_dir / "seal.json").read_text())
     bad = [f"{n} changed" for n, h in m["outputs"].items() if not (out_dir / n).exists() or _sha(out_dir / n) != h]
     if inputs_dir:

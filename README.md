@@ -242,7 +242,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 
 ```bash
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
-pip install -e ".[llm]"
+pip install -e ".[llm,dev]"
 python -m haq.demo                 # all five cases, writes runs/<timestamp>/
 python -m pytest tests             # 65 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
