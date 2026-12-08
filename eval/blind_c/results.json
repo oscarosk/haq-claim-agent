@@ -127,7 +127,9 @@
      ]
     }
    ],
-   "questions": [],
+   "questions": [
+    "The pharmacy bill photo could not be read reliably (its rows do not add up); medicine prices were not checked. A clearer photo would let Haq check them"
+   ],
    "policy": {
     "uin": "GODHLIP24179V022324",
     "sum_insured": 100000,
@@ -639,7 +641,9 @@
      ]
     }
    ],
-   "questions": [],
+   "questions": [
+    "The pharmacy bill photo could not be read reliably (its rows do not add up); medicine prices were not checked. A clearer photo would let Haq check them"
+   ],
    "policy": {
     "uin": "GODHLIP24179V022324",
     "sum_insured": 1000000,
@@ -658,11 +662,8 @@
     "hospital_bill_photo.jpg": {
      "first": "zai-org/GLM-OCR",
      "rows_sum": 323040,
-     "total": 118000,
-     "ok": false,
-     "fallback": "lightonai/LightOnOCR-3-4B",
-     "fallback_ok": false,
-     "fallback_rows_sum": 323040
+     "total": 323040,
+     "ok": true
     },
     "pharmacy_bill_photo.jpg": {
      "first": "zai-org/GLM-OCR",

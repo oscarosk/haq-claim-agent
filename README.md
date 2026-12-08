@@ -19,8 +19,9 @@ Every number links to the file it comes from.
 
 | What we measured | Result | Evidence |
 |---|---|---|
-| Blind claims written by agents that never saw the code | **16/20 exact to the rupee**, 2 more within ₹1 | [set B](eval/blind/RESULTS.md) · [set C](eval/blind_c/RESULTS.md) |
-| Messy phone photos (tilt, shadow, dim, blur, sideways, letter photographed) | **30/30 exact**, every bill line read | [eval/photos](eval/photos/RESULTS.md) |
+| Blind claims written by agents that never saw the code | **16/20 exact to the rupee** (95% CI 58–92%), 2 more within ₹1 | [set B](eval/blind/RESULTS.md) · [set C](eval/blind_c/RESULTS.md) |
+| Messy phone photos (tilt, shadow, dim, blur, sideways, letter photographed) | **30/30 exact** (95% CI 89–100%), every bill line read | [eval/photos](eval/photos/RESULTS.md) |
+| What SIE adds, on the same 55 claims | Haq **51/55 exact**. With SIE's matching swapped for fuzzy matching: 17/55, and complaints sent in 10 claims where the insurer was right. With no SIE at all (Tesseract): no bill could be read, so all 55 asked for a clearer photo | [eval/no_sie](eval/no_sie/RESULTS.md) |
 | Photos too blurry to read | **0 wrong amounts**: Haq stops and asks for a clearer photo | [stress ladder](eval/photos/RESULTS.md#where-reading-breaks-and-what-haq-does-then) |
 | Random claims against the money rules' invariants | **2,500 claims, 0 violations** (never negative, never claims an overpaid or non-payable line, order-independent) | [tests/test_invariants.py](tests/test_invariants.py) |
 | Same bills under two real policy wordings | **10/10** | [eval/wordings](eval/wordings/RESULTS.md) |
@@ -80,6 +81,20 @@ The reply goes out in Hindi only after three checks: every number must survive t
 - IRDAI's chairman has said that while the number of health claims settled is high, the amount settled is sometimes lower than expected, and that the regulator is watching it closely ([Business Standard](https://www.business-standard.com/amp/industry/news/irdai-flags-gaps-in-health-insurance-claim-settlement-ajay-seth-125111101040_1.html)).
 - 53,102 complaints reached the Insurance Ombudsman in 2024–25 ([Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/3015516/1/AS20_AaaDVE.pdf)), and health insurance rose from 39% to 61% of all insurance complaints between FY20 and FY25 ([Business Standard](https://bsppd.business-standard.com/finance/insurance/datanomics-insurance-plaints-double-in-six-years-driven-by-health-126060900002_1.html)).
 - The Ombudsman is free and binding, but a family has to know which clause was misapplied, by how much, and when it is allowed to go there. That is the work Haq does.
+
+## How Haq meets the Track 1 brief
+
+| The brief asks for | Where it is in Haq |
+|---|---|
+| Use SIE for the model work | 9 models on SIE, 8 in the product and 1 for evaluation ([table](#sie-models-used-and-where)); every call is logged with its credits ([`haq/sie.py`](haq/sie.py)); [what SIE adds](eval/no_sie/RESULTS.md), measured against Tesseract and fuzzy matching |
+| Read at least three input formats and two languages | Bill photos (GLM-OCR, LightOnOCR fallback), PDFs (docling), voice notes (Whisper, two passes) and text; Hindi, Hinglish and English in, replies in 12 Indian languages ([`haq/read.py`](haq/read.py), [`haq/messages.py`](haq/messages.py)) |
+| Decide from the workflow's rules and history, and explain why | Rules read from the policy wording and quoted word for word ([`haq/policy_text.py`](haq/policy_text.py)); every rupee in plain Python ([`haq/rules.py`](haq/rules.py)); every line carries its reason and clause; real Ombudsman awards cited ([`haq/precedent.py`](haq/precedent.py)) |
+| Reply in the other person's language, with a guard model on every message, and money waiting for a person | Each reply passes a number check, a back-translation check and Qwen3Guard; nothing is sent until the family or advisor approves; the Ombudsman step waits for the 30-day rule |
+| Structured JSON along with the messages | `result.json` for every case ([`runs/`](runs/)), sealed with a signature anyone can verify ([`haq/seal.py`](haq/seal.py)) |
+| Five cases across three formats and two languages | [The five cases](#the-five-cases-demo-requirements), all exact to the rupee |
+| One messy reference matched correctly | Case 1: "अटेंडेंट खाना" and "किट" in a voice note matched to IRDAI non-payable items ([matching eval](eval/matching/RESULTS.md): 0 costly errors in 62 lines) |
+| One unclear case where it asks instead of guessing | Case 1: an unclear voice reference fits two deductions, so Haq asks which; case 5: a merged row, so Haq asks the insurer for the breakup; any photo too blurry to read |
+| One case held back by a rule | Case 1: the family asks to go to the Ombudsman, and the 30-day rule holds it until 25 December |
 
 ## The five cases (demo requirements)
 
@@ -177,6 +192,7 @@ Every model below is served by [SIE](https://github.com/superlinked/sie) Serverl
 | Reply in Hindi, and back-translation check | `tencent/Hy-MT2-1.8B` | `chat_completions` | [`haq/messages.py`](haq/messages.py) | 1,712 |
 | Meaning check of the back-translation | `BAAI/bge-m3` | `encode` | `back_similarity` | ~0 |
 | Guard on every outgoing message | `Qwen/Qwen3Guard-Gen-4B` | `chat_completions` | `guard` | 31 |
+| Real Ombudsman awards cited in the letters | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B` | `encode`, `score` | [`haq/precedent.py`](haq/precedent.py) | ~0 for bge-m3, plus one rerank |
 | Ombudsman precedents (evaluation) | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B`; `Qwen/Qwen3.8-27B-FP8` | `encode`, `score`, `chat_completions` | [`eval/ombudsman/predict.py`](eval/ombudsman/predict.py) | 6,416 for 118 awards |
 
 Case 1 with all seven voice notes costs about 2,800 credits cold, most of it Hindi translation. Credits per step are from a live run with the cache off.
@@ -222,6 +238,14 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 - **Insurance Samadhan** (and its Polifyx app) is the closest. It is a grievance-redressal service that takes up complaints, including 3,744 short-settlement or deduction complaints in its health register as of 24 November 2026 ([Mediainfoline](https://www.mediainfoline.com/health/health-insurance-made-up-64-5-of-complaints-at-insurance-samadhan-court-route-takes-close-to-3-years)). It is human-led and service-priced. Haq does the line-by-line audit and the first letter in minutes, in the family's language, for an advisor or the family to send.
 - In this hackathon, **ClaimSathi** (Mohak-Singhal/claimsathi) helps prepare a health claim *before* it is filed: documents, amounts, missing information. Haq starts where that ends, *after* the insurer has paid less: it audits each deduction against the wording, works out what is owed, and drafts the grievance and escalation.
 - Policy-comparison and claim-assistance desks at brokers (for example Policybazaar's claim assistance) help with the insurer relationship, but they do not audit each deduction against the wording.
+
+## Privacy (health data)
+
+Hospital bills and discharge summaries are health data, and India's Digital Personal Data Protection Act, 2023 applies to them.
+- **What leaves the machine:** the documents and voice notes go to SIE Serverless to be read, and drafts go to SIE to be translated and checked. No other service sees them. Sending anything to the insurer is the family's or advisor's act, after approval.
+- **What Haq keeps:** each run's results stay in the folder it writes to (`runs/`), on the machine that ran it. Nothing goes to a database.
+- **The live demo keeps nothing of yours.** Your uploads are copied to a temporary folder that is deleted when the run ends. Gradio's own copies are removed within ten minutes. No model response about your documents is written to the server's cache ([`sie.WRITE_CACHE`](haq/sie.py), with a [test](tests/test_privacy.py)). Only the sample claims are cached.
+- **The Ombudsman awards in the repo are public documents with names removed** ([`redact.py`](eval/ombudsman/redact.py)). Earlier commits still hold the unredacted file, as noted under Limitations.
 
 ## Limitations (honest)
 

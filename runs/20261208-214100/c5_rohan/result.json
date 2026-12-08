@@ -177,6 +177,21 @@
    "clause": "Proportionate deductions will not apply in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category.",
    "ask": "Ask the hospital whether it charges the same for every room category (no differential billing). If it does, the policy says no proportionate deduction applies."
   },
+  "lowest_room_question": {
+   "ask": "Ask the hospital, in writing, whether a room at or below the policy's limit of Rs 5,000 a day was available when the patient was admitted. If none was, keep its letter: where the hospital's cheapest room cost more than the entitlement, the Insurance Ombudsman has held the proportionate cut unjustified, or allowed expenses at the cheapest room's rate instead of the policy's.",
+   "cites": [
+    {
+     "case_no": "GI/NIA/486/11",
+     "award_date": "26.12.2012",
+     "quote": "lowest room available in the hospital was for Rs.4,000 per day therefore deductions with reference to the room rent in respect of certain charges do not appear to be justified"
+    },
+    {
+     "case_no": "GI/90/IFFCO/11",
+     "award_date": "24.2.2012",
+     "quote": "the insured is entitled to the reimbursement of the expenses relating to the minimum room rent payable to the insured at the rate of Rs. 1000 per day"
+    }
+   ]
+  },
   "lines": [
    {
     "line_id": "L1",

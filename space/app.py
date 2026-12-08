@@ -152,6 +152,10 @@ def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
         f"<td class='n'><span class='paid'>{'not shown' if l['insurer_paid'] is None else _indian(l['insurer_paid'])}</span></td><td>{_note(l, r)}</td></tr>"
         for l in a["lines"])
     qs = "".join(f"<p class='q'><b>Asked before claiming:</b> {E(q)}</p>" for q in a.get("questions") or [])
+    lr = a.get("lowest_room_question")
+    if lr:
+        qs += (f"<p class='q'><b>Also ask the hospital:</b> {E(lr['ask'])} "
+               + "; ".join(f"Case No. {E(x['case_no'])} ({E(x['award_date'])}): “{E(x['quote'])}”" for x in lr["cites"]) + "</p>")
     summary = (f"<div class='haq'><div class='sub'>Owed to the family</div><div class='owed'>{_indian(a['recoverable_from_insurer'])}</div>"
                f"<div class='sub'>Insurer admitted {_indian(a['insurer_admitted'])}, less {a['copay']['policy_pct']:g}% co-payment "
                f"{_indian(a['copay']['insurer_deducted'] or 0)}, paid {_indian(a['insurer_paid'])} of a {_indian(a['billed'])} bill. "
@@ -203,11 +207,14 @@ def run(bill, pharmacy, letter_file, voice, language, request: gr.Request):
             vn = [v]
         sie.LEDGER.calls.clear()
         t = time.time()
+        sie.WRITE_CACHE = False   # someone's own medical documents: no model response about them is kept on disk
         try:
             r = run_case(case, WORDING, date.today(), family_lang="hi" if language.startswith("H") else "en", voice_notes=vn)
         except ValueError as e:
             raise gr.Error(f"Haq could not read these documents: {e}. It expects a hospital bill with Particulars and Amount "
                            f"columns and a settlement letter with Head / Claimed / Approved columns, like the samples.")
+        finally:
+            sie.WRITE_CACHE = True
         return render(r, time.time() - t)
 
 
@@ -236,7 +243,9 @@ def files_of(name):
     return [str(d / f) for f in ("hospital_bill_photo.jpg", "pharmacy_bill_photo.jpg", "settlement_letter.pdf", "discharge_summary.pdf")]
 
 
-with gr.Blocks(title="Haq: check a health-insurance settlement") as demo:
+# Uploaded files are deleted from Gradio's temp folder within ten minutes (they are copied to a temporary folder for the
+# run, which is removed when the run ends).
+with gr.Blocks(title="Haq: check a health-insurance settlement", delete_cache=(600, 600)) as demo:
     gr.Markdown("# Haq <span lang='hi'>हक़</span>\nCheck a health-insurance short settlement against the policy, live on Superlinked SIE. "
                 "The policy is Go Digit's Arogya Sanjeevani wording (UIN GODHLIP24179V022324). Sample claims are synthetic. "
                 "Nothing is sent to anyone. [Code](https://github.com/oscarosk/haq-claim-agent) · "

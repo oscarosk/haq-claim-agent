@@ -1,6 +1,6 @@
 {
   "case": "c3_suresh",
-  "sealed_at": "2026-12-08T20:40:31+0000",
+  "sealed_at": "2026-12-08T21:41:00+0000",
   "inputs": {
     "discharge_summary.pdf": "298d4bd75d19cae749d018a69b91247a0e35a7bf32627274bf659b0d3a7cc060",
     "hospital_bill_photo.jpg": "183fd4dd8a18b7249e9e2caead1ded2d6292c2e56449597af7c0264017f58698",
@@ -8,7 +8,7 @@
     "settlement_letter.pdf": "9d08e6790d1b539ff91bd7b4aacec654a3f1b963ec66c9d33324be55f37c6af0"
   },
   "outputs": {
-    "result.json": "3d3bd0c37ce0d76ec3e52c83b351bd2fb8f3cb35545a5a5535e9556f18b0c4da"
+    "result.json": "32e54566842a677bb7e6a0152a9b98e3ced8006c29dc4243c679a7faae31d739"
   },
-  "signature": "BQh0DaDboILO4PhjDGpjuajuIaxA6+OLc8TFGwBJSpWDlXTT7+DVCRlFlKM4tujiirNV++Bb1ZNJ5sjCeaZUBw=="
+  "signature": "L9anrRfxzvzNAFi8hahZkDX8b7EazGdpz0E7CwGwvH3+LNAWGJTynWUGUpGW7QxyMWRnH9B7qIYYguPVcgVeAw=="
 }

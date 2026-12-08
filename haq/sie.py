@@ -109,6 +109,9 @@ def _key(op: str, model: str, args: Any, kwargs: Any) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
+WRITE_CACHE = True   # the live app turns this off while it runs someone's own documents, so nothing of theirs is kept
+
+
 def call(op: str, model: str, *args: Any, use_cache: bool = True, **kwargs: Any) -> Any:
     """Run one SIE operation (encode, score, extract, generate, chat_completions) and log it.
 
@@ -136,7 +139,7 @@ def call(op: str, model: str, *args: Any, use_cache: bool = True, **kwargs: Any)
         raise
     credits = _credits(r) if isinstance(r, dict) else None
     LEDGER.add(Call(model, op, round(time.time() - t, 2), credits, True))
-    if use_cache:
+    if use_cache and WRITE_CACHE:
         CACHE.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps({"op": op, "model": model, "credits": credits, "response": r}, ensure_ascii=False))
     return r

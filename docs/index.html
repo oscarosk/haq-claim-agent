@@ -396,6 +396,7 @@ function rail(c){
         <dt>Less the ${a.copay.policy_pct}% co-payment</dt><dd>− ${bare(a.short_paid_before_copay - a.recoverable_from_insurer)}</dd></dl>`:""}
       ${c.precedents&&c.precedents.stats?`<p style="font-size:13.5px;color:var(--graphite);margin:12px 0 0">In ${c.precedents.stats.family_got_money} of ${c.precedents.stats.decided} published Ombudsman awards on room-rent deductions, the insurer was told to pay. Two are cited in the letter.</p>`:""}
       ${a.if_no_room_category_billing?`<p style="font-size:13.5px;color:var(--amber);margin:12px 0 0"><b>Also ask the hospital:</b> if it charges the same for every room category, the policy forbids the proportionate cut and ${inr(a.if_no_room_category_billing.recoverable)} would be due.</p>`:""}
+      ${a.lowest_room_question?`<p style="font-size:13.5px;color:var(--amber);margin:8px 0 0"><b>And ask:</b> was a room within the ${inr(c.policy.room_limit_per_day)}-a-day limit available? Where the cheapest room cost more, the Ombudsman has refused or reduced the proportionate cut (${a.lowest_room_question.cites.map(x=>"Case No. "+esc(x.case_no)+", "+esc(x.award_date)).join("; ")}).</p>`:""}
       <div class="next">${s.f==="approval"?`<button class="btn primary" data-tab="letter">Review the letter</button>`:s.f==="waiting"?`<button class="btn" data-tab="timeline">See the deadlines</button>`:`<button class="btn" data-tab="conversation">See the message to the family</button>`}</div></div>
     <h4>Checked before anything goes out</h4>
     <ul><li>Every rupee worked out in code from the policy wording</li><li>Clauses quoted word for word</li><li>Hindi replies keep every number</li><li>Meaning checked by translating back</li><li>A safety model reads every message</li><li>You approve each message and letter</li></ul>
@@ -445,7 +446,7 @@ function md(src){
 }
 function proof(){
   const E = D.evals || {};
-  const order = [["eval/photos/RESULTS.md","Messy phone photos"],["eval/blind_c/RESULTS.md","Blind set C: ten harder claims we did not write"],["eval/blind/RESULTS.md","Blind set B: ten claims we did not write"],["eval/wordings/RESULTS.md","Same bills, two real policy wordings"],["eval/cases/RESULTS.md","The same claims, done three ways"],["eval/reading/RESULTS.md","Reading the documents"],["eval/matching/RESULTS.md","Bill lines to the IRDAI non-payable list"],
+  const order = [["eval/no_sie/RESULTS.md","What SIE adds"],["eval/photos/RESULTS.md","Messy phone photos"],["eval/blind_c/RESULTS.md","Blind set C: ten harder claims we did not write"],["eval/blind/RESULTS.md","Blind set B: ten claims we did not write"],["eval/wordings/RESULTS.md","Same bills, two real policy wordings"],["eval/cases/RESULTS.md","The same claims, done three ways"],["eval/reading/RESULTS.md","Reading the documents"],["eval/matching/RESULTS.md","Bill lines to the IRDAI non-payable list"],
     ["eval/bakeoff/RESULTS.md","Which model for each step"],["eval/redteam/RESULTS.md","Red-team of outgoing messages"],["eval/ombudsman/RESULTS.md","118 real Insurance Ombudsman awards"]];
   $("#app").innerHTML = `<div class="proof"><h1>How we know it works</h1>
     <p class="lede">Every figure on this page is measured and copied from the results files in the repository. Where something did not work, the page says so.</p>

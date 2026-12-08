@@ -1,0 +1,442 @@
+[
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "demo cases",
+  "claim": "cases/c1_kavita",
+  "expected": 11495,
+  "got": 13015,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "demo cases",
+  "claim": "cases/c2_meena",
+  "expected": 9183,
+  "got": 10703,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "demo cases",
+  "claim": "cases/c3_suresh",
+  "expected": 0,
+  "got": 1140,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "demo cases",
+  "claim": "cases/c4_farida",
+  "expected": 18881,
+  "got": 18881,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "demo cases",
+  "claim": "cases/c5_rohan",
+  "expected": 2216,
+  "got": 2786,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b01_anita",
+  "expected": 4845,
+  "got": 4845,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b02_ramesh",
+  "expected": 18050,
+  "got": 18050,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b03_kamala",
+  "expected": 0,
+  "got": 1995,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b04_suresh",
+  "expected": 6080,
+  "got": 912,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b05_farida",
+  "expected": 12825,
+  "got": 12825,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b06_gopal",
+  "expected": 1520,
+  "got": 1520,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b07_joseph",
+  "expected": 0,
+  "got": 1330,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b08_meera",
+  "expected": 1900,
+  "got": 2508,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b09_harish",
+  "expected": 6460,
+  "got": 7077,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind/b10_vikram",
+  "expected": 4750,
+  "got": 6175,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b11_meenakshi",
+  "expected": 0,
+  "got": 1121,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b12_harpreet",
+  "expected": 23342,
+  "got": 23342,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b13_lalitha",
+  "expected": 5700,
+  "got": 5700,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b14_rajesh",
+  "expected": 45421,
+  "got": 45421,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b15_farida",
+  "expected": 3918,
+  "got": 4924,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b16_suresh",
+  "expected": 2380,
+  "got": 2380,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b17_kavya",
+  "expected": 4037,
+  "got": 6184,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b18_gopal",
+  "expected": 0,
+  "got": 0,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b19_anjali",
+  "expected": 3467,
+  "got": 3466,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "blind claims",
+  "claim": "blind_c/b20_thomas",
+  "expected": 13775,
+  "got": 13775,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c1_kavita",
+  "expected": 11495,
+  "got": 13015,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c2_meena",
+  "expected": 9183,
+  "got": 10703,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c3_suresh",
+  "expected": 0,
+  "got": 1140,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c4_farida",
+  "expected": 18881,
+  "got": 18881,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c5_rohan",
+  "expected": 2216,
+  "got": 2786,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c1_kavita",
+  "expected": 11495,
+  "got": 13015,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c2_meena",
+  "expected": 9183,
+  "got": 10703,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c3_suresh",
+  "expected": 0,
+  "got": 1140,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c4_farida",
+  "expected": 18881,
+  "got": 18881,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c5_rohan",
+  "expected": 2216,
+  "got": 2786,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c1_kavita",
+  "expected": 11495,
+  "got": 13015,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c2_meena",
+  "expected": 9183,
+  "got": 10703,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c3_suresh",
+  "expected": 0,
+  "got": 1140,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c4_farida",
+  "expected": 18881,
+  "got": 18881,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c5_rohan",
+  "expected": 2216,
+  "got": 2786,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "sideways/c1_kavita",
+  "expected": 11495,
+  "got": 13015,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "sideways/c2_meena",
+  "expected": 9183,
+  "got": 10703,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "sideways/c3_suresh",
+  "expected": 0,
+  "got": 1140,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "sideways/c4_farida",
+  "expected": 18881,
+  "got": 18881,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "sideways/c5_rohan",
+  "expected": 2216,
+  "got": 2786,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed/c1_kavita",
+  "expected": 11495,
+  "got": 13015,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed/c2_meena",
+  "expected": 9183,
+  "got": 10703,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed/c3_suresh",
+  "expected": 0,
+  "got": 1140,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed/c4_farida",
+  "expected": 18881,
+  "got": 18881,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed/c5_rohan",
+  "expected": 2216,
+  "got": 2786,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c1_kavita",
+  "expected": 11495,
+  "got": 13015,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c2_meena",
+  "expected": 9183,
+  "got": 10703,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c3_suresh",
+  "expected": 0,
+  "got": 1140,
+  "outcome": "wrong amount"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c4_farida",
+  "expected": 18881,
+  "got": 18881,
+  "outcome": "exact"
+ },
+ {
+  "arm": "sie_reading_fuzzy_matching",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c5_rohan",
+  "expected": 2216,
+  "got": 2786,
+  "outcome": "wrong amount"
+ }
+]

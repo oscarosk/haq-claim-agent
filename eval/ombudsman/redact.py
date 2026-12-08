@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 HERE = Path(__file__).parent
-HON = r"(?:Shri|Smt|Sri|Smt\.|Mr|Mrs|Ms|Miss|Dr|Kum|Master|Late|Mast|SHRI|SMT|SRI|MR|MRS|MS|MISS|DR|KUM)\.?"
+HON = r"(?:Shri|Smt|Sri|Smt\.|Sh|Mr|Mrs|Ms|Miss|Dr|Kum|Kumari|Master|Late|Mast|Sushri|Km|SHRI|SMT|SRI|SH|MR|MRS|MS|MISS|DR|KUM)\.?"
 NAME = re.compile(rf"\b({HON})\s+(?!\[name\])(?:(?!V/?[Ss]\b)[A-Z][A-Za-z]*\.?\s*){{1,4}}")
 CASE_OF = re.compile(r"(Case of\s+)(?!\[name\])[A-Z][A-Za-z.\s]{2,60}?(\s+V/?[Ss]\.?\s)")
 VS = re.compile(r"^(\s*)([A-Z][A-Za-z.\s]{2,60}?)(\s+V[Ss]\.?\s)", re.M)

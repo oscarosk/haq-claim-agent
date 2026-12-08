@@ -71,7 +71,7 @@ def main() -> None:
     voice.mkdir(exist_ok=True)
     for mp3 in (ROOT / "data" / "voice").glob("*.mp3"):
         shutil.copy(mp3, voice / mp3.name)
-    for name in ("eval/photos/RESULTS.md", "eval/blind_c/RESULTS.md", "eval/blind/RESULTS.md", "eval/wordings/RESULTS.md", "eval/cases/RESULTS.md", "eval/ombudsman/RESULTS.md", "eval/redteam/RESULTS.md", "eval/matching/RESULTS.md", "eval/reading/RESULTS.md", "eval/bakeoff/RESULTS.md"):
+    for name in ("eval/no_sie/RESULTS.md", "eval/photos/RESULTS.md", "eval/blind_c/RESULTS.md", "eval/blind/RESULTS.md", "eval/wordings/RESULTS.md", "eval/cases/RESULTS.md", "eval/ombudsman/RESULTS.md", "eval/redteam/RESULTS.md", "eval/matching/RESULTS.md", "eval/reading/RESULTS.md", "eval/bakeoff/RESULTS.md"):
         p = ROOT / name
         if p.exists():
             data.setdefault("evals", {})[name] = p.read_text()

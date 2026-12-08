@@ -168,6 +168,7 @@
   "recoverable_from_insurer": 9183,
   "proportion": null,
   "if_no_room_category_billing": null,
+  "lowest_room_question": null,
   "lines": [
    {
     "line_id": "L1",

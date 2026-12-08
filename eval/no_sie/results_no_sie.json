@@ -1,0 +1,442 @@
+[
+ {
+  "arm": "no_sie",
+  "group": "demo cases",
+  "claim": "cases/c1_kavita",
+  "expected": 11495,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "demo cases",
+  "claim": "cases/c2_meena",
+  "expected": 9183,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "demo cases",
+  "claim": "cases/c3_suresh",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "demo cases",
+  "claim": "cases/c4_farida",
+  "expected": 18881,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "demo cases",
+  "claim": "cases/c5_rohan",
+  "expected": 2216,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b01_anita",
+  "expected": 4845,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b02_ramesh",
+  "expected": 18050,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b03_kamala",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b04_suresh",
+  "expected": 6080,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b05_farida",
+  "expected": 12825,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b06_gopal",
+  "expected": 1520,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b07_joseph",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b08_meera",
+  "expected": 1900,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b09_harish",
+  "expected": 6460,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind/b10_vikram",
+  "expected": 4750,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b11_meenakshi",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b12_harpreet",
+  "expected": 23342,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b13_lalitha",
+  "expected": 5700,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b14_rajesh",
+  "expected": 45421,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b15_farida",
+  "expected": 3918,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b16_suresh",
+  "expected": 2380,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b17_kavya",
+  "expected": 4037,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b18_gopal",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b19_anjali",
+  "expected": 3467,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "blind claims",
+  "claim": "blind_c/b20_thomas",
+  "expected": 13775,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c1_kavita",
+  "expected": 11495,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c2_meena",
+  "expected": 9183,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c3_suresh",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c4_farida",
+  "expected": 18881,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "tilted_with_shadow/c5_rohan",
+  "expected": 2216,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c1_kavita",
+  "expected": 11495,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c2_meena",
+  "expected": 9183,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c3_suresh",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c4_farida",
+  "expected": 18881,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "dim_and_grainy/c5_rohan",
+  "expected": 2216,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c1_kavita",
+  "expected": 11495,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c2_meena",
+  "expected": 9183,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c3_suresh",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c4_farida",
+  "expected": 18881,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "blurry_and_compressed/c5_rohan",
+  "expected": 2216,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "sideways/c1_kavita",
+  "expected": 11495,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "sideways/c2_meena",
+  "expected": 9183,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "sideways/c3_suresh",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "sideways/c4_farida",
+  "expected": 18881,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "sideways/c5_rohan",
+  "expected": 2216,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed/c1_kavita",
+  "expected": 11495,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed/c2_meena",
+  "expected": 9183,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed/c3_suresh",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed/c4_farida",
+  "expected": 18881,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed/c5_rohan",
+  "expected": 2216,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c1_kavita",
+  "expected": 11495,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c2_meena",
+  "expected": 9183,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c3_suresh",
+  "expected": 0,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c4_farida",
+  "expected": 18881,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ },
+ {
+  "arm": "no_sie",
+  "group": "messy photos",
+  "claim": "letter_photographed_sideways/c5_rohan",
+  "expected": 2216,
+  "got": null,
+  "outcome": "asked for a clearer photo"
+ }
+]

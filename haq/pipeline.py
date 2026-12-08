@@ -94,7 +94,12 @@ def _plain_rows(md: str, pattern: str) -> list[tuple]:
 
 def bill_total(md: str) -> int | None:
     """The bill's own Total line, used to check that the rows read add up."""
-    m = re.search(rf"\bTotal\b[^\d\n]*?({_NUM})", md, re.I)   # "Total | | | **11,000**", "<td>Total</td><td>1,58,000"
+    # The Total row: "Total 3,23,040", "| | **Total** | | **11,000** |", "<td>Total</td><td>1,58,000". Only a row whose first
+    # word is Total counts, so an item such as "Implant - Total knee prosthesis 1,18,000" is not taken for the bill's Total.
+    rows = re.findall(rf"^[\s|*#\d.]*(?:<t[dh][^>]*>\s*)?\**(?:(?:grand|net|bill)\s+)?Total\**\b[^\d\n]*?({_NUM})", md, re.I | re.M)
+    if rows:
+        return int(amount(rows[-1]))
+    m = re.search(rf"<t[dh][^>]*>\s*\**Total\**\s*</t[dh]>[^\d]*?({_NUM})", md, re.I)
     return int(amount(m.group(1))) if m else None
 
 
@@ -358,6 +363,20 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
             alt = {"recoverable": a2.recoverable, "extra": a2.recoverable - audit.recoverable, "clause": m.group(1) if m else None,
                    "ask": "Ask the hospital whether it charges the same for every room category (no differential billing). If it does, "
                           "the policy says no proportionate deduction applies."}
+    # A second question for the hospital, from real awards: if no room within the limit was available, Ombudsmen have held
+    # the proportionate cut unjustified. Haq cannot know from the documents, so it asks; it never adds this to the claim.
+    lowest_room = None
+    if audit.settlement.ratio is not None:
+        lowest_room = {
+            "ask": (f"Ask the hospital, in writing, whether a room at or below the policy's limit of Rs {inr(policy.room_limit_per_day)} a day was "
+                    f"available when the patient was admitted. If none was, keep its letter: where the hospital's cheapest room cost more than "
+                    f"the entitlement, the Insurance Ombudsman has held the proportionate cut unjustified, or allowed expenses at the cheapest "
+                    f"room's rate instead of the policy's."),
+            "cites": [{"case_no": "GI/NIA/486/11", "award_date": "26.12.2012",
+                       "quote": "lowest room available in the hospital was for Rs.4,000 per day therefore deductions with reference to the room rent in respect of certain charges do not appear to be justified"},
+                      {"case_no": "GI/90/IFFCO/11", "award_date": "24.2.2012",
+                       "quote": "the insured is entitled to the reimbursement of the expenses relating to the minimum room rent payable to the insured at the rate of Rs. 1000 per day"}],
+        }
     merged = merged_rows(bill_rows, settle_rows, pairs)
     if merged:
         covered = [bill_rows[i]["description"] for i in range(len(bill_rows)) if i not in pairs and any(bill_rows[i]["description"] in m for m in merged)]
@@ -410,7 +429,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         "audit": {"billed": billed_total, "insurer_admitted": admitted, "insurer_paid": paid_total,
                   "policy_payable": audit.settlement.total_payable, "short_paid_before_copay": audit.short_paid,
                   "copay": copay_check, "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
-                  "if_no_room_category_billing": alt,
+                  "if_no_room_category_billing": alt, "lowest_room_question": lowest_room,
                   "lines": _jsonable(audit.lines), "questions": audit.questions},
         "medicine_prices": {"possible_overcharge_by_hospital": overcharge, "lines": _jsonable(prices)},
         "voice": voice,
