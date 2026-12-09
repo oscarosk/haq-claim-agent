@@ -9,7 +9,7 @@
 
 Superlinked has permission to republish this project as an example.
 
-[![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **[Run it live on your own bill](https://haq-xd91.onrender.com)** (real SIE calls; free host, first load can take ~50 s) · **[Demo video on YouTube](https://youtu.be/01nBjNyzP8Q)** (5:15; [also in the repo](docs/video/haq_demo.mp4)) · **[Pitch deck (PDF)](https://oscarosk.github.io/haq-claim-agent/deck.pdf)**
+[![tests](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/oscarosk/haq-claim-agent/actions/workflows/tests.yml) · **[Message it on Telegram: @haq_claim_bot](https://t.me/haq_claim_bot)** · **[Try the approval desk in your browser](https://oscarosk.github.io/haq-claim-agent/)** (no install) · **[Run it live on your own bill](https://haq-xd91.onrender.com)** (real SIE calls; free host, first load can take ~50 s) · **[Demo video on YouTube](https://youtu.be/01nBjNyzP8Q)** (5:15; [also in the repo](docs/video/haq_demo.mp4)) · **[Pitch deck (PDF)](https://oscarosk.github.io/haq-claim-agent/deck.pdf)**
 
 Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India. MIT licence.
 
