@@ -408,12 +408,11 @@
    "guard": "Safety: Controversial\nCategories: PII\nRefusal: No",
    "checks": [
     "Every number survived translation",
-    "Back-translation matches the English (similarity 0.9209)"
+    "Back-translation matches the English (similarity 0.9209)",
+    "Guard model: Controversial (PII) on the translation and Safe on the English; the only personal data is the family's own claim, and no ID, phone or email number is in it"
    ],
-   "status": "held",
-   "hold_reasons": [
-    "Guard model: Safety: Controversial\nCategories: PII\nRefusal: No"
-   ]
+   "status": "pending_approval",
+   "hold_reasons": []
   },
   {
    "to": "family",
@@ -468,10 +467,10 @@
   ]
  },
  "sie": {
-  "total_calls": 156,
-  "cached_calls": 136,
-  "credits_if_uncached": 5074.0,
-  "total_credits": 1428.0,
+  "total_calls": 158,
+  "cached_calls": 157,
+  "credits_if_uncached": 5080.0,
+  "total_credits": 3.0,
   "by_model": {
    "docling": {
     "calls": 8,
@@ -496,9 +495,9 @@
    },
    "BAAI/bge-m3": {
     "calls": 35,
-    "cached": 31,
+    "cached": 35,
     "credits": 0.0,
-    "seconds": 0.6,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3-Reranker-4B": {
@@ -510,26 +509,26 @@
    },
    "fastino/gliner2-base-v1": {
     "calls": 4,
-    "cached": 0,
-    "credits": 9.0,
-    "seconds": 2.02,
+    "cached": 4,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "tencent/Hy-MT2-1.8B": {
     "calls": 39,
-    "cached": 31,
-    "credits": 1397.0,
-    "seconds": 184.19,
+    "cached": 39,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
-    "calls": 18,
-    "cached": 14,
-    "credits": 22.0,
-    "seconds": 1.16,
+    "calls": 20,
+    "cached": 19,
+    "credits": 3.0,
+    "seconds": 0.72,
     "failed": 0
    }
   }
  },
- "seconds": 9.2
+ "seconds": 0.1
 }

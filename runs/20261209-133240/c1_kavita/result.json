@@ -577,9 +577,9 @@
  },
  "sie": {
   "total_calls": 27,
-  "cached_calls": 22,
+  "cached_calls": 27,
   "credits_if_uncached": 866.0,
-  "total_credits": 362.0,
+  "total_credits": 0,
   "by_model": {
    "docling": {
     "calls": 2,
@@ -604,9 +604,9 @@
    },
    "BAAI/bge-m3": {
     "calls": 9,
-    "cached": 8,
+    "cached": 9,
     "credits": 0.0,
-    "seconds": 0.15,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3-Reranker-4B": {
@@ -618,26 +618,26 @@
    },
    "fastino/gliner2-base-v1": {
     "calls": 1,
-    "cached": 0,
-    "credits": 3.0,
-    "seconds": 0.73,
+    "cached": 1,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "tencent/Hy-MT2-1.8B": {
     "calls": 4,
-    "cached": 2,
-    "credits": 352.0,
-    "seconds": 159.44,
+    "cached": 4,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
     "calls": 2,
-    "cached": 1,
-    "credits": 7.0,
-    "seconds": 0.3,
+    "cached": 2,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    }
   }
  },
- "seconds": 163.2
+ "seconds": 0.4
 }

@@ -1,6 +1,6 @@
 {
   "case": "c8_lakshmi",
-  "sealed_at": "2026-12-09T11:12:08+0000",
+  "sealed_at": "2026-12-09T13:32:42+0000",
   "inputs": {
     "discharge_summary.pdf": "0c67e310e8bfcded85648f71d6b45e0fb5a3bc6c60ff315fe19dd4558e2c15ac",
     "hospital_bill_photo.jpg": "9d2565f89d591fcb4c79ef09e64c822ed50b18f30a52c2be8fa46e869af3f315",
@@ -8,9 +8,9 @@
     "settlement_letter.pdf": "42d860f25d74391b03e51f7296059ba1de1dbf10b4fdcba80ef22643a7330711"
   },
   "outputs": {
-    "result.json": "4adc0aad63e021c7f383a597cf1c464c960a1a1244d2178aadfb6fade9608ab4",
+    "result.json": "d16b1ee093c6bd95f943ed8476a780a6f8fd37fc5d43cc87320ae00bf6d5a013",
     "grievance_draft.md": "e0e97fca88c9251e676582cdfc8e72595d7c7e0f2b1f6767160052edfdfcc684",
     "ombudsman_draft.md": "577c83e395401e7cd64d1ff32dc46673ac40abd9113179b4490f157a7d74e58b"
   },
-  "signature": "KG9jqpEQCbBVbhcgdeqqmwrzXqibcaNB8q2ZGWAB2prgPpgzPzIgL12lTCjL7kViT6EpjHGlwbd7oKh9iTDxCw=="
+  "signature": "/9dNuwQbWVDZkuOW8caUhTH3TBSjvplSJxTzbMDlWhkjTCVYRTkOOag4W7okrPIhFlfsdjiIbCYiQItq28CkBg=="
 }

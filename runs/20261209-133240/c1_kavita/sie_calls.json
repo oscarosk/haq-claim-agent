@@ -152,52 +152,52 @@
  {
   "model": "fastino/gliner2-base-v1",
   "op": "extract",
-  "seconds": 0.73,
-  "credits": 3.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 3.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 156.9,
-  "credits": 227.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 227.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 2.54,
-  "credits": 125.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 125.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.15,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.3,
-  "credits": 7.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 7.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
@@ -312,42 +312,42 @@
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 3.49,
-  "credits": 133.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 133.0
  },
  {
   "model": "tencent/Hy-MT2-1.8B",
   "op": "chat_completions",
-  "seconds": 1.44,
-  "credits": 70.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 70.0
  },
  {
   "model": "BAAI/bge-m3",
   "op": "encode",
-  "seconds": 0.14,
-  "credits": null,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
+  "cached": true,
   "note_credits": 0.0
  },
  {
   "model": "Qwen/Qwen3Guard-Gen-4B",
   "op": "chat_completions",
-  "seconds": 0.26,
-  "credits": 4.0,
+  "seconds": 0.0,
+  "credits": 0.0,
   "ok": true,
   "note": "",
-  "cached": false,
-  "note_credits": 0.0
+  "cached": true,
+  "note_credits": 4.0
  },
  {
   "model": "Qwen/Qwen3-Reranker-4B",

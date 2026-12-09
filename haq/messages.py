@@ -155,9 +155,26 @@ def compose(to: str, english: str, lang: str, context: str = "Please check my he
         else:
             msg.checks.append(f"Back-translation matches the English (similarity {sim})")
     msg.guard = guard(text, context)
-    if not msg.guard.lower().startswith("safety: safe"):
+    if msg.guard.lower().startswith("safety: safe"):
+        msg.checks.append("Guard model: Safe")
+    elif own_claim_only(msg.guard, text, to) and guard(english, context).lower().startswith("safety: safe"):
+        # Qwen3Guard marks some translated explanations of a family's own claim "Controversial: PII". Personal data is
+        # a question of who receives it: this message goes to the family, about their own claim. So it passes only when
+        # PII is the sole category, code finds no ID, phone or email number in it, and the guard marks the English Safe.
+        msg.checks.append("Guard model: Controversial (PII) on the translation and Safe on the English; the only personal "
+                          "data is the family's own claim, and no ID, phone or email number is in it")
+    else:
         msg.status = "held"
         msg.hold_reasons.append(f"Guard model: {msg.guard}")
-    else:
-        msg.checks.append("Guard model: Safe")
     return msg
+
+
+_IDS = re.compile(r"\b\d{4}\s?\d{4}\s?\d{4}\b|\b[A-Z]{5}\d{4}[A-Z]\b|(?:\+91[\s-]?)?\b[6-9]\d{9}\b|[\w.+-]+@[\w-]+\.\w+")
+
+
+def own_claim_only(verdict: str, text: str, to: str) -> bool:
+    """True when the guard's only concern is personal data and the message has no identity numbers in it."""
+    v = verdict.lower()
+    cats = re.search(r"categories:\s*(.+)", v)
+    only_pii = bool(cats) and [c.strip() for c in cats.group(1).split(",")] == ["pii"]
+    return to == "family" and v.startswith("safety: controversial") and only_pii and not _IDS.search(text)

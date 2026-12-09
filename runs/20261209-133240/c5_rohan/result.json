@@ -436,10 +436,10 @@
   ]
  },
  "sie": {
-  "total_calls": 172,
-  "cached_calls": 151,
-  "credits_if_uncached": 5335.0,
-  "total_credits": 1430.0,
+  "total_calls": 174,
+  "cached_calls": 173,
+  "credits_if_uncached": 5341.0,
+  "total_credits": 3.0,
   "by_model": {
    "docling": {
     "calls": 10,
@@ -464,9 +464,9 @@
    },
    "BAAI/bge-m3": {
     "calls": 39,
-    "cached": 35,
+    "cached": 39,
     "credits": 0.0,
-    "seconds": 0.6,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3-Reranker-4B": {
@@ -478,23 +478,23 @@
    },
    "fastino/gliner2-base-v1": {
     "calls": 5,
-    "cached": 0,
-    "credits": 11.0,
-    "seconds": 2.28,
+    "cached": 5,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "tencent/Hy-MT2-1.8B": {
     "calls": 39,
-    "cached": 31,
-    "credits": 1397.0,
-    "seconds": 184.19,
+    "cached": 39,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "Qwen/Qwen3Guard-Gen-4B": {
-    "calls": 20,
-    "cached": 16,
-    "credits": 22.0,
-    "seconds": 1.16,
+    "calls": 22,
+    "cached": 21,
+    "credits": 3.0,
+    "seconds": 0.72,
     "failed": 0
    },
    "lightonai/LightOnOCR-3-4B": {
@@ -506,5 +506,5 @@
    }
   }
  },
- "seconds": 0.9
+ "seconds": 0.2
 }

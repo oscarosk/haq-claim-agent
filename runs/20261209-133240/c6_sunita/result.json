@@ -208,9 +208,9 @@
  },
  "sie": {
   "total_calls": 13,
-  "cached_calls": 12,
+  "cached_calls": 13,
   "credits_if_uncached": 594.0,
-  "total_credits": 2.0,
+  "total_credits": 0,
   "by_model": {
    "docling": {
     "calls": 2,
@@ -235,9 +235,9 @@
    },
    "fastino/gliner2-base-v1": {
     "calls": 1,
-    "cached": 0,
-    "credits": 2.0,
-    "seconds": 0.13,
+    "cached": 1,
+    "credits": 0.0,
+    "seconds": 0.0,
     "failed": 0
    },
    "tencent/Hy-MT2-1.8B": {
