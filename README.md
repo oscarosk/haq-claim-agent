@@ -293,15 +293,51 @@ Earlier swaps, found while building:
 
 ## How it works
 
+```mermaid
+flowchart LR
+  subgraph IN["What the family sends (web app or Telegram)"]
+    P["Bill photos"]
+    D["Letter, discharge summary (PDF or photo)"]
+    V["Voice notes in Hindi / Hinglish"]
+  end
+  W["Policy wording"]
+
+  subgraph READ["Read: small models on SIE"]
+    OCR["GLM-OCR, LightOnOCR if rows don't add up"]
+    DOC["docling"]
+    ASR["Whisper large-v3-turbo"]
+    NER["GLiNER2: summary read a second time"]
+  end
+
+  subgraph CHECK["Check: plain Python"]
+    T["Tables and amounts; rows must add up to the bill's Total"]
+    X["Each bill line against the insurer's Claimed column"]
+    M["Line to head and IRDAI item: bge-m3 + Qwen3-Reranker-4B, asks when unsure"]
+    R["Rules from the wording: room limit, exempt heads, co-pay, sub-limits, documents, deadlines"]
+    A["Audit: every rupee, line by line, clause quoted"]
+  end
+
+  subgraph OUT["Reply: waits for a person"]
+    MSG["Message in the family's language: Hy-MT2, numbers check, back-translation, Qwen3Guard"]
+    LET["Grievance letter and Ombudsman draft, held by the 30-day rule"]
+    J["JSON record"]
+  end
+
+  P --> OCR --> T
+  D --> DOC --> T
+  D --> NER --> R
+  V --> ASR --> A
+  W --> R
+  T --> X --> M --> A
+  R --> A
+  A --> MSG
+  A --> LET
+  A --> J
+  MSG --> H(["Person approves"])
+  LET --> H
 ```
-photos / PDFs / voice  ──SIE──▶ text ──▶ tables, amounts (Hindi number words too: "एक लाग बारा हजार" → 1,12,000)
-policy wording ─────────────────▶ room limit, exceptions, co-pay (quotes verified word for word)
-bill lines ──SIE──▶ heads and IRDAI items (ask when two candidates are close)
-                  ──▶ rules.py: what the policy says is payable, line by line ──▶ audit (correct / wrong / overpaid / can't check)
-                  ──▶ NPPA ceiling prices for medicines (a hospital question, kept separate)
-voice notes ──SIE──▶ intent + which lines ──▶ explain / ask / answer from the policy / hold by rule / approve
-every outgoing message ──SIE──▶ Hindi ──▶ numbers check, back-translation check, guard ──▶ waits for approval
-```
+
+In words: SIE's small models read the photos, PDFs and voice notes. Plain Python turns that into tables and checks them twice: against the bill's own Total, and against the insurer's letter. bge-m3 with Qwen3-Reranker-4B says which head and IRDAI item each line is, and asks when two are close. The rules come from the policy wording itself, with every quoted clause found word for word. Code works out every rupee. The reply is translated, checked for numbers, meaning and safety, and then waits for a person.
 
 The **workflow** (reading, audit, drafting) is deterministic code that calls SIE models for perception and language. The **conversational turn handler** decides what to do with each new voice note or text. Below a reranker score of 0.3 no intent fits, and the message is handed to a person; medical questions go to the doctor. It never sends anything: each turn produces a message whose status is `pending_approval`, or `held` if a check failed.
 
