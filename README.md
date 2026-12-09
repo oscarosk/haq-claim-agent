@@ -31,6 +31,7 @@ Every number links to the file it comes from.
 | Photos too blurry to read | **0 wrong amounts**: Haq stops and asks for a clearer photo | [stress ladder](eval/photos/RESULTS.md#where-reading-breaks-and-what-haq-does-then) |
 | Random claims against the money rules' invariants | **2,500 claims, 0 violations** (never negative, never claims an overpaid or non-payable line, order-independent) | [tests/test_invariants.py](tests/test_invariants.py) |
 | Same bills under two real policy wordings | **12/12** | [eval/wordings](eval/wordings/RESULTS.md) |
+| A bill and letter in a TPA's layout (other column names, deductions instead of approved amounts, "S.I.") | **₹18,881, same as case 4**, live; before the fix both were rejected | [eval/layouts](eval/layouts/RESULTS.md) |
 | Document fields read (OCR and PDFs) | **201/201** | [eval/reading](eval/reading/RESULTS.md) |
 | IRDAI non-payable matching | **0 costly errors** in 62 lines | [eval/matching](eval/matching/RESULTS.md) |
 | Prompt-injection and abuse attempts in family messages | **6/6 held** | [eval/redteam](eval/redteam/RESULTS.md) |

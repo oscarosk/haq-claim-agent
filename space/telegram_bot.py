@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import os
 import shutil
 import tempfile
@@ -37,7 +38,8 @@ HELLO = ("Namaste. I am Haq. I check a health-insurance settlement against your 
          "2. the insurer's settlement letter (PDF or photo)\n"
          "3. if you have it, a photo of the pharmacy bill\n"
          "4. if you like, a voice note saying what worries you\n\n"
-         "Then send /check. I reply in Hindi; send /lang en, /lang mr or /lang ta to change that.\n"
+         "Then send /check. If your letter does not show the sum insured, send it as a number (for example 300000).\n"
+         "I reply in Hindi; send /lang en, /lang mr or /lang ta to change that.\n"
          "Send /sample to see a worked example first (synthetic claim, takes a few seconds).\n\n"
          "Nothing is ever sent to your insurer from here: any letter I draft waits for you or your advisor to approve it. "
          "This is a hackathon demo; please use synthetic or redacted documents.")
@@ -76,7 +78,7 @@ def _state(chat: int) -> dict:
     s = CHATS.get(chat)
     if not s:
         s = CHATS[chat] = {"lang": "hi", "dir": Path(tempfile.mkdtemp(prefix="haq_tg_")), "bill": None, "letter": None,
-                           "pharmacy": None, "voice": None}
+                           "pharmacy": None, "voice": None, "si": None}
     return s
 
 
@@ -127,6 +129,8 @@ def summary(r: dict) -> str:
             lines.append("\nThe reply in your language was held by the safety check, so a person will read it before it is sent to you. In English:\n" + m.get("english", ""))
         else:
             lines.append("\n" + m.get("text", ""))
+    if r.get("status") == "needs_sum_insured":
+        lines.append("\nSend the sum insured as a number (for example 300000), then /check again.")
     if r.get("status") == "needs_clearer_photo":
         lines.append("\nTip: Telegram shrinks photos. Send the bill again as a file (paperclip → File → the photo), "
                      "or take the photo flat, in good light, with the whole page in view. Send /reset first.")
@@ -171,14 +175,16 @@ def _check(chat: int) -> None:
         sie.WRITE_CACHE = False      # someone's own medical documents: no model response about them is kept on disk
         t = time.time()
         try:
-            r = run_case(case, app.WORDING, date.today(), family_lang=s["lang"], voice_notes=[s["voice"]] if s["voice"] else [])
+            r = run_case(case, app.WORDING, date.today(), family_lang=s["lang"], voice_notes=[s["voice"]] if s["voice"] else [],
+                         sum_insured_given=s["si"])
         except ValueError as e:
             return say(chat, f"I could not read these documents ({e}). I expect a hospital bill with Particulars and Amount columns, "
                              "and a settlement letter with Claimed and Approved columns. Send /sample to see one.")
         finally:
             sie.WRITE_CACHE = True
     _send_result(chat, r, time.time() - t)
-    reset(chat)
+    if r.get("status") != "needs_sum_insured":    # keep the files: the family only has to send one number
+        reset(chat)
 
 
 def _sample(chat: int) -> None:
@@ -218,6 +224,11 @@ def handle(update: dict) -> None:
         if text.startswith("/check"):
             return _check(chat)
         s = _state(chat)
+        num = re.fullmatch(r"(?:sum insured|si)?\s*[:=]?\s*(?:rs\.?|₹)?\s*([\d,]{5,})(?:\s*(?:rs|rupees))?", text.lower()) if text else None
+        lakh = re.fullmatch(r"(?:sum insured|si)?\s*[:=]?\s*(\d+(?:\.\d+)?)\s*lakhs?", text.lower()) if text else None
+        if num or lakh:
+            s["si"] = int(num.group(1).replace(",", "")) if num else int(float(lakh.group(1)) * 100000)
+            return say(chat, f"Sum insured noted: Rs {APP._indian(s['si']).lstrip('₹') if APP else s['si']}. " + _next_ask(s))
         if m.get("photo"):
             fid = m["photo"][-1]["file_id"]          # the largest size
             slot = "bill" if not s["bill"] else "letter" if not s["letter"] else "pharmacy"

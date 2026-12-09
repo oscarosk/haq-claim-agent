@@ -33,7 +33,7 @@ from haq.messages import compose, inr
 from haq.policy_text import read_policy, verify_quote
 from haq.read import is_landscape, OCR_FALLBACK, Reading, read_any, read_photo
 from haq.rules import BillLine, Head, Policy, Verdict, audit_deductions, half_up
-from haq.tables import amount, find_header, tables
+from haq.tables import amount, find_columns, find_header, tables
 
 log = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,9 +56,24 @@ def _jsonable(x: Any) -> Any:
 
 # --- parse ---------------------------------------------------------------------------------
 
+# Column names seen on Indian hospital bills and TPA settlement letters, most specific first.
+BILL_COLS = {"particulars": ("particulars", "description", "service", "details", "item", "head", "charges for"),
+             "amount": ("net amount", "total amount", "amount", "amt", "total", "value")}
+SETTLE_COLS = {"head": ("head", "particulars", "description", "category", "item", "service", "bill head", "details"),
+               "claimed": ("claimed", "claim amount", "amount claimed", "bill amount", "billed", "gross", "requested"),
+               "approved": ("approved", "payable", "admitted", "allowed", "sanctioned", "settled", "paid", "admissible"),
+               "deducted": ("deduct", "disallow", "non-payable", "not payable", "rejected")}
+
+
+PHARM_COLS = {"item": ("item", "medicine", "drug", "product", "description", "particulars", "name"),
+              "qty": ("qty", "quantity", "units", "nos"),
+              "rate": ("rate", "mrp", "unit price", "price"),
+              "amount": ("net amount", "amount", "amt", "total", "value")}
+
+
 def parse_bill(md: str) -> list[dict]:
     for t in tables(md):
-        h = find_header(t, "particulars", "amount")
+        h = find_header(t, "particulars", "amount") or find_columns(t, BILL_COLS, ("particulars", "amount"))
         if not h:
             continue
         i, cols = h
@@ -110,22 +125,31 @@ def bill_total(md: str) -> int | None:
 def parse_settlement(md: str) -> list[dict]:
     for t in tables(md):
         h = find_header(t, "head", "claimed", "approved")
+        if not h:   # other layouts; a letter may give the deduction instead of the approved amount
+            h = (find_columns(t, SETTLE_COLS, ("head", "claimed", "approved"))
+                 or find_columns(t, SETTLE_COLS, ("head", "claimed", "deducted")))
         if not h:
             continue
         i, cols = h
+        cell = lambda r, k: r[cols[k]] if k in cols and len(r) > cols[k] else ""
         out = []
         for r in t[i + 1:]:
-            desc = r[cols["head"]]
+            desc = cell(r, "head")
             if not desc or desc.lower().startswith("total"):
                 continue
-            out.append({"description": desc, "claimed": amount(r[cols["claimed"]]), "approved": amount(r[cols["approved"]])})
+            claimed = amount(cell(r, "claimed"))
+            approved = amount(cell(r, "approved")) if "approved" in cols else None
+            if approved is None and "deducted" in cols and claimed is not None:
+                ded = amount(cell(r, "deducted"))
+                approved = claimed - (ded or 0) if ded is not None or not cell(r, "deducted").strip(" -–") else None
+            out.append({"description": desc, "claimed": claimed, "approved": approved})
         return out
-    raise ValueError("No settlement table with Head / Claimed / Approved columns")
+    raise ValueError("No settlement table with Head / Claimed / Approved (or Deducted) columns")
 
 
 def parse_pharmacy(md: str) -> list[dict]:
     for t in tables(md):
-        h = find_header(t, "item", "qty", "rate", "amount")
+        h = find_header(t, "item", "qty", "rate", "amount") or find_columns(t, PHARM_COLS, ("item", "qty", "rate", "amount"))
         if not h:
             continue
         i, cols = h
@@ -185,8 +209,27 @@ def claim_details(md: str) -> dict:
 
 
 def sum_insured(md: str) -> int | None:
-    m = re.search(r"Sum Insured\s*(?:Rs\.?|₹)?\s*([\d,]+)", md, re.I)
-    return int(m.group(1).replace(",", "")) if m else None
+    """The policy's sum insured as the letter states it ("Sum Insured: Rs 2,00,000", "S.I. (Rs.) 3,00,000",
+    "Sum Insured | ₹ 5,00,000"). A balance or available sum insured is not the sum insured, so it is skipped."""
+    for m in re.finditer(r"(balance|available|remaining|utili[sz]ed)?[^\n]{0,12}?\b(?:sum insured|s\.\s?i\.?|sum assured)\b"
+                         r"[^\n\d]{0,30}?(\d[\d,]{4,})", md, re.I):
+        if not m.group(1):
+            v = int(m.group(2).replace(",", ""))
+            if 10_000 <= v <= 10_00_00_000:
+                return v
+    return None
+
+
+def ask_for_sum_insured(case_dir: Path, family_lang: str, today: date, t0: float, readings) -> dict:
+    """The room limit is a share of the sum insured. Without it no deduction can be checked, so Haq asks."""
+    english = ("The insurer's letter does not show your policy's sum insured, and the room-rent limit is worked out from it. "
+               "Please tell me the sum insured (it is on the policy schedule or your health card). I have not worked out any amount yet.")
+    asked = next((x.text for x in readings.values() if x.kind == "voice"), "Please check my health insurance claim.")
+    msg = compose("family", english, family_lang, context=asked)
+    return {"case": case_dir.name, "today": today.isoformat(), "status": "needs_sum_insured", "audit": None,
+            "messages": _jsonable([msg]), "grievance_draft": None, "ombudsman_draft": None,
+            "approval": {"status": "waiting_for_family", "items": ["message_1"]},
+            "sie": sie.LEDGER.summary(), "seconds": round(time.time() - t0, 1)}
 
 
 def _joins(desc: str) -> bool:
@@ -285,7 +328,7 @@ def ask_for_photo(case_dir: Path, name: str, route: dict | None, family_lang: st
 
 
 def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str = "hi",
-             voice_notes: list[Path] | None = None) -> dict:
+             voice_notes: list[Path] | None = None, sum_insured_given: int | None = None) -> dict:
     t0 = time.time()
     inputs = case_dir / "inputs"
     readings: dict[str, Reading] = {}
@@ -335,7 +378,9 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
                 break
     settle_rows = parse_settlement(letter_md)
     pharmacy_rows = parse_pharmacy(readings["pharmacy_bill_photo.jpg"].text) if "pharmacy_bill_photo.jpg" in readings else []
-    si = sum_insured(letter_md)
+    si = sum_insured(letter_md) or sum_insured_given
+    if not si:
+        return ask_for_sum_insured(case_dir, family_lang, today, t0, readings)
     claim = claim_details(letter_md)
 
     # classify lines

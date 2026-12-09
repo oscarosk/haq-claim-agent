@@ -179,6 +179,12 @@ def render_docs(r: dict, seconds: float) -> tuple[str, str, str, str]:
 def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
     if r.get("kind") in ("pre_filing", "insurer_query"):
         return render_docs(r, seconds)
+    if r.get("status") == "needs_sum_insured":
+        m = r["messages"][0]
+        card = ("<div class='haq'><div class='sub'>No amount worked out</div><h3>Haq needs the sum insured</h3>"
+                "<p>The letter does not show the policy’s sum insured, and the room-rent limit is a share of it. "
+                "Enter it in the box above the button and run again.</p></div>")
+        return card, f"<div class='haq'><p class='msg'>{E(m['text'])}</p><p class='sub'>{E(m['english'])}</p></div>", "", f"{seconds:.0f} s"
     if r.get("status") == "needs_clearer_photo":
         u = r["unreadable"]
         m = r["messages"][0]
@@ -226,7 +232,7 @@ def render(r: dict, seconds: float) -> tuple[str, str, str, str]:
     return summary, f"<div class='haq'>{voice}{msgs}</div>", letter, log
 
 
-def run(bill, pharmacy, letter_file, voice, language, request: gr.Request):
+def run(bill, pharmacy, letter_file, voice, language, si_given=None, request: gr.Request = None):
     if not bill or not letter_file:
         raise gr.Error("Upload at least the hospital bill photo and the insurer's settlement letter, or pick a sample claim.")
     fwd = (request.headers.get("x-forwarded-for", "") if request else "").split(",")[0].strip()   # behind Render's proxy
@@ -251,10 +257,11 @@ def run(bill, pharmacy, letter_file, voice, language, request: gr.Request):
         t = time.time()
         sie.WRITE_CACHE = False   # someone's own medical documents: no model response about them is kept on disk
         try:
-            r = run_case(case, WORDING, date.today(), family_lang="hi" if language.startswith("H") else "en", voice_notes=vn)
+            r = run_case(case, WORDING, date.today(), family_lang="hi" if language.startswith("H") else "en", voice_notes=vn,
+                         sum_insured_given=int(si_given) if si_given else None)
         except ValueError as e:
-            raise gr.Error(f"Haq could not read these documents: {e}. It expects a hospital bill with Particulars and Amount "
-                           f"columns and a settlement letter with Head / Claimed / Approved columns, like the samples.")
+            raise gr.Error(f"Haq could not read these documents: {e}. It expects a hospital bill with a description and an amount "
+                           f"column, and a settlement letter with claimed and approved (or deducted) amounts per head, like the samples.")
         finally:
             sie.WRITE_CACHE = True
         return render(r, time.time() - t)
@@ -314,6 +321,7 @@ with gr.Blocks(title="Haq: a health claim, from admission to Ombudsman", delete_
         with gr.Row():
             voice = gr.Audio(sources=["microphone", "upload"], type="filepath", label="Voice note in Hindi or Hinglish (optional)")
             lang = gr.Radio(["Hindi", "English"], value="Hindi", label="Reply to the family in")
+            si_in = gr.Number(label="Sum insured in rupees (only if the letter doesn't show it)", value=None, precision=0)
         go_u = gr.Button("Audit my claim", variant="primary")
     with gr.Row():
         with gr.Column(scale=3):
@@ -328,7 +336,7 @@ with gr.Blocks(title="Haq: a health claim, from admission to Ombudsman", delete_
     go_s.click(sample, pick, outs)
     pick.change(files_of, pick, dl)
     demo.load(files_of, pick, dl)
-    go_u.click(run, [bill, pharm, letter, voice, lang], outs)
+    go_u.click(run, [bill, pharm, letter, voice, lang, si_in], outs)
 
 def serve_with_telegram(port: int) -> None:
     """The same web app, plus the Telegram webhook. Used only when TELEGRAM_BOT_TOKEN is set."""

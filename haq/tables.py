@@ -68,3 +68,24 @@ def find_header(rows: list[list[str]], *names: str) -> tuple[int, dict[str, int]
         if len(cols) == len(names):
             return i, cols
     return None
+
+
+def find_columns(rows: list[list[str]], spec: dict[str, tuple[str, ...]], required: tuple[str, ...]) -> tuple[int, dict[str, int]] | None:
+    """Like find_header, for the many ways real bills and TPA letters name their columns.
+
+    `spec` maps a field to its names, most specific first ("net amount" before "amount"); a name matches a
+    header cell that contains it as a word. Each column is used for one field only, and fields are filled in
+    the order given, so "Amount Claimed" goes to `claimed` before `amount` can take it.
+    """
+    for i, row in enumerate(rows[:12]):
+        low = [re.sub(r"\s+", " ", c.lower()).strip() for c in row]
+        cols: dict[str, int] = {}
+        for field, names in spec.items():
+            for n in names:
+                j = next((k for k, c in enumerate(low) if k not in cols.values() and re.search(rf"(?<![a-z]){re.escape(n)}", c)), None)
+                if j is not None:
+                    cols[field] = j
+                    break
+        if all(f in cols for f in required):
+            return i, cols
+    return None

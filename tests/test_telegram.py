@@ -14,7 +14,8 @@ def _stub(tmp_path):
     sent = []
     tg._api = lambda m, data=None, files=None, timeout=60: sent.append((m, (data or {}).get("text"))) or {"ok": True}
     tg._download = lambda fid, dst: (shutil.copy(fid, dst), dst)[1]
-    tg.APP = types.SimpleNamespace(_indian=lambda n: "₹" + f"{int(n):,}")
+    from haq.messages import inr
+    tg.APP = types.SimpleNamespace(_indian=lambda n: "₹" + inr(n))
     return sent
 
 
@@ -57,3 +58,16 @@ def test_file_names_pick_the_slot(tmp_path):
     assert s["pharmacy"].name == "pharmacy.jpg" and s["bill"].name == "bill.jpg" and s["letter"] is None
     assert "Got the hospital bill" in sent[-1][1]
     tg.reset(2)
+
+
+def test_sum_insured_messages(tmp_path):
+    sent = _stub(tmp_path)
+    tg.reset(3)
+    up = lambda t: tg.handle({"message": {"chat": {"id": 3}, "text": t}})
+    up("3,00,000")
+    assert tg.CHATS[3]["si"] == 300000 and "Rs 3,00,000" in sent[-1][1]
+    up("sum insured 5 lakh")
+    assert tg.CHATS[3]["si"] == 500000
+    up("hello")
+    assert tg.CHATS[3]["si"] == 500000
+    tg.reset(3)
