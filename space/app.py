@@ -18,6 +18,7 @@ from datetime import date
 from pathlib import Path
 
 import gradio as gr
+from fastapi import Request    # module level: app.py uses postponed annotations, which FastAPI resolves here
 from PIL import Image
 
 from haq import sie
@@ -329,5 +330,34 @@ with gr.Blocks(title="Haq: a health claim, from admission to Ombudsman", delete_
     demo.load(files_of, pick, dl)
     go_u.click(run, [bill, pharm, letter, voice, lang], outs)
 
+def serve_with_telegram(port: int) -> None:
+    """The same web app, plus the Telegram webhook. Used only when TELEGRAM_BOT_TOKEN is set."""
+    import sys
+
+    import uvicorn
+    from fastapi import FastAPI
+
+    import telegram_bot as tg
+    tg.APP = sys.modules[__name__]
+    api = FastAPI()
+
+    @api.post("/telegram/{secret}")
+    async def telegram(secret: str, request: Request):
+        if secret != tg.SECRET or request.headers.get("x-telegram-bot-api-secret-token") != tg.SECRET:
+            return {"ok": False}
+        tg.on_update(await request.json())
+        return {"ok": True}
+
+    demo.queue(default_concurrency_limit=1, max_size=20)
+    app = gr.mount_gradio_app(api, demo, path="/", css=CSS, theme=gr.themes.Soft(primary_hue="blue"))
+    url = os.environ.get("HAQ_PUBLIC_URL") or os.environ.get("RENDER_EXTERNAL_URL", "")
+    threading.Thread(target=tg.register, args=(url,), daemon=True).start()
+    uvicorn.run(app, host="0.0.0.0", port=port)
+
+
 if __name__ == "__main__":
-    demo.queue(default_concurrency_limit=1, max_size=20).launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)), css=CSS, theme=gr.themes.Soft(primary_hue="blue"))
+    port = int(os.environ.get("PORT", 7860))
+    if os.environ.get("TELEGRAM_BOT_TOKEN"):
+        serve_with_telegram(port)
+    else:
+        demo.queue(default_concurrency_limit=1, max_size=20).launch(server_name="0.0.0.0", server_port=port, css=CSS, theme=gr.themes.Soft(primary_hue="blue"))

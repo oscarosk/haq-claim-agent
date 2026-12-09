@@ -90,6 +90,10 @@ The reply goes out in Hindi only after three checks: every number must survive t
 - 53,102 complaints reached the Insurance Ombudsman in 2024–25 ([Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/3015516/1/AS20_AaaDVE.pdf)), and health insurance rose from 39% to 61% of all insurance complaints between FY20 and FY25 ([Business Standard](https://bsppd.business-standard.com/finance/insurance/datanomics-insurance-plaints-double-in-six-years-driven-by-health-126060900002_1.html)).
 - The Ombudsman is free and binding, but a family has to know which clause was misapplied, by how much, and when it is allowed to go there. That is the work Haq does.
 
+## On Telegram
+
+The live app also runs as a Telegram bot ([`space/telegram_bot.py`](space/telegram_bot.py)), the channel a family would really use. Send it a photo of the hospital bill, the insurer's letter as a PDF or photo, a pharmacy bill and a voice note, then `/check`. It runs the same pipeline on SIE and replies with what it found, the guarded message in Hindi, English, Marathi or Tamil (`/lang`), the structured JSON and the draft letter to the insurer, marked as waiting for approval. `/sample` shows case 1 at no cost. Nothing is sent to an insurer from the chat, documents are deleted after the check, and no model response about them is cached. The bot is dormant unless `TELEGRAM_BOT_TOKEN` is set on the server; it then registers its own webhook, so a sleeping free server wakes up when a message arrives.
+
 ## Who uses it, and who pays
 
 | | |
