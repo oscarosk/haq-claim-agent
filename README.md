@@ -37,7 +37,7 @@ Every number links to the file it comes from.
 | An LLM doing the audit on SIE, same documents | 1/4 cases right, against Haq's 4/4 | [eval/cases](eval/cases/RESULTS.md) |
 | Predicting Ombudsman outcomes from real awards | 73–78%, **below** an 81% majority baseline, so Haq cites awards instead of predicting | [eval/ombudsman](eval/ombudsman/RESULTS.md) |
 | Cost of one claim, live, cache off | **846 SIE credits**, under ₹1 at the 1 credit = $0.00001 rate other entries quote (we could not confirm it in SIE's docs), to recover ₹11,495 | [live run](runs/) |
-| Unit tests | **75 passing** in CI | [tests/](tests/) |
+| Unit tests | **88 passing** in CI | [tests/](tests/) |
 
 <details><summary><b>हिंदी में</b></summary>
 
@@ -89,6 +89,16 @@ The reply goes out in Hindi only after three checks: every number must survive t
 - IRDAI's chairman has said that while the number of health claims settled is high, the amount settled is sometimes lower than expected, and that the regulator is watching it closely ([Business Standard](https://www.business-standard.com/amp/industry/news/irdai-flags-gaps-in-health-insurance-claim-settlement-ajay-seth-125111101040_1.html)).
 - 53,102 complaints reached the Insurance Ombudsman in 2024–25 ([Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/3015516/1/AS20_AaaDVE.pdf)), and health insurance rose from 39% to 61% of all insurance complaints between FY20 and FY25 ([Business Standard](https://bsppd.business-standard.com/finance/insurance/datanomics-insurance-plaints-double-in-six-years-driven-by-health-126060900002_1.html)).
 - The Ombudsman is free and binding, but a family has to know which clause was misapplied, by how much, and when it is allowed to go there. That is the work Haq does.
+
+## What makes this hard (what we learned building it)
+
+- **The money is lost in the arithmetic, not in a rejection.** Insurers disallowed ₹18,521 crore of health claims in 2024–25 while paying the claim: a line cut here, a ratio applied there. Each cut has a one-word reason, and the family can't check it against a 25-page wording.
+- **One rule does most of the damage.** A room above the policy's daily limit lets the insurer cut the doctors' and OT bills in the same proportion. The wording exempts medicines, implants, consumables and tests from that cut, and insurers cut them anyway (cases 1 and 4). The same rule makes the admission desk the cheapest place to help: in case 4, ₹37,650 against the ₹18,881 that can be won back later.
+- **The order of operations is the policy.** The co-payment is taken on the admitted amount, after any sub-limit; apply them in the other order and the answer is wrong by thousands (case 8). That is why code, not a model, does the money.
+- **A reading mistake that adds up is the dangerous one.** A misread bill line usually breaks the bill's own total, and a second OCR model fixes it. A wrong number that still adds up can only be caught against a document the model didn't read: the "Claimed" column of the insurer's letter. We planted 372 such mistakes; none produced a claim for too much.
+- **Some answers need a question.** A letter that merges two heads into one row cannot be checked line by line (case 5); a hospital with no room inside the limit changes whether the proportionate cut applies at all; a voice note that fits two deductions needs one more message. Haq asks in each case.
+- **Timing is a rule too.** The Ombudsman takes a complaint only after the insurer has replied or a month has passed, and within a year of the insurer's final letter. Haq drafts the complaint and holds it until that day.
+- **Nobody can predict the verdict.** On 118 real awards, no model beat the 81% base rate, and the 27B model was confidently wrong 32 times. So Haq never tells a family its chances; it cites awards where the insurer was told to pay.
 
 ## On Telegram
 
