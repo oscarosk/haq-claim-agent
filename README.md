@@ -333,6 +333,9 @@ Hospital bills and discharge summaries are health data, and India's Digital Pers
 - Haq assumes the hospital bills by room category, so the proportionate deduction can apply. It cannot check this from the documents; it shows the amount due if the hospital does not, and tells the advisor to ask. It also cannot know whether a room within the limit was available, so it tells the advisor to ask the hospital and cites the two awards that turned on it; it never adds that to the claim.
 - Languages other than Hindi (Tamil, Bengali and nine more) go through the same number, meaning and safety checks, but nobody has reviewed those replies.
 - The live app (Render free plan) sleeps when idle; the first visit can take about 50 seconds.
+- Document layouts: tested on our samples and one TPA layout ([eval/layouts](eval/layouts/RESULTS.md)). A letter with no per-head table, or a bill in a layout whose column names are not in Haq's lists, is rejected with a message rather than read wrongly; a letter without the sum insured makes Haq ask for it.
+- The Telegram bot keeps a chat's files in memory until `/check`; if the free server restarts in between, it asks for them again.
+- The guard rule for "Controversial: PII" verdicts on a family's own claim ([above](#how-haq-splits-the-job)) was set from 3 messages and tested on 4 unsafe replies; it has not been tested at scale.
 - The Ombudsman award texts in the repo have names stripped (`eval/ombudsman/redact.py`); this is best-effort and earlier commits still hold the unredacted file.
 
 ## Setup
