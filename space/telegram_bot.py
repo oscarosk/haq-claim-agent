@@ -114,6 +114,9 @@ def summary(r: dict) -> str:
             lines.append("\nThe reply in your language was held by the safety check, so a person will read it before it is sent to you. In English:\n" + m.get("english", ""))
         else:
             lines.append("\n" + m.get("text", ""))
+    if r.get("status") == "needs_clearer_photo":
+        lines.append("\nTip: Telegram shrinks photos. Send the bill again as a file (paperclip → File → the photo), "
+                     "or take the photo flat, in good light, with the whole page in view. Send /reset first.")
     if r.get("grievance_draft"):
         lines.append("\nI have drafted the letter to the insurer (attached). It is a draft: nothing is sent until you or your advisor approve it.")
     return "\n".join(lines)
@@ -121,7 +124,7 @@ def summary(r: dict) -> str:
 
 def _send_result(chat: int, r: dict, seconds: float) -> None:
     say(chat, summary(r) + f"\n\n({seconds:.0f} s on Superlinked SIE, {r.get('sie', {}).get('total_credits', 0):.0f} credits)")
-    out = {k: r[k] for k in ("audit", "messages", "approval", "claim", "policy") if k in r}
+    out = {k: r[k] for k in ("status", "unreadable", "audit", "messages", "approval", "claim", "policy", "ocr_route") if k in r}
     _api("sendDocument", {"chat_id": chat, "caption": "The structured result (JSON)"},
          files={"document": ("haq_result.json", json.dumps(out, ensure_ascii=False, indent=1, default=str).encode())})
     if r.get("grievance_draft"):
