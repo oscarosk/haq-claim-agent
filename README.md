@@ -94,6 +94,10 @@ The reply goes out in Hindi only after three checks: every number must survive t
 
 **Try it: [t.me/haq_claim_bot](https://t.me/haq_claim_bot).** The live app also runs as a Telegram bot ([`space/telegram_bot.py`](space/telegram_bot.py)), the channel a family would really use. Send it a photo of the hospital bill, the insurer's letter as a PDF or photo, a pharmacy bill and a voice note, then `/check`. It runs the same pipeline on SIE and replies with what it found, the guarded message in Hindi, English, Marathi or Tamil (`/lang`), the structured JSON and the draft letter to the insurer, marked as waiting for approval. `/sample` shows case 1 at no cost. Nothing is sent to an insurer from the chat, documents are deleted after the check, and no model response about them is cached. The bot runs when `TELEGRAM_BOT_TOKEN` is set on the server; it registers its own webhook, so a sleeping free server wakes up when a message arrives.
 
+<img src="docs/img/telegram_check.png" width="620" alt="A real check on @haq_claim_bot: case 4 sent from a phone, Rs 18,881 recoverable, the JSON and the draft letter">
+
+*A real check from a phone, 9 Dec 2026: case 4 (synthetic) read on SIE in 8 seconds. The Hindi reply was held by the guard here; the [guard rule](haq/messages.py) was refined the same evening, so it now passes.*
+
 ## Who uses it, and who pays
 
 | | |
