@@ -13,6 +13,23 @@ Superlinked has permission to republish this project as an example.
 
 Built for the Infer-a-Thon (Superlinked × Geek Room), Track 1: Agentic Businesses in India. MIT licence.
 
+### Built on Superlinked SIE
+
+Every model call in Haq goes to **Superlinked SIE** (through [`haq/sie.py`](haq/sie.py), the `sie-sdk` client), using all four of SIE's operations:
+
+| SIE operation | Model on SIE | What Haq uses it for |
+|---|---|---|
+| `extract` | `zai-org/GLM-OCR`, `lightonai/LightOnOCR-3-4B` | Reading phone photos of bills; the second model re-reads when rows don't add up |
+| `extract` | `docling` | Reading the settlement letter and discharge summary PDFs |
+| `extract` | `openai/whisper-large-v3-turbo` | Transcribing the family's Hindi and Hinglish voice notes |
+| `extract` | `fastino/gliner2-base-v1` | Reading the discharge summary a second time, checked against code |
+| `encode` | `BAAI/bge-m3` | Matching bill lines to heads and IRDAI items; checking back-translations |
+| `score` | `Qwen/Qwen3-Reranker-4B` | Ranking the candidates; under the margin Haq asks |
+| `generate` | `tencent/Hy-MT2-1.8B` | Translating every reply into the family's language, and back |
+| `generate` | `Qwen/Qwen3Guard-Gen-4B` | Safety check on every outgoing message |
+
+A live run with every SIE call, its latency and credits is in [`runs/20261207-153712`](runs/20261207-153712/); the demo video shows it. [Run it without SIE](eval/no_sie/RESULTS.md) and the same 55 bill lines go from 51 right to 17. Full table with credits: [SIE models used](#sie-models-used-and-where).
+
 [![The approval desk: Kavita's claim, ₹11,495 owed, every line with its reason and clause](docs/screenshots/desk.jpg)](https://oscarosk.github.io/haq-claim-agent/)
 
 ### At a glance
