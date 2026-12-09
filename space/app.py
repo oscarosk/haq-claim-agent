@@ -292,11 +292,12 @@ def files_of(name):
 
 # Uploaded files are deleted from Gradio's temp folder within ten minutes (they are copied to a temporary folder for the
 # run, which is removed when the run ends).
-with gr.Blocks(title="Haq: check a health-insurance settlement", delete_cache=(600, 600)) as demo:
-    gr.Markdown("# Haq <span lang='hi'>हक़</span>\nCheck a health-insurance short settlement against the policy, live on Superlinked SIE. "
+with gr.Blocks(title="Haq: a health claim, from admission to Ombudsman", delete_cache=(600, 600)) as demo:
+    gr.Markdown("# Haq <span lang='hi'>हक़</span>\nThe claims desk for insurance advisors: Haq goes with a family's health claim from the admission desk to the Ombudsman. "
+                "Here you can run its main step live on Superlinked SIE: check a short settlement against the policy. "
                 "The policy is Go Digit's Arogya Sanjeevani wording (UIN GODHLIP24179V022324). Sample claims are synthetic. "
                 "Nothing is sent to anyone. [Code](https://github.com/oscarosk/haq-claim-agent) · "
-                "[Claims desk demo](https://oscarosk.github.io/haq-claim-agent/)")
+                "[The claim, start to end](https://oscarosk.github.io/haq-claim-agent/) · [Claims desk demo](https://oscarosk.github.io/haq-claim-agent/#c1_kavita)")
     with gr.Tab("Try a sample claim"):
         pick = gr.Dropdown(list(SAMPLES), value=list(SAMPLES)[0], label="Sample claim")
         go_s = gr.Button("Audit this claim", variant="primary")

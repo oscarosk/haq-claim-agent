@@ -1,6 +1,9 @@
-# Haq: get back what your health insurer wrongly cut
+# Haq: a family's health claim, from the admission desk to the Ombudsman
 
-- **Workflow:** A family, or the insurance advisor who handles their claims, contests a health-insurance short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
+**A health claim loses money at six points: the room picked at admission, missing papers, the insurer's query letter, the settlement, the grievance, and the Ombudsman. Haq is the claims desk for the insurance advisor a family already trusts, and it is there at each point.** In case 4 it wins back ₹18,881 after discharge. At the admission desk, the same rules would have kept ₹37,650 more in the family's pocket, and that saving can't be won back later. ([The claim, start to end](https://oscarosk.github.io/haq-claim-agent/))
+
+
+- **Workflow:** An insurance advisor looks after a family's health claim from admission to payout. Haq's main job is contesting a short settlement. Today someone reads the insurer's settlement letter against a 25-page policy wording by hand, guesses which deductions are wrong, and then either gives up or hands the case to a grievance service.
 - **Input:** What actually arrives over WhatsApp: phone photos of the hospital and pharmacy bills, the discharge summary and settlement letter as PDFs, the policy wording, and the family's Hindi or Hinglish voice notes.
 - **Action:** Haq rebuilds the bill line by line. It checks every deduction against the policy wording (room limit, proportionate-deduction exceptions, 5% co-payment), the IRDAI list of non-payable items and NPPA medicine ceiling prices. It explains each deduction to the family in Hindi (or 11 other Indian languages), asks when a document or a voice note is unclear, and drafts the grievance to the insurer and the Ombudsman complaint (in the order of the official Annexure VI-A form), citing real published Ombudsman awards it finds on SIE, and holds the complaint until the 30-day rule allows it. Each case's documents and outputs are sealed with a signature anyone can verify. Nothing is sent until a person approves it. Every case also produces structured JSON.
 - **Proof:** On **20 blind claims in two sets, written by separate agents that never saw Haq's code**, Haq gets **16/20 exact to the rupee**, and two more are within ₹1. First runs scored 2/10 and 5/10; every fix and every remaining miss is written up. On messy phone photos it is 30/30, and when a photo is unreadable it asks for another instead of guessing. The six settlement cases are exact under two real policy wordings, and the answers change correctly when the wording changes (12/12). An LLM doing the audit on SIE gets 1 of 4. On 118 real Insurance Ombudsman awards, no model, frontier included, beats the base rate at predicting the verdict, so Haq computes and cites the rule instead of predicting outcomes. Everything is in [`eval/`](eval/).
@@ -47,9 +50,10 @@ Every number links to the file it comes from.
 
 ## 60-second tour for judges
 
+0. **The idea in one page:** [the claim, start to end](https://oscarosk.github.io/haq-claim-agent/): the six points where a claim loses money, what Haq does at each, and the case that shows it.
 0. **Run it live:** [haq-xd91.onrender.com](https://haq-xd91.onrender.com) runs the real pipeline on SIE. Pick a sample claim, or upload a bill photo and the insurer's letter (PDF or photo), with an optional voice note recorded in the browser. Rate-limited to protect the credits; source in [`space/`](space/).
 0. **Before admission:** the [room calculator](https://oscarosk.github.io/haq-claim-agent/#before) shows, for each room the hospital offers, how much the insurer would cut under the policy's room limit. Most short settlements start with that choice, so Haq helps before the bill exists, not only after.
-0. **Click through it:** the [approval desk](https://oscarosk.github.io/haq-claim-agent/) shows all eight cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
+0. **Click through it:** the [advisor's claims desk](https://oscarosk.github.io/haq-claim-agent/#c1_kavita) shows all eight cases: the documents, the audit with each reason and clause, the Hindi messages and their checks, the voice-note thread with audio, and every SIE call. The page is built from the run files by `scripts/build_site.py`.
 1. **The finished output for one family:** [`runs/*/c1_kavita/thread.md`](runs/) has the audit table and ten follow-up messages: the clarifying question and the family's answer, the Ombudsman step held by the 30-day rule, the approval, a medical question sent to the doctor, an off-topic message handed to a person, and the payment that closes the case. The grievance letter is [`grievance_draft.md`](runs/), and every SIE call with its credits is in `sie_calls.json`.
 2. **Where the money is decided:** [`haq/rules.py`](haq/rules.py). This is plain Python; no model touches a rupee.
 3. **Where the rules come from:** [`haq/policy_text.py`](haq/policy_text.py) reads the room limit, the proportionate-deduction exceptions and the co-payment from the policy wording, and verifies every quoted clause word for word.
@@ -85,6 +89,18 @@ The reply goes out in Hindi only after three checks: every number must survive t
 - IRDAI's chairman has said that while the number of health claims settled is high, the amount settled is sometimes lower than expected, and that the regulator is watching it closely ([Business Standard](https://www.business-standard.com/amp/industry/news/irdai-flags-gaps-in-health-insurance-claim-settlement-ajay-seth-125111101040_1.html)).
 - 53,102 complaints reached the Insurance Ombudsman in 2024–25 ([Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/3015516/1/AS20_AaaDVE.pdf)), and health insurance rose from 39% to 61% of all insurance complaints between FY20 and FY25 ([Business Standard](https://bsppd.business-standard.com/finance/insurance/datanomics-insurance-plaints-double-in-six-years-driven-by-health-126060900002_1.html)).
 - The Ombudsman is free and binding, but a family has to know which clause was misapplied, by how much, and when it is allowed to go there. That is the work Haq does.
+
+## Who uses it, and who pays
+
+| | |
+|---|---|
+| The money at stake | Insurers disallowed ₹18,521 crore of health claims in 2024–25 "as per terms and conditions", on top of ₹11,412 crore rejected outright ([IRDAI annual report 2024–25](https://www.analyticsinsight.net/news/heres-why-your-health-insurance-claim-gets-rejected-three-ways-you-can-avoid-it); what "disallowed" means: [Lok Sabha reply](https://eparlib.sansad.in/bitstream/123456789/2989107/1/AU93_3riLi5.pdf)). Disallowed amounts are the partial deductions Haq checks. |
+| Who uses it | The advisor who sold the policy, who is who the family calls when a claim goes wrong. India has about 31 lakh individual insurance agents ([IRDAI 2024–25](https://www.outlookmoney.com/personal-finance/irdai-report-202425-growth-in-savings-health-and-digital-adoption)), and agents bring in about a quarter of non-life premium ([GI Council](https://www.gicouncil.in/yearbook/2024-25/?p=599)). The approval desk is their screen. |
+| Closest product | Insurance Samadhan: a human-led service that charges 18% + GST of recovered money and has handled about 20,000 cases since 2018 ([IT Brief India, Mar 2026](https://itbrief.in/story/insurance-samadhan-tackles-india-s-claims-grievance-crunch)). It starts after the claim has gone wrong; Haq also works before admission and before filing. |
+| Price we would test | A monthly seat for advisors; a success fee well under 18% for families without one. The checking is done by code, which costs almost nothing per claim. |
+| Cost per claim | About 850 SIE credits for a claim sent as documents, about 2,800 with seven voice notes ([live run](runs/)). |
+
+No advisor or family has used Haq yet; these are the prices we would test first in a pilot.
 
 ## How Haq splits the job
 
@@ -271,7 +287,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 ## Closest products
 
 - **Insurance Samadhan** (and its Polifyx app) is the closest. It is a grievance-redressal service that takes up complaints, including 3,744 short-settlement or deduction complaints in its health register as of 24 November 2026 ([Mediainfoline](https://www.mediainfoline.com/health/health-insurance-made-up-64-5-of-complaints-at-insurance-samadhan-court-route-takes-close-to-3-years)). It is human-led and service-priced. Haq does the line-by-line audit and the first letter in minutes, in the family's language, for an advisor or the family to send.
-- In this hackathon, **ClaimSathi** (Mohak-Singhal/claimsathi) helps prepare a health claim *before* it is filed: documents, amounts, missing information. Haq starts where that ends, *after* the insurer has paid less: it audits each deduction against the wording, works out what is owed, and drafts the grievance and escalation.
+- In this hackathon, **ClaimSathi** (Mohak-Singhal/claimsathi) helps prepare a health claim *before* it is filed: documents, amounts, missing information. Haq covers that step too (case 6), and then what follows: the insurer's query letter, the audit of each deduction against the wording, the grievance and the Ombudsman step, and before all of it the room choice at admission.
 - Policy-comparison and claim-assistance desks at brokers (for example Policybazaar's claim assistance) help with the insurer relationship, but they do not audit each deduction against the wording.
 
 ## Privacy (health data)
