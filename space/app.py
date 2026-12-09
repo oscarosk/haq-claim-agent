@@ -298,7 +298,7 @@ with gr.Blocks(title="Haq: a health claim, from admission to Ombudsman", delete_
                 "Here you can run its main step live on Superlinked SIE: check a short settlement against the policy. "
                 "The policy is Go Digit's Arogya Sanjeevani wording (UIN GODHLIP24179V022324). Sample claims are synthetic. "
                 "Nothing is sent to anyone. [Code](https://github.com/oscarosk/haq-claim-agent) · "
-                "[The claim, start to end](https://oscarosk.github.io/haq-claim-agent/) · [Claims desk demo](https://oscarosk.github.io/haq-claim-agent/#c1_kavita)")
+                "[On Telegram: @haq_claim_bot](https://t.me/haq_claim_bot) · [The claim, start to end](https://oscarosk.github.io/haq-claim-agent/) · [Claims desk demo](https://oscarosk.github.io/haq-claim-agent/#c1_kavita)")
     with gr.Tab("Try a sample claim"):
         pick = gr.Dropdown(list(SAMPLES), value=list(SAMPLES)[0], label="Sample claim")
         go_s = gr.Button("Audit this claim", variant="primary")
