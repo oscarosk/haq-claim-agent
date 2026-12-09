@@ -1,6 +1,7 @@
 """Blind held-out set: 10 claims written by a separate agent that saw only the policy wording and the IRDAI list,
 never Haq's code, cases or results (data/blind/README.md). Haq runs on them unchanged. Writes eval/blind/RESULTS.md.
 """
+import os
 import json
 import sys
 from datetime import date
@@ -40,6 +41,9 @@ out = ["# Blind held-out set: 10 claims Haq's builder did not write", "",
        f"**{exact}/{len(rows)} recoverable amounts exact.**", "",
        "| Case | Hand-worked | Haq | Lines with the right verdict | Questions and conditional amounts Haq raised |", "|---|---|---|---|---|"]
 out += [f"| {n} | ₹{w:,} | {'error' if g is None else f'₹{g:,}'} {'✓' if g == w else '✗'} | {lo} | {q or '–'} |" for n, w, g, lo, q in rows]
+if os.environ.get("HAQ_EVAL_DRY"):   # CI: check the headline number, write nothing
+    print(f"EVAL {exact}/{len(rows)}")
+    raise SystemExit(0)
 (Path(__file__).parent / "RESULTS.md").write_text("\n".join(out) + "\n")
 (Path(__file__).parent / "results.json").write_text(json.dumps(detail, indent=1, ensure_ascii=False))
 print("\n".join(out))

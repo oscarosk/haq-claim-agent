@@ -5,6 +5,7 @@ settlement letter photographed at an angle instead of given as a PDF. Haq runs u
 run is checked for the amount due and for every bill line it read. Writes eval/photos/RESULTS.md and results.json.
 """
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -67,6 +68,9 @@ def main(conds=None):
                    "ocr_route": r.get("ocr_route"), "questions": len(r["audit"]["questions"])}
             rows.append(row)
             print(cond, case_dir.name, row["haq"], exp, row["lines_read"], flush=True)
+    if os.environ.get("HAQ_EVAL_DRY"):   # CI: check the headline number, write nothing
+        print(f"EVAL {sum(1 for r in rows if r['exact'])}/{len(rows)}")
+        return rows
     (OUT / "results.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False))
     return rows
 

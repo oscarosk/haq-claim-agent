@@ -38,7 +38,7 @@ Every number links to the file it comes from.
 | An LLM doing the audit on SIE, same documents | 1/4 cases right, against Haq's 4/4 | [eval/cases](eval/cases/RESULTS.md) |
 | Predicting Ombudsman outcomes from real awards | 73–78%, **below** an 81% majority baseline, so Haq cites awards instead of predicting | [eval/ombudsman](eval/ombudsman/RESULTS.md) |
 | Cost of one claim, live, cache off | **846 SIE credits**, under ₹1 at the 1 credit = $0.00001 rate other entries quote (we could not confirm it in SIE's docs), to recover ₹11,495 | [live run](runs/) |
-| Unit tests | **94 passing** in CI | [tests/](tests/) |
+| Tests | **98 passing** in CI, including the blind (16/20), photo (30/30) and two-wording (12/12) evals re-run on every push from the recorded SIE responses | [tests/](tests/) · [replay test](tests/test_evals_replay.py) |
 
 <details><summary><b>हिंदी में</b></summary>
 
@@ -345,7 +345,7 @@ cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic ke
 pip install -e ".[llm,dev]"
 python -m haq.demo                 # all eight cases, writes runs/<timestamp>/; runs without a key by replaying
                                    # the recorded SIE responses (data/sie_replay.jsonl.gz); HAQ_NO_REPLAY=1 HAQ_NO_CACHE=1 calls SIE live
-python -m pytest tests             # 94 tests, offline (CI runs them on every push)
+python -m pytest tests             # 98 tests, offline, including the blind, photo and wording evals replayed (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)

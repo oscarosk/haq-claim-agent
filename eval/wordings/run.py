@@ -4,6 +4,7 @@ SBI General's Arogya Sanjeevani (SBIHLIP20180V011920, 2020) exempts only "cost o
 deduction; Go Digit's (GODHLIP24179V022324) also exempts consumables, implants and diagnostics. Expected values
 are worked by hand below. Writes eval/wordings/RESULTS.md.
 """
+import os
 import json
 import sys
 from datetime import date
@@ -40,5 +41,8 @@ out += [f"| {n} | {c} | {e} | ₹{w:,} | ₹{g:,} {'✓' if w == g else '✗'} |
 ok = sum(w == g for _, _, _, w, g, _ in rows)
 out += ["", f"**{ok}/{len(rows)} match.** Under SBI's 2020 wording only medicines are exempt, so the lab, consumables and implant cuts in "
         "c1, c4 and c5 become correct and Haq stops claiming them."]
+if os.environ.get("HAQ_EVAL_DRY"):   # CI: check the headline number, write nothing
+    print(f"EVAL {ok}/{len(rows)}")
+    raise SystemExit(0)
 (Path(__file__).parent / "RESULTS.md").write_text("\n".join(out) + "\n")
 print("\n".join(out))
