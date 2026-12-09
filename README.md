@@ -340,7 +340,8 @@ Hospital bills and discharge summaries are health data, and India's Digital Pers
 ```bash
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm,dev]"
-python -m haq.demo                 # all eight cases, writes runs/<timestamp>/
+python -m haq.demo                 # all eight cases, writes runs/<timestamp>/; runs without a key by replaying
+                                   # the recorded SIE responses (data/sie_replay.jsonl.gz); HAQ_NO_REPLAY=1 HAQ_NO_CACHE=1 calls SIE live
 python -m pytest tests             # 94 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
