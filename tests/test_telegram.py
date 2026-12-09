@@ -43,3 +43,17 @@ def test_summary_says_draft_waits_for_approval():
     text = tg.summary(r)
     assert "Rs 18,881" in text and "₹" not in text.split("\n")[0]
     assert "nothing is sent until you or your advisor approve it" in text
+
+
+def test_file_names_pick_the_slot(tmp_path):
+    sent = _stub(tmp_path)
+    tg.reset(2)
+    up = lambda m: tg.handle({"message": dict(chat={"id": 2}, **m)})
+    for name in ("pharmacy_bill_photo.jpg", "hospital_bill_photo.jpg"):
+        f = tmp_path / name
+        f.write_bytes(b"jpg")
+        up({"document": {"file_id": str(f), "file_name": name, "mime_type": "image/jpeg"}})
+    s = tg.CHATS[2]
+    assert s["pharmacy"].name == "pharmacy.jpg" and s["bill"].name == "bill.jpg" and s["letter"] is None
+    assert "Got the hospital bill" in sent[-1][1]
+    tg.reset(2)

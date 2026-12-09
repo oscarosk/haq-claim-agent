@@ -27,6 +27,7 @@ API = f"https://api.telegram.org/bot{TOKEN}"
 LANGS = {"hi": "Hindi", "en": "English", "mr": "Marathi", "ta": "Tamil"}
 APP = None          # the web app module (set by app.py), for its lock, rate limit and file helpers
 CHATS: dict[int, dict] = {}
+LOCKS: dict[int, threading.Lock] = {}     # one message at a time per chat, so files land in the order they were sent
 RUNS: dict[int, deque] = {}
 PER_CHAT_PER_HOUR = 3
 
@@ -83,6 +84,18 @@ def reset(chat: int) -> None:
     s = CHATS.pop(chat, None)
     if s:
         shutil.rmtree(s["dir"], ignore_errors=True)
+
+
+def _slot_by_name(name: str) -> str | None:
+    """A file's own name, when it says what it is, beats the order it arrived in."""
+    n = name.lower()
+    if "pharm" in n or "medicine" in n or "chemist" in n:
+        return "pharmacy"
+    if "letter" in n or "settlement" in n:
+        return "letter"
+    if "bill" in n or "invoice" in n:
+        return "bill"
+    return None
 
 
 def _next_ask(s: dict) -> str:
@@ -217,9 +230,10 @@ def handle(update: dict) -> None:
             if pdf:
                 s["letter"] = _download(doc["file_id"], s["dir"] / "letter.pdf")
                 return say(chat, "Got the settlement letter. " + _next_ask(s))
-            slot = "bill" if not s["bill"] else "letter" if not s["letter"] else "pharmacy"
+            slot = _slot_by_name(doc.get("file_name", "")) or ("bill" if not s["bill"] else "letter" if not s["letter"] else "pharmacy")
             s[slot] = _download(doc["file_id"], s["dir"] / f"{slot}.jpg")
-            return say(chat, f"Got it ({slot}). " + _next_ask(s))
+            return say(chat, {"bill": "Got the hospital bill.", "letter": "Got the settlement letter.",
+                              "pharmacy": "Got the pharmacy bill."}[slot] + " " + _next_ask(s))
         if m.get("voice") or m.get("audio"):
             v = m.get("voice") or m.get("audio")
             s["voice"] = _download(v["file_id"], s["dir"] / "voice.ogg")
@@ -232,8 +246,14 @@ def handle(update: dict) -> None:
             pass
 
 
+def _handle_in_order(update: dict) -> None:
+    chat = ((update.get("message") or {}).get("chat") or {}).get("id")
+    with LOCKS.setdefault(chat, threading.Lock()):
+        handle(update)
+
+
 def on_update(update: dict) -> None:
-    threading.Thread(target=handle, args=(update,), daemon=True).start()
+    threading.Thread(target=_handle_in_order, args=(update,), daemon=True).start()
 
 
 def register(app_url: str) -> None:
