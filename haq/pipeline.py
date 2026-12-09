@@ -27,7 +27,7 @@ from typing import Any
 
 from haq.config import rules
 from haq.rules import half_up
-from haq import conditions, heads, match, nppa, sie
+from haq import conditions, fields, heads, match, nppa, sie
 from haq.hindi_numbers import parse_amounts
 from haq.messages import compose, inr
 from haq.policy_text import read_policy, verify_quote
@@ -367,6 +367,9 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     conds = conditions.read(wording)
     stay = sum(l.days or 0 for l in lines if l.head in (Head.ROOM, Head.ICU)) or None
     summary_text = readings["discharge_summary.pdf"].text if "discharge_summary.pdf" in readings else ""
+    # A second, independent reading of the discharge summary (GLiNER2 on SIE), compared with code's below.
+    ner = fields.read(summary_text, case_dir.name) if summary_text else {}
+    cross_checks = []
     for k, l in enumerate(lines):
         cond = conds.get((l.irdai_item or "").upper()) if l.head == Head.NON_MEDICAL else None
         if cond and conditions.payable(l.irdai_item, l.description, stay, summary_text):
@@ -378,6 +381,17 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     insurer_paid = {f"L{i + 1}": (int(pairs[i]["approved"]) if i in pairs and pairs[i]["approved"] is not None else None)
                     for i in range(len(bill_rows))}
     audit = audit_deductions(lines, policy, insurer_paid)
+    if ner:
+        m = re.search(r"Date of discharge\W*(\d{1,2}[/.-]\d{1,2}[/.-]\d{4})", summary_text, re.I)
+        cross_checks.append(fields.check("date of discharge", fields._date(m.group(1)) if m else None, fields.discharge_date(ner)))
+    nights = fields.stay_nights(ner) if ner else None
+    if nights is not None and stay:
+        ok = stay <= nights + 1          # hospitals bill the day of admission and the day of discharge
+        cross_checks.append({"field": "room days billed against the stay", "code": f"{stay} room days on the bill",
+                             "model": f"{nights} nights between the summary's dates", "model_name": fields.NER, "agree": ok})
+        if not ok:
+            audit.questions.append(f"The bill charges {stay} room days, but the discharge summary's dates give a stay of {nights} nights; "
+                                   "ask the hospital to correct the room days")
     # The proportionate cut only applies if the hospital charges by room category (policy note 3). The documents never say,
     # so Haq assumes it does, and works out what would be due if it does not: a question for the hospital, not a claim.
     alt = None
@@ -418,6 +432,13 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
     sub_m = re.search(r"sub-?limit[^\n]{0,120}?:\s*Rs\.?\s?([\d,]+)", letter_md, re.I)
     docs_text = " ".join(x.text for x in readings.values() if x.kind in ("pdf", "photo"))
     is_cataract = bool(re.search(r"cataract|phaco|intraocular lens|\bIOL\b", docs_text, re.I))
+    if ner and (is_cataract or sub_m):
+        model_cat = fields.mentions(ner, r"cataract|phaco|intraocular")
+        cross_checks.append(fields.check("cataract treatment", is_cataract, model_cat))
+        if model_cat != is_cataract:
+            audit.questions.append("The discharge summary does not clearly say this was a cataract operation; "
+                                   "please confirm the diagnosis before the cataract sub-limit is checked")
+            is_cataract = False
     sublimit = None
     if si and facts.cataract_pct and (sub_m or is_cataract):
         cap = min(round(si * facts.cataract_pct / 100), facts.cataract_max)
@@ -474,7 +495,7 @@ def run_case(case_dir: Path, policy_wording: Path, today: date, family_lang: str
         "audit": {"billed": billed_total, "insurer_admitted": admitted, "insurer_paid": paid_total,
                   "policy_payable": (min(audit.settlement.total_payable, sublimit["correct_admitted"] - half_up(sublimit["correct_admitted"] * policy.copay_pct / 100))
                                      if sublimit and sublimit["is_cataract"] else audit.settlement.total_payable), "short_paid_before_copay": audit.short_paid,
-                  "copay": copay_check, "sublimit": sublimit, "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
+                  "copay": copay_check, "sublimit": sublimit, "cross_checks": cross_checks, "recoverable_from_insurer": audit.recoverable, "proportion": audit.settlement.ratio,
                   "if_no_room_category_billing": alt, "lowest_room_question": lowest_room,
                   "lines": _jsonable(audit.lines), "questions": audit.questions},
         "medicine_prices": {"possible_overcharge_by_hospital": overcharge, "lines": _jsonable(prices)},
@@ -538,7 +559,8 @@ def _why(wrong) -> str:
 
 
 def family_summary(wrong, policy: Policy, paid: int, billed: int, recoverable: int) -> str:
-    parts = ", ".join(f"{l.description.split('(')[0].split(' - ')[0].strip().lower()} by Rs {inr(l.at_stake)}" for l in wrong)
+    items = [f"{l.description.split('(')[0].split(' - ')[0].strip().lower()} by Rs {inr(l.at_stake)}" for l in wrong]
+    parts = items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
     copay = (f" This amount is after the {policy.copay_pct:g}% co-payment that your policy requires." if policy.copay_pct else "")
     if _why(wrong) == "room_limit":
         return (f"The insurer paid Rs {inr(paid)} of the Rs {inr(billed)} bill. It treated your room as over the limit, but your policy "

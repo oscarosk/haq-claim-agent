@@ -110,6 +110,7 @@ Haq is a **workflow**: its steps can be written down before the first document a
 |---|---|---|
 | Read the bill photos | Small model: `zai-org/GLM-OCR` (25 credits a photo); `LightOnOCR-3-4B` re-reads when the rows don't add up; the page is turned when it was photographed sideways | The bill's printed Total, and **each line against the "Claimed" amount in the insurer's own letter**: a different document, read by a different model ([planted-error test](eval/independent/RESULTS.md)) |
 | Read the PDFs | Small model: `docling` | The letter's own Total and co-payment line |
+| Pull the typed facts out of the discharge summary (dates, diagnosis, procedure, implant) | Code, and separately a small model: `fastino/gliner2-base-v1` (2 credits) | The two readings against each other: when they disagree on a fact that changes money or a deadline (the cataract sub-limit, room days against the stay, the filing deadline), Haq asks instead of choosing. Case 2's PDF layout makes them disagree on the discharge date, and Haq records it |
 | Hear the voice notes | Small model: `whisper-large-v3-turbo`, two passes | Amounts heard against the documents; an unclear reference becomes a question |
 | Read the rules from the policy wording (room limit, exempt heads, co-payment, documents list, deadlines) | Code | Every quote found word for word in the wording |
 | Say which IRDAI item or bill head a line is; what each uploaded file is; which listed document an insurer is asking for | Small models: `bge-m3` + `Qwen3-Reranker-4B`, with a score. Below the bar it says "not sure" or "not on the list" | [62 labelled lines](eval/matching/RESULTS.md) (0 costly errors); the expected answers of cases 6 and 7 |
@@ -134,7 +135,7 @@ Haq is a **workflow**: its steps can be written down before the first document a
 
 | The brief asks for | Where it is in Haq |
 |---|---|
-| Use SIE for the model work | 9 models on SIE, 8 in the product and 1 for evaluation ([table](#sie-models-used-and-where)); every call is logged with its credits ([`haq/sie.py`](haq/sie.py)); [what SIE adds](eval/no_sie/RESULTS.md), measured against Tesseract and fuzzy matching |
+| Use SIE for the model work | 10 models on SIE, 9 in the product and 1 for evaluation ([table](#sie-models-used-and-where)); every call is logged with its credits ([`haq/sie.py`](haq/sie.py)); [what SIE adds](eval/no_sie/RESULTS.md), measured against Tesseract and fuzzy matching |
 | Read at least three input formats and two languages | Bill photos (GLM-OCR, LightOnOCR fallback), PDFs (docling), voice notes (Whisper, two passes) and text; Hindi, Hinglish and English in, replies in 12 Indian languages ([`haq/read.py`](haq/read.py), [`haq/messages.py`](haq/messages.py)) |
 | Decide from the workflow's rules and history, and explain why | Rules read from the policy wording and quoted word for word ([`haq/policy_text.py`](haq/policy_text.py)); every rupee in plain Python ([`haq/rules.py`](haq/rules.py)); every line carries its reason and clause; real Ombudsman awards cited ([`haq/precedent.py`](haq/precedent.py)) |
 | Reply in the other person's language, with a guard model on every message, and money waiting for a person | Each reply passes a number check, a back-translation check and Qwen3Guard; nothing is sent until the family or advisor approves; the Ombudsman step waits for the 30-day rule |
@@ -243,6 +244,7 @@ Every model below is served by [SIE](https://github.com/superlinked/sie) Serverl
 | Reply in Hindi, and back-translation check | `tencent/Hy-MT2-1.8B` | `chat_completions` | [`haq/messages.py`](haq/messages.py) | 1,712 |
 | Meaning check of the back-translation | `BAAI/bge-m3` | `encode` | `back_similarity` | ~0 |
 | Guard on every outgoing message | `Qwen/Qwen3Guard-Gen-4B` | `chat_completions` | `guard` | 31 |
+| Discharge summary → dates, diagnosis, procedure, implant (a second reader, checked against code) | `fastino/gliner2-base-v1` | `extract` | [`haq/fields.py`](haq/fields.py) | 2 |
 | Real Ombudsman awards cited in the letters | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B` | `encode`, `score` | [`haq/precedent.py`](haq/precedent.py) | ~0 for bge-m3, plus one rerank |
 | Ombudsman precedents (evaluation) | `BAAI/bge-m3` + `Qwen/Qwen3-Reranker-4B`; `Qwen/Qwen3.8-27B-FP8` | `encode`, `score`, `chat_completions` | [`eval/ombudsman/predict.py`](eval/ombudsman/predict.py) | 6,416 for 118 awards |
 
@@ -320,7 +322,7 @@ Hospital bills and discharge summaries are health data, and India's Digital Pers
 cp .env.example .env    # SIE_API_KEY from console.superlinked.com; Anthropic key only for the comparison
 pip install -e ".[llm,dev]"
 python -m haq.demo                 # all eight cases, writes runs/<timestamp>/
-python -m pytest tests             # 79 tests, offline (CI runs them on every push)
+python -m pytest tests             # 83 tests, offline (CI runs them on every push)
 python eval/matching/run.py; python eval/reading/run.py; python eval/redteam/run.py
 python scripts/build_site.py       # rebuilds the demo page in docs/ from the latest run
 python eval/cases/compare.py       # the three-way comparison (needs ANTHROPIC_API_KEY)

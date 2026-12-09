@@ -211,6 +211,12 @@ def pre_filing(case_dir: Path, wording_path: Path, today: date, family_lang: str
     wording = wording_path.read_text()
     texts = {p.name: read_any(p).text for p in sorted((case_dir / "inputs").iterdir())}
     cl, facts = checklist(wording, texts, today)
+    # The discharge date sets the deadline, so a second reader (GLiNER2 on SIE) checks code's reading of it.
+    from haq import fields
+    summary = next((t for t in texts.values() if re.search(r"discharge summary", t, re.I)), "")
+    ner = fields.read(summary, f"{case_dir.name}_summary") if summary else {}
+    cross = [fields.check("date of discharge", facts["discharged"], fields.discharge_date(ner))] if ner else []
+    two_dates = bool(cross and cross[0]["agree"] is False)
     missing = [i for i in cl.items if i.applies == "yes" and not i.received]
     maybe = [i for i in cl.items if i.applies == "ask" and not i.received]
     unclear = [fk.file for fk in cl.files if fk.kind is None]
@@ -222,6 +228,9 @@ def pre_filing(case_dir: Path, wording_path: Path, today: date, family_lang: str
              "hospital_bill": "the final hospital bill with the break-up", "payment_receipt": "the payment receipts", "discharge_summary": "the discharge summary",
              "investigation_reports": "the test reports", "ot_notes": "the operation notes or the surgeon's certificate", "implant_invoice": "the implant sticker or invoice",
              "mlr_fir": "the MLC or FIR copy", "bank_details": "a cancelled cheque", "kyc": "the proposer's ID and address proof", "legal_heir": "the legal heir certificate"}
+    if two_dates:
+        when = (f"The discharge summary can be read as two different discharge dates ({facts['discharged']:%d %B %Y} and "
+                f"{fields.discharge_date(ner):%d %B %Y}). Please confirm the date, because the policy's {cl.deadline_days}-day limit counts from it. ")
     english = (f"I checked the papers you sent against the list in your policy. {when}"
                + (f"Still needed before filing: {', '.join(names[i.kind] for i in missing)}. " if missing else "Everything the policy lists is here. ")
                + (f"Needed only if made: {', '.join(names[i.kind] for i in maybe)}. " if maybe else "")
@@ -229,7 +238,7 @@ def pre_filing(case_dir: Path, wording_path: Path, today: date, family_lang: str
                + "Nothing has been sent to the insurer.")
     msg = compose("family", english, family_lang, context="Can I file my health insurance claim now?")
     return {"case": case_dir.name, "kind": "pre_filing", "today": today.isoformat(), "facts": {k: (v.isoformat() if isinstance(v, date) else v) for k, v in facts.items()},
-            "checklist": _jsonable(cl), "missing": [i.kind for i in missing], "ask": [i.kind for i in maybe], "unclear_files": unclear,
+            "cross_checks": cross, "checklist": _jsonable(cl), "missing": [i.kind for i in missing], "ask": [i.kind for i in maybe], "unclear_files": unclear,
             "messages": _jsonable([msg]), "where_to_get": {i.kind: WHERE[i.kind] for i in missing + maybe},
             "approval": {"status": "waiting_for_family", "items": ["message_1"]}, "sie": sie.LEDGER.summary()}
 

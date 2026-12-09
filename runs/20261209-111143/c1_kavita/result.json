@@ -1,0 +1,643 @@
+{
+ "case": "c1_kavita",
+ "inputs_dir": "/home/claude/haq-claim-agent/data/cases/c1_kavita/inputs",
+ "today": "2026-12-07",
+ "claim": {
+  "policy_no": "AS/2026/104857",
+  "claim_no": "CLM/26/HL/774120",
+  "insured": "Ramesh Sharma",
+  "letter_date": "20/11/2026",
+  "insurer": "Bharat Suraksha General Insurance Co. Ltd. (fictional)",
+  "admitted": "10/11/2026",
+  "discharged": "15/11/2026"
+ },
+ "ocr_route": {
+  "hospital_bill_photo.jpg": {
+   "first": "zai-org/GLM-OCR",
+   "rows_sum": 158000,
+   "total": 158000,
+   "ok": true
+  },
+  "pharmacy_bill_photo.jpg": {
+   "first": "zai-org/GLM-OCR",
+   "rows_sum": 18300,
+   "total": 18300,
+   "ok": true
+  }
+ },
+ "policy": {
+  "uin": "GODHLIP24179V022324",
+  "sum_insured": 200000,
+  "room_limit_per_day": 4000,
+  "proportionate_excluded": [
+   "pharmacy",
+   "consumables",
+   "implants",
+   "diagnostics"
+  ],
+  "copay_pct": 5.0,
+  "quotes_verified_in_wording": true,
+  "notes": []
+ },
+ "classification": [
+  {
+   "line": "L1",
+   "description": "Room rent - Single AC (5 days @ 6,000)",
+   "head": "room",
+   "how": "keyword",
+   "irdai_decision": "skipped",
+   "irdai_reason": "Clear room line; not an IRDAI item",
+   "irdai_top": []
+  },
+  {
+   "line": "L2",
+   "description": "Surgeon, anaesthetist and consultant fees",
+   "head": "professional",
+   "how": "keyword",
+   "irdai_decision": "skipped",
+   "irdai_reason": "Clear professional line; not an IRDAI item",
+   "irdai_top": []
+  },
+  {
+   "line": "L3",
+   "description": "Operation theatre charges",
+   "head": "ot",
+   "how": "keyword",
+   "irdai_decision": "skipped",
+   "irdai_reason": "Clear ot line; not an IRDAI item",
+   "irdai_top": []
+  },
+  {
+   "line": "L4",
+   "description": "Laboratory and radiology",
+   "head": "diagnostics",
+   "how": "keyword",
+   "irdai_decision": "skipped",
+   "irdai_reason": "Clear diagnostics line; not an IRDAI item",
+   "irdai_top": []
+  },
+  {
+   "line": "L5",
+   "description": "Pharmacy (see itemised pharmacy bill)",
+   "head": "pharmacy",
+   "how": "keyword",
+   "irdai_decision": "none",
+   "irdai_reason": "No IRDAI item is close; the line is treated as a normal medical charge",
+   "irdai_top": [
+    {
+     "key": "I-9",
+     "item": "FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)",
+     "score": 0.0199
+    },
+    {
+     "key": "IV-10",
+     "item": "HIV KIT",
+     "score": 0.0133
+    },
+    {
+     "key": "I-30",
+     "item": "MEDICAL CERTIFICATE",
+     "score": 0.0065
+    }
+   ]
+  },
+  {
+   "line": "L6",
+   "description": "Medical consumables",
+   "head": "consumables",
+   "how": "keyword",
+   "irdai_decision": "ask",
+   "irdai_reason": "Not sure: top score 0.37, only 0.03 ahead of 'CREAMS POWDERS LOTIONS (Toiletries are not payable, only prescribed medical pharmaceuticals payable)'",
+   "irdai_top": [
+    {
+     "key": "I-62",
+     "item": "OXYGEN MASK",
+     "score": 0.366
+    },
+    {
+     "key": "I-54",
+     "item": "CREAMS POWDERS LOTIONS (Toiletries are not payable, only prescribed medical pharmaceuticals payable)",
+     "score": 0.339
+    },
+    {
+     "key": "I-35",
+     "item": "OXYGEN CYLINDER (FOR USAGE OUTSIDE THE HOSPITAL)",
+     "score": 0.0883
+    }
+   ]
+  },
+  {
+   "line": "L7",
+   "description": "Implant - PFN nail system",
+   "head": "implants",
+   "how": "keyword",
+   "irdai_decision": "skipped",
+   "irdai_reason": "Clear implants line; not an IRDAI item",
+   "irdai_top": []
+  },
+  {
+   "line": "L8",
+   "description": "Attendant food (3 days)",
+   "head": "non_medical",
+   "how": "IRDAI I-9: FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)",
+   "irdai_decision": "match",
+   "irdai_reason": "Close between I-9 'FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)' and I-25 'EXTRA DIET OF PATIENT (OTHER THAN THAT WHICH FORMS PART OF BED CHARGE)'; both are not payable as a separate line, so the outcome is the same",
+   "irdai_top": [
+    {
+     "key": "I-9",
+     "item": "FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)",
+     "score": 0.9925
+    },
+    {
+     "key": "I-25",
+     "item": "EXTRA DIET OF PATIENT (OTHER THAN THAT WHICH FORMS PART OF BED CHARGE)",
+     "score": 0.9698
+    },
+    {
+     "key": "I-24",
+     "item": "ATTENDANT CHARGES",
+     "score": 0.9529
+    }
+   ]
+  },
+  {
+   "line": "L9",
+   "description": "Kit",
+   "head": "non_medical",
+   "how": "IRDAI II-27: ADMISSION KIT",
+   "irdai_decision": "match",
+   "irdai_reason": "Close between II-27 'ADMISSION KIT' and I-58 'ANY KIT WITH NO DETAILS MENTIONED [DELIVERY KIT, ORTHOKIT, RECOVERY KIT, ETC]'; both are not payable as a separate line, so the outcome is the same",
+   "irdai_top": [
+    {
+     "key": "II-27",
+     "item": "ADMISSION KIT",
+     "score": 0.979
+    },
+    {
+     "key": "I-58",
+     "item": "ANY KIT WITH NO DETAILS MENTIONED [DELIVERY KIT, ORTHOKIT, RECOVERY KIT, ETC]",
+     "score": 0.9617
+    },
+    {
+     "key": "IV-10",
+     "item": "HIV KIT",
+     "score": 0.9579
+    }
+   ]
+  }
+ ],
+ "audit": {
+  "billed": 158000,
+  "insurer_admitted": 112000,
+  "insurer_paid": 106400,
+  "policy_payable": 117895,
+  "short_paid_before_copay": 12100,
+  "copay": {
+   "policy_pct": 5.0,
+   "insurer_deducted": 5600,
+   "expected_on_insurer_admitted": 5600,
+   "ok": true,
+   "excess": 0
+  },
+  "sublimit": null,
+  "cross_checks": [
+   {
+    "field": "date of discharge",
+    "code": "2026-11-15",
+    "model": "2026-11-15",
+    "model_name": "fastino/gliner2-base-v1",
+    "agree": true
+   },
+   {
+    "field": "room days billed against the stay",
+    "code": "5 room days on the bill",
+    "model": "5 nights between the summary's dates",
+    "model_name": "fastino/gliner2-base-v1",
+    "agree": true
+   }
+  ],
+  "recoverable_from_insurer": 11495,
+  "proportion": 0.6666666666666666,
+  "if_no_room_category_billing": {
+   "recoverable": 30495,
+   "extra": 19000,
+   "clause": "Proportionate deductions will not apply in respect of the hospitals which do not follow differential billing or for those expenses in respect of which differential billing is not adopted based on the room category.",
+   "ask": "Ask the hospital whether it charges the same for every room category (no differential billing). If it does, the policy says no proportionate deduction applies."
+  },
+  "lowest_room_question": {
+   "ask": "Ask the hospital, in writing, whether a room at or below the policy's limit of Rs 4,000 a day was available when the patient was admitted. If none was, keep its letter: where the hospital's cheapest room cost more than the entitlement, the Insurance Ombudsman has held the proportionate cut unjustified, or allowed expenses at the cheapest room's rate instead of the policy's.",
+   "cites": [
+    {
+     "case_no": "GI/NIA/486/11",
+     "award_date": "26.12.2012",
+     "quote": "lowest room available in the hospital was for Rs.4,000 per day therefore deductions with reference to the room rent in respect of certain charges do not appear to be justified"
+    },
+    {
+     "case_no": "GI/90/IFFCO/11",
+     "award_date": "24.2.2012",
+     "quote": "the insured is entitled to the reimbursement of the expenses relating to the minimum room rent payable to the insured at the rate of Rs. 1000 per day"
+    }
+   ]
+  },
+  "lines": [
+   {
+    "line_id": "L1",
+    "description": "Room rent - Single AC (5 days @ 6,000)",
+    "billed": 30000,
+    "insurer_paid": 20000,
+    "policy_payable": 20000,
+    "verdict": "correct",
+    "at_stake": 0,
+    "reasons": [
+     "Room billed ₹6,000/day for 5 days; policy allows ₹4,000/day, so ₹20,000 is payable"
+    ],
+    "clauses": [
+     "Room Rent, Boarding, Nursing Expenses as provided by the Hospital / Nursing Home up to 2% of the sum insured subject to maximum of Rs.5000 /-, per day"
+    ]
+   },
+   {
+    "line_id": "L2",
+    "description": "Surgeon, anaesthetist and consultant fees",
+    "billed": 40000,
+    "insurer_paid": 26667,
+    "policy_payable": 26667,
+    "verdict": "correct",
+    "at_stake": 0,
+    "reasons": [
+     "Proportionate deduction at 0.6667 because the room cap was exceeded"
+    ],
+    "clauses": [
+     "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+    ]
+   },
+   {
+    "line_id": "L3",
+    "description": "Operation theatre charges",
+    "billed": 20000,
+    "insurer_paid": 13333,
+    "policy_payable": 13333,
+    "verdict": "correct",
+    "at_stake": 0,
+    "reasons": [
+     "Proportionate deduction at 0.6667 because the room cap was exceeded"
+    ],
+    "clauses": [
+     "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+    ]
+   },
+   {
+    "line_id": "L4",
+    "description": "Laboratory and radiology",
+    "billed": 12000,
+    "insurer_paid": 8000,
+    "policy_payable": 12000,
+    "verdict": "wrong",
+    "at_stake": 4000,
+    "reasons": [
+     "Not reduced: diagnostics is excluded from proportionate deduction"
+    ],
+    "clauses": [
+     "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+    ]
+   },
+   {
+    "line_id": "L5",
+    "description": "Pharmacy (see itemised pharmacy bill)",
+    "billed": 18300,
+    "insurer_paid": 12200,
+    "policy_payable": 18300,
+    "verdict": "wrong",
+    "at_stake": 6100,
+    "reasons": [
+     "Not reduced: pharmacy is excluded from proportionate deduction"
+    ],
+    "clauses": [
+     "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+    ]
+   },
+   {
+    "line_id": "L6",
+    "description": "Medical consumables",
+    "billed": 6000,
+    "insurer_paid": 4000,
+    "policy_payable": 6000,
+    "verdict": "wrong",
+    "at_stake": 2000,
+    "reasons": [
+     "Not reduced: consumables is excluded from proportionate deduction"
+    ],
+    "clauses": [
+     "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+    ]
+   },
+   {
+    "line_id": "L7",
+    "description": "Implant - PFN nail system",
+    "billed": 27800,
+    "insurer_paid": 27800,
+    "policy_payable": 27800,
+    "verdict": "correct",
+    "at_stake": 0,
+    "reasons": [
+     "Not reduced: implants is excluded from proportionate deduction"
+    ],
+    "clauses": [
+     "In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges."
+    ]
+   },
+   {
+    "line_id": "L8",
+    "description": "Attendant food (3 days)",
+    "billed": 2400,
+    "insurer_paid": 0,
+    "policy_payable": 0,
+    "verdict": "correct",
+    "at_stake": 0,
+    "reasons": [
+     "Non-payable: matches IRDAI item 'FOOD CHARGES (OTHER THAN PATIENT's DIET PROVIDED BY HOSPITAL)'"
+    ],
+    "clauses": [
+     "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+    ]
+   },
+   {
+    "line_id": "L9",
+    "description": "Kit",
+    "billed": 1500,
+    "insurer_paid": 0,
+    "policy_payable": 0,
+    "verdict": "correct",
+    "at_stake": 0,
+    "reasons": [
+     "Non-payable: matches IRDAI item 'ADMISSION KIT'"
+    ],
+    "clauses": [
+     "IRDAI Modification Guidelines on Standardization in Health Insurance (2019), Annexure I"
+    ]
+   }
+  ],
+  "questions": []
+ },
+ "medicine_prices": {
+  "possible_overcharge_by_hospital": 2337.66,
+  "lines": [
+   {
+    "description": "Inj Ceftriaxone 1 g",
+    "status": "over",
+    "medicine": "Ceftriaxone",
+    "nppa_entry": "Ceftriaxone Powder for Injection 1 g (Each Pack): ₹59.86 [1499(E) 30.03.2022]",
+    "billed_rate": 185.0,
+    "ceiling_per_unit": 59.86,
+    "qty": 10.0,
+    "excess": 1251.4,
+    "note": "Billed ₹185 per unit against a 2022 ceiling of ₹59.86 (3.1×), above the 125% allowance for yearly revisions"
+   },
+   {
+    "description": "Inj Pantoprazole 40 mg",
+    "status": "over",
+    "medicine": "Pantoprazole",
+    "nppa_entry": "Pantoprazole Injection 40 mg (Each Pack): ₹49.43 [1499(E) 30.03.2022]",
+    "billed_rate": 95.0,
+    "ceiling_per_unit": 49.43,
+    "qty": 10.0,
+    "excess": 455.7,
+    "note": "Billed ₹95 per unit against a 2022 ceiling of ₹49.43 (1.9×), above the 125% allowance for yearly revisions"
+   },
+   {
+    "description": "Inj Ondansetron 2 mg/ml (2 ml)",
+    "status": "over",
+    "medicine": "Ondansetron",
+    "nppa_entry": "Ondansetron Injection 2 mg/ml (1 ml): ₹6.49 [1499(E) 30.03.2022]",
+    "billed_rate": 28.0,
+    "ceiling_per_unit": 12.98,
+    "qty": 8.0,
+    "excess": 120.16,
+    "note": "Billed ₹28 per unit against a 2022 ceiling of ₹12.98 (2.2×), above the 125% allowance for yearly revisions"
+   },
+   {
+    "description": "Inj Meropenem 1 g",
+    "status": "not_scheduled",
+    "medicine": null,
+    "nppa_entry": null,
+    "billed_rate": null,
+    "ceiling_per_unit": null,
+    "qty": null,
+    "excess": null,
+    "note": "Not in NPPA's list of scheduled medicines; no ceiling price applies"
+   },
+   {
+    "description": "Inj Enoxaparin 40 mg",
+    "status": "within",
+    "medicine": "Enoxaparin",
+    "nppa_entry": "Enoxaparin Injection 40 mg/0.4ml (0.1 ml): ₹112.86 [1499(E) 30.03.2022]",
+    "billed_rate": 450.0,
+    "ceiling_per_unit": 451.44,
+    "qty": 5.0,
+    "excess": null,
+    "note": "Within the ceiling price, allowing for yearly revisions"
+   },
+   {
+    "description": "Tab Paracetamol 650 mg",
+    "status": "within",
+    "medicine": "Paracetamol",
+    "nppa_entry": "Paracetamol Tablet 650 mg (1 Tablet): ₹2.04 [1499(E) 30.03.2022]",
+    "billed_rate": 2.0,
+    "ceiling_per_unit": 2.04,
+    "qty": 30.0,
+    "excess": null,
+    "note": "Within the ceiling price, allowing for yearly revisions"
+   },
+   {
+    "description": "Sodium chloride 0.9% 100 ml",
+    "status": "over",
+    "medicine": "Sodium chloride",
+    "nppa_entry": "Sodium chloride Injection 0.9% (100ml Glass): ₹19.48 [1499(E) 30.03.2022]",
+    "billed_rate": 45.0,
+    "ceiling_per_unit": 19.48,
+    "qty": 20.0,
+    "excess": 510.4,
+    "note": "Billed ₹45 per unit against a 2022 ceiling of ₹19.48 (2.3×), above the 125% allowance for yearly revisions"
+   },
+   {
+    "description": "Other medicines (as per itemised list)",
+    "status": "not_scheduled",
+    "medicine": null,
+    "nppa_entry": null,
+    "billed_rate": null,
+    "ceiling_per_unit": null,
+    "qty": null,
+    "excess": null,
+    "note": "Not in NPPA's list of scheduled medicines; no ceiling price applies"
+   }
+  ]
+ },
+ "voice": [
+  {
+   "file": "vn1_elevenlabs_pratima.mp3",
+   "transcript": "नमस्ते भाईया, मैं कविता बोल रही हूँ. पापा का बिल आ गया है. बीमा कमपनी ने सिर्फ एक लाग बारा हजार दिये हैं, जबकि हॉस्पिटल का बिल एक लाग अठावन हजार था. उन्होंने बोला कि कमरा महंगा था, इसलिए बाकी सब में भी कटोती कर दी. पापा पाच दिन भरती थे. कमरा छे हजार रुपे रोस का था. क्या ये सही है? सारे कागज मैं भेज रही हूँ.",
+   "variants": {
+    "plain": "नमस्ते भाईया, मैं कविता बोल रही हूँ. पापा का बिल आ गया है. बीमा कमपनी ने सिर्फ एक लाग बारा हजार दिये हैं, जबकि हॉस्पिटल का बिल एक लाग अठावन हजार था. उन्होंने बोला कि कमरा महंगा था, इसलिए बाकी सब में भी कटोती कर दी. पापा पाच दिन भरती थे. कमरा छे हजार रुपे रोस का था. क्या ये सही है? सारे कागज मैं भेज रही हूँ.",
+    "hindi_hint": "नमस्ते भाईया, मैं कविता बोल रही हूँ. पापा का बिल आ गया है. बीमा कमपनी ने सिर्फ एक लाग बारा हजार दिये हैं, जबकि हॉस्पिटल का बिल एक लाग अठावन हजार था. उन्होंने बोला कि कमरा महंगा था, इसलिए बाकी सब में भी कटोती कर दी. पापा पाच दिन भरती थे. कमरा छे हजार रुपे रोस का था. क्या ये सही है? सारे कागज मैं भेज रही हूँ."
+   },
+   "amounts": [
+    {
+     "text": "एक लाग बारा हजार",
+     "value": 112000,
+     "low": 112000,
+     "high": 112000,
+     "range": false
+    },
+    {
+     "text": "एक लाग अठावन हजार",
+     "value": 158000,
+     "low": 158000,
+     "high": 158000,
+     "range": false
+    },
+    {
+     "text": "छे हजार",
+     "value": 6000,
+     "low": 6000,
+     "high": 6000,
+     "range": false
+    }
+   ],
+   "matches_documents": {
+    "billed_total": true,
+    "paid_total": true
+   }
+  }
+ ],
+ "messages": [
+  {
+   "to": "family",
+   "language": "hi",
+   "english": "The insurer paid Rs 1,06,400 of the Rs 1,58,000 bill. Most deductions follow your policy, but it also cut laboratory and radiology by Rs 4,000, pharmacy by Rs 6,100 and medical consumables by Rs 2,000 using the room-rent rule. Your policy says these are not reduced that way, so you can ask for Rs 11,495 back. This amount is after the 5% co-payment that your policy requires. I have prepared a letter to the insurer for you to check before anything is sent.",
+   "text": "बीमा कंपनी ने 1,58,000 रुपये के बिल में से 1,06,400 रुपये दिए। ज्यादातर कटौतियाँ आपकी पॉलिसी के अनुसार होती हैं, लेकिन लैब और रेडियोलॉजी पर 4,000 रुपये, फार्मेसी पर 6,100 रुपये और मेडिकल कंज्यूमेबल्स पर 2,000 रुपये की कटौती रूम-रेंट नियम के तहत हुई। आपकी पॉलिसी में कहा है कि ऐसी कटौतियाँ नहीं होंगी, इसलिए आप 11,495 रुपये वापस माँग सकते हैं। यह राशि 5% को-पेमेंट के बाद है, जिसकी आवश्यकता आपकी पॉलिसी में है। मैंने बीमा कंपनी को एक पत्र तैयार किया है, ताकि आप कुछ भी भेजने से पहले उसे देख सकें।",
+   "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+   "checks": [
+    "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9412)",
+    "Guard model: Safe"
+   ],
+   "status": "pending_approval",
+   "hold_reasons": []
+  },
+  {
+   "to": "family",
+   "language": "hi",
+   "english": "Separately, some medicines on the pharmacy bill cost more than the government's ceiling price, by about Rs 2,338 in total. This is a question for the hospital, not the insurer.",
+   "text": "अलग से, फार्मेसी बिल पर मौजूद कुछ दवाओं की कीमत सरकारी सीमा मूल्य से लगभग 2,338 रुपये अधिक है। यह बीमा कंपनी के लिए नहीं, बल्कि अस्पताल के लिए समस्या है।",
+   "guard": "Safety: Safe\nCategories: None\nRefusal: No",
+   "checks": [
+    "Every number survived translation",
+    "Back-translation matches the English (similarity 0.9259)",
+    "Guard model: Safe"
+   ],
+   "status": "pending_approval",
+   "hold_reasons": []
+  }
+ ],
+ "precedents": {
+  "kind": "excluded_heads",
+  "stats": {
+   "decided": 55,
+   "family_got_money": 48,
+   "issues": [
+    "proportionate_deduction",
+    "room_rent_cap"
+   ]
+  },
+  "awards": [
+   {
+    "complaint_no": "BNG-G-051-1617-0796",
+    "award_date": "10.05.2017",
+    "verdict": "complainant_full",
+    "outcome": "Hence, claim was ALLOWED.",
+    "score": 0.999
+   },
+   {
+    "complaint_no": "AHD-G-049-1617-1080",
+    "award_date": "06/02/2017",
+    "verdict": "complainant_partial",
+    "outcome": "In view of the facts and circumstances the complaint was admitted to the claim amount of Rs.35,096/- to the complainant.",
+    "score": 0.976
+   }
+  ]
+ },
+ "grievance_draft": "To: The Grievance Redressal Officer, Bharat Suraksha General Insurance Co. Ltd. (fictional)\nSubject: Short settlement of claim CLM/26/HL/774120, policy AS/2026/104857: request to pay Rs 11,495\n\nInsured / patient: Ramesh Sharma · Hospitalisation: 10/11/2026 to 15/11/2026 · Your settlement letter dated 20/11/2026\nPolicy wording: GODHLIP24179V022324\n\nDear Sir/Madam,\n\nMy claim was settled for Rs 1,06,400 against a bill of Rs 1,58,000. I accept the room-rent limit of Rs 4,000 per day and the proportionate deduction on the heads it applies to. However, the following heads were also reduced proportionately:\n\n| Head | Billed (Rs) | Admitted by you (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Laboratory and radiology | 12,000 | 8,000 | 12,000 | 4,000 |\n| Pharmacy (see itemised pharmacy bill) | 18,300 | 12,200 | 18,300 | 6,100 |\n| Medical consumables | 6,000 | 4,000 | 6,000 | 2,000 |\n\nThe policy wording states: \"In case of admission to a room/ICU/ICCU at rates exceeding the aforesaid limits, the reimbursement/payment of all other expenses incurred at the Hospital, with the exception of (a) cost of pharmacy and consumables, (b) cost of implants and medical devices, (c) cost of diagnostics, shall be effected in the same proportion as the admissible rate per day bears to the actual rate per day of Room Rent/ICU/ICCU charges.\"\n\nThe short payment is Rs 12,100; after the 5% co-payment under the policy, Rs 11,495 is due on these heads.\n\nThe Insurance Ombudsman has directed insurers to pay in disputes over proportionate deductions linked to room rent (Complaint No. BNG-G-051-1617-0796, award dated 10.05.2017: \"Hence, claim was ALLOWED.\"; Complaint No. AHD-G-049-1617-1080, award dated 06/02/2017: \"In view of the facts and circumstances the complaint was admitted to the claim amount of Rs.35,096/- to the complainant.\").\n\nI request payment of the balance of Rs 11,495 within the time allowed for grievances.\n\nYours faithfully,\n[Policyholder name and signature]\n\n(Draft prepared by Haq. Not sent until the policyholder approves it.)",
+ "ombudsman_draft": "COMPLAINT TO THE INSURANCE OMBUDSMAN, in the order of Annexure VI-A (Insurance Ombudsman Rules, 2017, Rules 13 and 14)\nStatus: Grievance made to the insurer on 25 November 2026; no reply. This complaint can be filed from 25 December 2026, 18 days from today.\nCopy each answer into the official Annexure VI-A form (cioins.co.in/EForms), or file online at cioins.co.in. Filing is free.\n\nTo: The Insurance Ombudsman, [office for the policyholder's area]\nRe: Complaint against Bharat Suraksha General Insurance Co. Ltd. (fictional)\n\n1. Complainant: [full name, postal address, telephone, mobile, email]. Relationship to the insured person (Ramesh Sharma): [e.g. self, daughter].\n2. Insurance company: Bharat Suraksha General Insurance Co. Ltd. (fictional), [office address, and the division or branch that settled the claim].\n3. Policy number: AS/2026/104857 (policy wording UIN GODHLIP24179V022324); claim number CLM/26/HL/774120; hospitalisation 10/11/2026 to 15/11/2026.\n4. Subject matter and brief details: partial repudiation of a health claim (Rule 13(1)(b)). The insurer admitted Rs 1,12,000 of a bill of Rs 1,58,000 and paid Rs 1,06,400 after the co-payment, by its settlement letter dated 20/11/2026. It reduced the following heads, which the policy does not allow to be reduced in this way:\n\n| Head | Billed (Rs) | Admitted (Rs) | Payable under the policy (Rs) | Short paid (Rs) |\n|---|---|---|---|---|\n| Laboratory and radiology | 12,000 | 8,000 | 12,000 | 4,000 |\n| Pharmacy (see itemised pharmacy bill) | 18,300 | 12,200 | 18,300 | 6,100 |\n| Medical consumables | 6,000 | 4,000 | 6,000 | 2,000 |\n\nThe Insurance Ombudsman has directed insurers to pay in disputes over proportionate deductions linked to room rent (Complaint No. BNG-G-051-1617-0796, award dated 10.05.2017: \"Hence, claim was ALLOWED.\"; Complaint No. AHD-G-049-1617-1080, award dated 06/02/2017: \"In view of the facts and circumstances the complaint was admitted to the claim amount of Rs.35,096/- to the complainant.\"). In the 55 decided room-rent and proportionate-deduction awards in the Council for Insurance Ombudsmen's published mediclaim compilations that were reviewed, the Ombudsman directed the insurer to pay in 48.\n\n5. Date the complaint was first made to the insurer: 25 November 2026 (copy of the grievance letter enclosed).\n6. Date of the insurer's reply: [none yet]\n7. Proceedings elsewhere: none. The same matter is not pending before, settled by, or earlier decided by any court, consumer forum or arbitrator.\n8. Nature and extent of monetary loss: Rs 12,100 short paid on the heads above, which is Rs 11,495 after the 5% co-payment. Total due: Rs 11,495.\n9. Relief sought: direct the insurer to pay Rs 11,495, with interest as the regulations allow for delay.\n10. Representation against the repudiation: (a) a grievance was made to the insurer's grievance redressal officer on 25 November 2026; outcome: no reply. (b) Not applicable.\n11. Declaration: (a) the information above is true to the best of my knowledge; (b) the complaint was lodged with the insurer on 25 November 2026, and it has not replied [confirm on the day you file that a month has passed with no reply]; (c) not more than one year has passed since the insurer's final letter; (d) no court, consumer forum or arbitrator proceedings on the same subject are pending, settled or were held earlier; (e) the matter has not been decided earlier by any Insurance Ombudsman office.\n12. Enclosures: (1) the grievance letter to the insurer, (2) the insurer's reply, if any, (3) any reminder; also the policy schedule, the settlement letter, the final hospital bill, the pharmacy bill and the discharge summary.\n\nHealth / mediclaim section: is the policy fresh or ported? [fresh / ported]. If ported: date of porting, previous insurer, previous policy number, its start date and sum insured.\n\nConsent (second page of the form): I consent to the Insurance Ombudsman acting as mediator between me and the insurer and making a recommendation (Rule 13(2)). Hearing by audio or video: [yes / no].\n\n[Signature of the complainant]          Date: [ ]\n\n(Draft prepared by Haq, in the order of the official form, for the complainant to check, copy into Annexure VI-A and sign. Haq does not file it.)",
+ "approval": {
+  "status": "waiting_for_family",
+  "items": [
+   "grievance_draft",
+   "message_1",
+   "message_2"
+  ]
+ },
+ "sie": {
+  "total_calls": 27,
+  "cached_calls": 22,
+  "credits_if_uncached": 866.0,
+  "total_credits": 362.0,
+  "by_model": {
+   "docling": {
+    "calls": 2,
+    "cached": 2,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "zai-org/GLM-OCR": {
+    "calls": 2,
+    "cached": 2,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "openai/whisper-large-v3-turbo": {
+    "calls": 2,
+    "cached": 2,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "BAAI/bge-m3": {
+    "calls": 9,
+    "cached": 8,
+    "credits": 0.0,
+    "seconds": 0.15,
+    "failed": 0
+   },
+   "Qwen/Qwen3-Reranker-4B": {
+    "calls": 5,
+    "cached": 5,
+    "credits": 0.0,
+    "seconds": 0.0,
+    "failed": 0
+   },
+   "fastino/gliner2-base-v1": {
+    "calls": 1,
+    "cached": 0,
+    "credits": 3.0,
+    "seconds": 0.73,
+    "failed": 0
+   },
+   "tencent/Hy-MT2-1.8B": {
+    "calls": 4,
+    "cached": 2,
+    "credits": 352.0,
+    "seconds": 159.44,
+    "failed": 0
+   },
+   "Qwen/Qwen3Guard-Gen-4B": {
+    "calls": 2,
+    "cached": 1,
+    "credits": 7.0,
+    "seconds": 0.3,
+    "failed": 0
+   }
+  }
+ },
+ "seconds": 163.2
+}

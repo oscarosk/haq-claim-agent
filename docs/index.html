@@ -218,6 +218,7 @@ details.md summary{cursor:pointer;font-weight:600;font-size:18px}
 .plan li{margin:6px 0}
 .jr .fine{font-size:14px;color:var(--faint);margin-top:14px;max-width:80ch}
 @media (max-width:760px){.bar nav{overflow-x:auto;scrollbar-width:none}.bar nav a{white-space:nowrap}.jr h1{font-size:30px}.versus{grid-template-columns:1fr}.versus>div+div{border-left:0;border-top:1px solid var(--rule)}.versus .amt{font-size:40px}.stages li{grid-template-columns:44px 1fr}.stages li>.does,.stages li>.proofof{grid-column:2}.stages .proofof{text-align:left}.market{grid-template-columns:1fr}}
+.twice{margin:14px 0;font-size:15px}.twice summary{cursor:pointer;font-weight:600}.twice table{margin-top:8px;border-collapse:collapse}.twice td,.twice th{padding:4px 10px;border-bottom:1px solid var(--rule);text-align:left}.twice small{display:block;color:var(--faint);margin-top:6px}
 </style>
 </head>
 <body>
@@ -318,6 +319,9 @@ function markup(c){
     </div>
     <div class="margin-total ${owed?"":"ok"}">${owed?`${inr(owed)} owed to the family`:"Every deduction is correct"}</div>
   </div>
+  ${(a.cross_checks||[]).length?`<details class="twice"><summary>Discharge summary read twice: ${a.cross_checks.filter(x=>x.agree).length} of ${a.cross_checks.length} facts agree</summary>
+    <table><tr><th>Fact</th><th>Code read</th><th>GLiNER2 on SIE read</th><th></th></tr>${a.cross_checks.map(x=>`<tr><td>${esc(x.field)}</td><td>${esc(String(x.code))}</td><td>${esc(String(x.model))}</td><td>${x.agree?"agree":x.agree===false?"<b>disagree</b>":"one reader"}</td></tr>`).join("")}</table>
+    <small>When the two readers disagree on a fact that changes money or a deadline, Haq asks instead of choosing. In a settlement check the discharge date changes no amount, so a disagreement there is only recorded.</small></details>`:""}
   ${a.sublimit&&a.sublimit.excess?`<blockquote>“${esc(a.sublimit.quote)}”<br><small>Policy wording ${esc(c.policy.uin)}, found word for word</small></blockquote>`:""}
   ${(a.questions||[]).map(q=>`<div class="ask"><b>Asked before claiming:</b> ${esc(q)}</div>`).join("")}
   <p class="hint">Select a line to see the reason and the policy clause behind it.</p>`;

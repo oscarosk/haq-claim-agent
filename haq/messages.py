@@ -59,7 +59,7 @@ def _sentences(text: str) -> list[str]:
 
 GLOSSARY = {"policy": "पॉलिसी", "insurer": "बीमा कंपनी", "consumables": "कंज्यूमेबल्स", "Ombudsman": "बीमा लोकपाल",
             "laboratory": "लैब", "co-payment": "को-पेमेंट", "medical records department": "मेडिकल रिकॉर्ड विभाग",
-            "discharge": "डिस्चार्ज"}
+            "discharge": "डिस्चार्ज", "operation theatre": "ऑपरेशन थिएटर"}
 
 
 # Tamil terms the translator got wrong: cataract came out as "iris" (கருவிழி), co-payment as "extra payment", bill as "loan".
