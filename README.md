@@ -309,7 +309,7 @@ flowchart LR
     NER["GLiNER2: summary read a second time"]
   end
 
-  subgraph CHECK["Check: plain Python"]
+  subgraph CHECK["Check: plain Python, with one SIE matching step"]
     T["Tables and amounts; rows must add up to the bill's Total"]
     X["Each bill line against the insurer's Claimed column"]
     M["Line to head and IRDAI item: bge-m3 + Qwen3-Reranker-4B, asks when unsure"]
