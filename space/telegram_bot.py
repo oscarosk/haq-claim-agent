@@ -129,14 +129,17 @@ def summary(r: dict) -> str:
             lines.append("\nThe reply in your language was held by the safety check, so a person will read it before it is sent to you. In English:\n" + m.get("english", ""))
         else:
             lines.append("\n" + m.get("text", ""))
+    if r.get("status") == "needs_clearer_photo":
+        lines.insert(0, "I could not read the hospital bill reliably, so I have not worked out any amount: I ask rather than guess.")
     if r.get("status") == "needs_sum_insured":
+        lines.insert(0, "The letter does not show the policy's sum insured, which sets the room-rent limit, so I have not worked out any amount yet.")
         lines.append("\nSend the sum insured as a number (for example 300000), then /check again.")
     if r.get("status") == "needs_clearer_photo":
         lines.append("\nTip: Telegram shrinks photos. Send the bill again as a file (paperclip → File → the photo), "
                      "or take the photo flat, in good light, with the whole page in view. Send /reset first.")
     if r.get("grievance_draft"):
         lines.append("\nI have drafted the letter to the insurer (attached). It is a draft: nothing is sent until you or your advisor approve it.")
-    return "\n".join(lines)
+    return "\n".join(lines).strip()
 
 
 def _send_result(chat: int, r: dict, seconds: float) -> None:
