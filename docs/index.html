@@ -184,6 +184,7 @@ details.md summary{cursor:pointer;font-weight:600;font-size:18px}
 .calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 18px;margin:22px 0}.calc label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--graphite)}
 .calc .wide{grid-column:1/-1}.calc input{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--rule);border-radius:6px;background:#fff}.calc input:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .before .limit{font-size:18px;margin:6px 0 10px}.before tr.w td{background:#fdf3f2}.before .fine{font-size:14px;color:var(--faint);margin-top:14px}
+.calc label,.calc input{min-width:0}.calc input{width:100%;box-sizing:border-box}
 @media (max-width:760px){.calc{grid-template-columns:1fr 1fr}}
 
 /* The claim, start to end */
