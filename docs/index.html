@@ -298,14 +298,24 @@ function note(l, c){
   return `<div class="mark ok">✓ Paid in full</div>`;
 }
 
+function conf(c,l){
+  // how sure the match to the IRDAI list is: the reranker's scores on SIE, as the run recorded them
+  const k = (c.classification||[]).find(x=>x.line===l.line_id);
+  if (!k || !(k.irdai_top||[]).length || k.irdai_decision==="none") return "";
+  const t = k.irdai_top, s = n => n.toFixed(2);
+  const head = k.irdai_decision==="match" ? `Matched to IRDAI ${esc(t[0].key)} with a reranker score of ${s(t[0].score)} (Qwen3-Reranker-4B on SIE)` :
+               k.irdai_decision==="ask" ? `Not sure, so not used: top score ${s(t[0].score)}, too close to the next (${s(t[1]?.score||0)})` : "";
+  return head ? `<p class="conf"><small>${head}. Next: ${t.slice(1,3).map(x=>`${esc(x.key)} ${s(x.score)}`).join(", ")}.${/outcome is the same/.test(k.irdai_reason||"")?" The closest alternatives are not payable either, so the outcome is the same.":""}</small></p>` : "";
+}
+
 function markup(c){
   const a = c.audit, cl = c.claim || {};
   const rows = a.lines.map((l,i) => `<tr class="row ${l.verdict}" data-l="${l.line_id}" tabindex="0" aria-expanded="false" style="--i:${i}">
       <td>${esc(l.description)}</td><td class="n">${bare(l.billed)}</td>
       <td class="n"><span class="paid">${l.insurer_paid==null?"not shown":bare(l.insurer_paid)}</span></td>
       <td style="width:40%">${note(l,c)}</td></tr>
-      <tr class="why" id="w-${l.line_id}" hidden><td colspan="4">${esc((l.reasons||[]).join(" "))}
-      ${(l.clauses||[]).filter(Boolean).slice(0,1).map(q=>`<blockquote>“${esc(q)}”<br><small>Policy wording ${esc(c.policy.uin)}, found word for word</small></blockquote>`).join("")}</td></tr>`).join("");
+      <tr class="why" id="w-${l.line_id}" hidden><td colspan="4">${esc((l.reasons||[]).join(" "))}${conf(c,l)}
+      ${(l.clauses||[]).filter(Boolean).slice(0,1).map(q=>/^IRDAI/.test(q)?`<p><small>Source: ${esc(q)}</small></p>`:`<blockquote>“${esc(q)}”<br><small>Policy wording ${esc(c.policy.uin)}, found word for word</small></blockquote>`).join("")}</td></tr>`).join("");
   const owed = a.recoverable_from_insurer;
   return `<div class="sheet write">
     <div class="letterhead"><div><b>${esc(c.insurer)}</b><small>Claim settlement letter dated ${esc(cl.letter_date||"")}</small></div>
