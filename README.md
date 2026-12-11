@@ -54,7 +54,7 @@ Every number links to the file it comes from.
 | Prompt-injection and abuse attempts in family messages | **6/6 held** | [eval/redteam](eval/redteam/RESULTS.md) |
 | An LLM doing the audit on SIE, same documents | 1/4 cases right, against Haq's 4/4 | [eval/cases](eval/cases/RESULTS.md) |
 | Predicting Ombudsman outcomes from real awards | 73–78%, **below** an 81% majority baseline, so Haq cites awards instead of predicting | [eval/ombudsman](eval/ombudsman/RESULTS.md) |
-| Cost of one claim, live, cache off | **846 SIE credits**, under ₹1 at the 1 credit = $0.00001 rate other entries quote (we could not confirm it in SIE's docs), to recover ₹11,495 | [live run](runs/) |
+| Cost of one claim, live, cache off | **834 SIE credits**, under ₹1 at the 1 credit = $0.00001 rate other entries quote (we could not confirm it in SIE's docs), to recover ₹11,495 | [live run](runs/) |
 | Tests | **98 passing** in CI, including the blind (16/20), photo (30/30) and two-wording (12/12) evals re-run on every push from the recorded SIE responses | [tests/](tests/) · [replay test](tests/test_evals_replay.py) |
 
 <details><summary><b>हिंदी में</b></summary>
@@ -362,6 +362,7 @@ The **workflow** (reading, audit, drafting) is deterministic code that calls SIE
 
 - **Insurance Samadhan** (and its Polifyx app) is the closest. It is a grievance-redressal service that takes up complaints, including 3,744 short-settlement or deduction complaints in its health register as of 24 November 2026 ([Mediainfoline](https://www.mediainfoline.com/health/health-insurance-made-up-64-5-of-complaints-at-insurance-samadhan-court-route-takes-close-to-3-years)). It is human-led and service-priced. Haq does the line-by-line audit and the first letter in minutes, in the family's language, for an advisor or the family to send.
 - In this hackathon, **ClaimSathi** (Mohak-Singhal/claimsathi) helps prepare a health claim *before* it is filed: documents, amounts, missing information. Haq covers that step too (case 6), and then what follows: the insurer's query letter, the audit of each deduction against the wording, the grievance and the Ombudsman step, and before all of it the room choice at admission.
+- **Outside India, Claimable and Counterforce Health** (US) use AI to draft appeal letters for denied health claims ([Bloomberg, Apr 2026](https://www.bloomberg.com/news/features/2026-04-22/ai-and-mark-cuban-among-startup-s-tools-to-fight-denied-health-care-claims); [Wikipedia](https://en.wikipedia.org/wiki/Counterforce_Health)). They appeal outright refusals with a model-written letter. Haq audits partial payments line by line, with every rupee worked out in code from the policy wording, under IRDAI's lists, NPPA prices and the Ombudsman's 30-day rule, from phone photos and voice notes in Indian languages, and it starts before admission and before filing.
 - Policy-comparison and claim-assistance desks at brokers (for example Policybazaar's claim assistance) help with the insurer relationship, but they do not audit each deduction against the wording.
 
 ## Privacy (health data)
