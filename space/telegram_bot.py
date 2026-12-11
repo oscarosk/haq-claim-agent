@@ -30,7 +30,7 @@ APP = None          # the web app module (set by app.py), for its lock, rate lim
 CHATS: dict[int, dict] = {}
 LOCKS: dict[int, threading.Lock] = {}     # one message at a time per chat, so files land in the order they were sent
 RUNS: dict[int, deque] = {}
-PER_CHAT_PER_HOUR = 3
+PER_CHAT_PER_HOUR = int(os.environ.get("HAQ_TG_PER_HOUR", "6"))
 
 HELLO = ("Namaste. I am Haq. I check a health-insurance settlement against your policy.\n\n"
          "Send me, one by one:\n"
@@ -159,9 +159,10 @@ def _check(chat: int) -> None:
     q = RUNS.setdefault(chat, deque())
     while q and time.time() - q[0] > 3600:
         q.popleft()
-    if len(q) >= PER_CHAT_PER_HOUR or app._allowed(f"tg:{chat}"):
+    if len(q) >= PER_CHAT_PER_HOUR or app.DAY["runs"] >= app.PER_DAY:
         return say(chat, "This demo allows a few live checks an hour, to protect its credits. Send /sample to see a worked example.")
     q.append(time.time())
+    app.DAY["runs"] += 1
     say(chat, "Reading your documents on Superlinked SIE. This takes one to three minutes.")
     case = s["dir"] / "your_claim"
     inp = case / "inputs"
