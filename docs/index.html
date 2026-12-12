@@ -549,18 +549,23 @@ function proof(){
     ${order.filter(([k])=>E[k]).map(([k,n],i)=>`<details class="md" ${i<2?"open":""}><summary>${n}</summary>${md(E[k]).replace(/^<h1>.*?<\/h1>/,"")}</details>`).join("")}</div>`;
 }
 
-function before(){
-  $("#app").innerHTML = `<div class="proof before"><h1>Before admission: which room can you afford?</h1>
+function before(preset){
+  // #before/c4 opens with case 4's own bill (Farida's father), so the room check follows the same claim as the rest of the demo
+  const P = preset === "c4" ? {si:250000, days:4, prof:72000, ex:53000, rooms:"5000, 8000",
+    head:"Farida’s family at the admission desk (case 4)",
+    note:"Case 4’s own bill: doctors and OT ₹72,000; medicines, tests, consumables and the implant ₹53,000. The hospital offered a room within the limit and the ₹8,000 deluxe room; the family took the deluxe room."}
+    : {si:300000, days:4, prof:60000, ex:40000, rooms:"2500, 4500, 6000, 9000", head:"Before admission: which room can you afford?", note:""};
+  $("#app").innerHTML = `<div class="proof before"><h1>${P.head}</h1>${P.note ? `<p class="lede"><b>${P.note}</b></p>` : ""}
     <p class="lede">Most short settlements start at the admission desk, when the family picks a room. If the room costs more than the policy’s daily limit, the insurer cuts the room and also most other charges in the same proportion. Enter the sum insured and the hospital’s room rates to see the effect before you choose. The rules are from the Go Digit Arogya Sanjeevani wording (room limit 2% of the sum insured a day, at most ₹5,000; pharmacy, consumables, implants and diagnostics are not cut).</p>
     <form class="calc" onsubmit="return false">
-      <label>Sum insured (₹)<input id="b-si" type="number" min="50000" step="50000" value="300000"></label>
-      <label>Days in hospital<input id="b-days" type="number" min="1" value="4"></label>
-      <label>Doctors, OT and nursing (₹, estimate)<input id="b-prof" type="number" min="0" step="1000" value="60000"></label>
-      <label>Medicines, tests, consumables, implants (₹, estimate)<input id="b-ex" type="number" min="0" step="1000" value="40000"></label>
-      <label class="wide">Room rates the hospital offers (₹ a day, comma-separated)<input id="b-rooms" value="2500, 4500, 6000, 9000"></label>
+      <label>Sum insured (₹)<input id="b-si" type="number" min="50000" step="50000" value="${P.si}"></label>
+      <label>Days in hospital<input id="b-days" type="number" min="1" value="${P.days}"></label>
+      <label>Doctors, OT and nursing (₹, estimate)<input id="b-prof" type="number" min="0" step="1000" value="${P.prof}"></label>
+      <label>Medicines, tests, consumables, implants (₹, estimate)<input id="b-ex" type="number" min="0" step="1000" value="${P.ex}"></label>
+      <label class="wide">Room rates the hospital offers (₹ a day, comma-separated)<input id="b-rooms" value="${P.rooms}"></label>
     </form>
     <div id="b-out"></div>
-    <p class="fine">Estimates only. The policy’s 5% co-payment comes off every claim on top of this and is not included here. If the hospital charges the same for doctors and OT whatever the room (no differential billing), the policy allows no proportionate cut; ask the billing desk. Haq checks the actual bill after discharge.</p></div>`;
+    <p class="fine">Estimates only. The last column adds the policy’s 5% co-payment. If the hospital charges the same for doctors and OT whatever the room (no differential billing), the policy allows no proportionate cut; ask the billing desk. Haq checks the actual bill after discharge.</p></div>`;
   const draw = () => {
     const v = id => Math.max(0, Number($(id).value) || 0);
     const si = v("#b-si"), days = Math.max(1, v("#b-days")), prof = v("#b-prof"), ex = v("#b-ex");
@@ -568,12 +573,14 @@ function before(){
     const rooms = $("#b-rooms").value.split(/[,\s]+/).map(Number).filter(x => x > 0).sort((a, b) => a - b);
     const rows = rooms.map(r => {
       const ratio = r > limit ? limit / r : 1, bill = r * days + prof + ex;
-      const pay = Math.min(r, limit) * days + Math.round(prof * ratio) + ex, cut = bill - pay;
-      return `<tr class="${cut ? "w" : ""}"><td>₹${r.toLocaleString("en-IN")} a day</td><td class="n">${inr(bill)}</td><td class="n">${inr(pay)}</td>
-        <td class="n">${cut ? "<b>" + inr(cut) + "</b>" : "nothing"}</td><td>${cut ? `over the ₹${limit.toLocaleString("en-IN")} limit: doctors and OT paid at ${(ratio * 100).toFixed(0)}%` : "within the limit"}</td></tr>`;
-    }).join("");
+      const pay = Math.min(r, limit) * days + Math.round(prof * ratio) + ex, cut = bill - pay, oop = bill - Math.round(pay * 0.95);
+      return {r, oop, html: `<tr class="${cut ? "w" : ""}"><td>₹${r.toLocaleString("en-IN")} a day</td><td class="n">${inr(bill)}</td><td class="n">${inr(pay)}</td>
+        <td class="n">${cut ? "<b>" + inr(cut) + "</b>" : "nothing"}</td><td>${cut ? `over the ₹${limit.toLocaleString("en-IN")} limit: doctors and OT paid at ${(ratio * 100).toFixed(0)}%` : "within the limit"}</td><td class="n">${inr(oop)}</td></tr>`};
+    });
+    const ok = rows.filter(x => x.r <= limit).pop(), top = rows[rows.length - 1];
+    const diff = ok && top && top.r > limit ? `<p class="limit">Taking the ₹${top.r.toLocaleString("en-IN")} room instead of the ₹${ok.r.toLocaleString("en-IN")} room costs the family <b>${inr(top.oop - ok.oop)}</b> more out of pocket, after the co-payment.</p>` : "";
     $("#b-out").innerHTML = `<p class="limit">Your room limit: <b>${inr(limit)} a day</b>.</p>
-      <table class="plain"><tr><th>Room</th><th class="n">Bill</th><th class="n">Insurer pays (before co-pay)</th><th class="n">You pay extra</th><th>Why</th></tr>${rows}</table>`;
+      <table class="plain"><tr><th>Room</th><th class="n">Bill</th><th class="n">Insurer pays (before co-pay)</th><th class="n">You pay extra</th><th>Why</th><th class="n">Out of pocket, with 5% co-pay</th></tr>${rows.map(x=>x.html).join("")}</table>${diff}`;
   };
   $$(".calc input").forEach(i => i.oninput = draw); draw();
 }
@@ -583,7 +590,7 @@ function journey(){
   const rec = id => inr((cs(id).audit||{}).recoverable_from_insurer);
   const c6 = cs("c6_sunita").result || {}, c7 = cs("c7_imran").result || {};
   const st = [
-    ["first","At the admission desk","The family picks a room above the policy’s daily limit. The insurer then cuts the doctors’ and OT bills in the same proportion, and nobody said so at the desk.","Haq turns the room limit in the wording into rupees for each room the hospital offers, before anyone signs.","#before","Try the room check","Case 4: ₹37,650"],
+    ["first","At the admission desk","The family picks a room above the policy’s daily limit. The insurer then cuts the doctors’ and OT bills in the same proportion, and nobody said so at the desk.","Haq turns the room limit in the wording into rupees for each room the hospital offers, before anyone signs.","#before/c4","Case 4’s room check","Case 4: ₹37,650"],
     ["","Before filing","A missing paper or a missed deadline stops the claim before anyone has looked at it.","Reads the policy’s own list of 14 claim documents and its time limit, says what each file the family sent is, and which papers this claim needs.","#c6_sunita","Case 6, Marathi",`${(c6.missing||[]).length || 8} missing, file by 15 Dec`],
     ["","When the insurer writes back","The insurer’s query letter asks for papers in its own words. It is easy to send the wrong paper and lose weeks.","Matches each request to the policy’s list with a score, explains it in the family’s language, and flags requests that are on no list.","#c7_imran","Case 7, Hindi",`${(c7.requests||[]).length || 5} requests explained`],
     ["","When the money is short","The settlement letter cuts lines with a one-word reason. The family can’t check it against a 40-page policy.","Checks every line against the wording, the IRDAI non-payable list and the sub-limits. Every rupee is worked out in code, with each clause quoted word for word.","#c4_farida","Cases 1–5 and 8",`${rec("c4_farida")} in case 4`],
@@ -618,12 +625,12 @@ function journey(){
 }
 
 function route(){
-  const h = location.hash.slice(1), isProof = h === "proof", isBefore = h === "before", isJr = h === "" || h === "journey";
+  const h = location.hash.slice(1), isProof = h === "proof", isBefore = h === "before" || h.startsWith("before/"), isJr = h === "" || h === "journey";
   $("#nav-journey").setAttribute("aria-current", isJr ? "page" : "false");
   $("#nav-proof").setAttribute("aria-current", isProof ? "page" : "false");
   $("#nav-before").setAttribute("aria-current", isBefore ? "page" : "false");
   $("#nav-desk").setAttribute("aria-current", isProof || isBefore || isJr ? "false" : "page");
-  if (isJr) journey(); else if (isProof) proof(); else if (isBefore) before(); else desk(h);
+  if (isJr) journey(); else if (isProof) proof(); else if (isBefore) before(h.split("/")[1]); else desk(h);
   window.scrollTo(0,0);
 }
 $("#lb").onclick=()=>{$("#lb").style.display="none"};
